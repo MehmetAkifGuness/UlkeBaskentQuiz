@@ -39,6 +39,15 @@ istemcilere HTTPS sunar. Let’s Encrypt IP sertifikası kısa sürelidir ve Cad
 tarafından otomatik yenilenir. Eski WebSocket istemcileri için geçici destek
 15 Aralık 2026 00.00 Türkiye saatinde sona erer.
 
+`main` dalına gönderilen commit için GitHub Actions önce backend ve Flutter
+kontrollerini çalıştırır. İkisi de geçerse `production` ortamındaki dağıtım işi,
+kısıtlı SSH anahtarıyla sunucuda `deploy/server-deploy.sh` betiğini çalıştırır.
+Betik yalnızca güncel `main` commit'ini kabul eder, PostgreSQL yedeği alır,
+backend imajını yeniden oluşturur ve API sağlık kontrolü başarısız olursa önceki
+imaja döner. Sunucudaki `/home/ubuntu/dunya-ulkeleri-release/deploy/.env` Git
+dışında tutulur. Gerekli GitHub sırrı `DEPLOY_SSH_KEY` olarak tanımlıdır.
+Mobil uygulama sürümü bu dağıtımdan etkilenmez; APK/AAB ayrıca yayımlanır.
+
 ## Mobil sürüm
 
 Flutter API adresi `dunya_ulkeleri_flutter/.env` içindedir. Üretim adresi HTTPS
