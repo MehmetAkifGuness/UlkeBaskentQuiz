@@ -31,6 +31,10 @@ public class JwtUtil {
         return extractClaim(token, Claims::getSubject);
     }
 
+    public String extractTokenId(String token) {
+        return extractClaim(token, Claims::getId);
+    }
+
     // Token içinden belirli bir bilgiyi çeker
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
         final Claims claims = extractAllClaims(token);
@@ -47,16 +51,17 @@ public class JwtUtil {
     }
 
     // Kullanıcı adı bilgisini alarak yeni bir token üretir (Giriş anında kullanılır)
-    public String generateToken(String username) {
+    public String generateToken(String username, String tokenId) {
         Map<String, Object> claims = new HashMap<>();
-        return createToken(claims, username);
+        return createToken(claims, username, tokenId);
     }
 
     // Token'ı asıl oluşturan, imzalayan ve süresini belirleyen metot
-    private String createToken(Map<String, Object> claims, String subject) {
+    private String createToken(Map<String, Object> claims, String subject, String tokenId) {
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(subject)
+                .setId(tokenId)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 30))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)

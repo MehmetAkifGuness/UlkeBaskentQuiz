@@ -1,32 +1,35 @@
 part of '../conquest_multiplayer_provider.dart';
 
 extension ConquestMultiplayerProviderExit on ConquestMultiplayerProvider {
-  Future<void> leaveSession({String? token}) async {
+  Future<bool> leaveSession({String? token}) async {
     final sid = sessionId;
     final pid = playerId;
 
     if (sid != null && pid != null) {
-      if (_wsService.isConnected) {
-        _wsService.leaveSession(
-          StartConquestGameRequest(sessionId: sid, playerId: pid),
+      final effectiveToken = token?.trim();
+      if (effectiveToken == null || effectiveToken.isEmpty) {
+        errorMessage = 'Çıkış için oturum bilgisi gerekli.';
+        _emit();
+        return false;
+      }
+      try {
+        await _apiService.leaveSession(
+          sessionId: sid,
+          playerId: pid,
+          token: effectiveToken,
         );
-        await Future<void>.delayed(const Duration(milliseconds: 150));
-      } else {
-        final effectiveToken = token?.trim();
-        if (effectiveToken != null && effectiveToken.isNotEmpty) {
-          try {
-            await _apiService.leaveSession(
-              sessionId: sid,
-              playerId: pid,
-              token: effectiveToken,
-            );
-          } catch (_) {
-            // Kullanıcı çıkmak istiyor: ağ hatası olsa bile local state temizlenmeli.
-          }
-        }
+      } catch (e) {
+        errorMessage = errorMessageFrom(e);
+        _emit();
+        return false;
       }
     }
 
+    try {
+      await _activeMatchStore.clear();
+    } catch (_) {
+      // The server has already accepted the exit; stale recovery is checked on launch.
+    }
     _wsService.disconnect();
     isConnected = false;
     isLoading = false;
@@ -41,5 +44,6 @@ extension ConquestMultiplayerProviderExit on ConquestMultiplayerProvider {
     isQuickMatchMode = false;
 
     _emit();
+    return true;
   }
 }

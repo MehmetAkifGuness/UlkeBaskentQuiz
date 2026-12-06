@@ -19,10 +19,7 @@ part 'conquest_online_lobby_screen/widgets.dart';
 class ConquestOnlineLobbyScreen extends StatefulWidget {
   final bool autoNavigateToGame;
 
-  const ConquestOnlineLobbyScreen({
-    super.key,
-    this.autoNavigateToGame = true,
-  });
+  const ConquestOnlineLobbyScreen({super.key, this.autoNavigateToGame = true});
 
   @override
   State<ConquestOnlineLobbyScreen> createState() =>
@@ -40,7 +37,8 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
       if (!mounted) return;
       final provider = context.read<ConquestMultiplayerProvider>();
       if (!provider.isConnected && provider.sessionId != null) {
-        await provider.connectToCurrentSession();
+        final token = context.read<AuthProvider>().token;
+        if (token != null) await provider.connectToCurrentSession(token);
       }
     });
   }
@@ -59,10 +57,7 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(
-            content: Text(message),
-            behavior: SnackBarBehavior.floating,
-          ),
+          SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
         );
     });
   }
@@ -77,16 +72,14 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
     _triggerHaptic();
     final provider = context.read<ConquestMultiplayerProvider>();
     final token = context.read<AuthProvider>().token;
-    await provider.leaveSession(token: token);
+    if (!await provider.leaveSession(token: token)) return;
     if (!mounted) return;
     final nav = Navigator.of(context);
     if (nav.canPop()) {
       nav.pop();
       return;
     }
-    nav.pushReplacement(
-      FadePageRoute(page: const ConquestOnlineEntryScreen()),
-    );
+    nav.pushReplacement(FadePageRoute(page: const ConquestOnlineEntryScreen()));
   }
 
   Future<void> _startGame(ConquestMultiplayerProvider provider) async {
@@ -146,9 +139,10 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
       });
     }
 
-    final state = context.select<ConquestMultiplayerProvider, ConquestSessionState?>(
-      (p) => p.sessionState,
-    );
+    final state = context
+        .select<ConquestMultiplayerProvider, ConquestSessionState?>(
+          (p) => p.sessionState,
+        );
     final isQuickMatchMode = context.select<ConquestMultiplayerProvider, bool>(
       (p) => p.isQuickMatchMode,
     );
@@ -173,9 +167,9 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
     final me = myId.isEmpty
         ? null
         : players.cast<ConquestPlayerState?>().firstWhere(
-              (p) => (p?.playerId ?? '').trim() == myId,
-              orElse: () => null,
-            );
+            (p) => (p?.playerId ?? '').trim() == myId,
+            orElse: () => null,
+          );
     final amIReady = me?.ready ?? false;
 
     return PopScope(
@@ -207,10 +201,12 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
                 status: status,
                 isConnected: isConnected,
                 showWaiting: players.length < 2,
-                waitingText:
-                    isQuickMatch ? 'Rakip aranıyor...' : 'Rakip bekleniyor...',
-                onCopyRoomCode:
-                    roomCode.isEmpty ? null : () => _copyRoomCode(roomCode),
+                waitingText: isQuickMatch
+                    ? 'Rakip aranıyor...'
+                    : 'Rakip bekleniyor...',
+                onCopyRoomCode: roomCode.isEmpty
+                    ? null
+                    : () => _copyRoomCode(roomCode),
               ),
               const SizedBox(height: 14),
               _LobbyPlayersCard(
@@ -234,14 +230,18 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
               else if (!isQuickMatch)
                 SizedBox(
                   width: double.infinity,
-                  child: (() {
-                    final hostId = (state?.hostPlayerId ?? '').trim();
-                    final isHost =
-                        hostId.isNotEmpty && myId.isNotEmpty && hostId == myId;
-                    return isHost;
-                  })()
+                  child:
+                      (() {
+                        final hostId = (state?.hostPlayerId ?? '').trim();
+                        final isHost =
+                            hostId.isNotEmpty &&
+                            myId.isNotEmpty &&
+                            hostId == myId;
+                        return isHost;
+                      })()
                       ? ElevatedButton.icon(
-                          onPressed: isConnected &&
+                          onPressed:
+                              isConnected &&
                                   state != null &&
                                   players.length >= 2 &&
                                   allReady

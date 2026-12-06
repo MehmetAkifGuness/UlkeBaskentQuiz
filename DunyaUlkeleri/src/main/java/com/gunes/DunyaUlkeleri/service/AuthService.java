@@ -16,8 +16,6 @@ public interface AuthService {
 
     AuthResponse login(LoginRequest request);
 
-    AuthResponse guestLogin();
-
     AuthResponse verifyEmail(VerifyCodeRequest request);
 
     AuthResponse forgotPassword(ResetPasswordRequest request);

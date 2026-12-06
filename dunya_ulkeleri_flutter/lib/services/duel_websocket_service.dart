@@ -14,6 +14,7 @@ class DuelWebSocketService {
   StompUnsubscribe? _errorUnsubscribe;
 
   String? _connectedSessionId;
+  String? _token;
   int _generation = 0;
   bool _isManualDisconnect = false;
 
@@ -36,6 +37,7 @@ class DuelWebSocketService {
 
   void connect({
     required String sessionId,
+    required String token,
     required void Function(DuelSessionState state) onState,
     required void Function(String message) onError,
     void Function()? onConnected,
@@ -48,6 +50,7 @@ class DuelWebSocketService {
     _reconnectAttempt = 0;
 
     _connectedSessionId = sessionId;
+    _token = token;
     _onState = onState;
     _onError = onError;
     _onConnected = onConnected;
@@ -68,6 +71,7 @@ class DuelWebSocketService {
     _client?.deactivate();
     _client = null;
     _connectedSessionId = null;
+    _token = null;
     _onState = null;
     _onError = null;
     _onConnected = null;
@@ -86,6 +90,7 @@ class DuelWebSocketService {
     _client = StompClient(
       config: StompConfig.sockJS(
         url: wsUrl,
+        stompConnectHeaders: {'Authorization': 'Bearer $_token'},
         reconnectDelay: Duration.zero,
         heartbeatIncoming: const Duration(seconds: 5),
         heartbeatOutgoing: const Duration(seconds: 5),
@@ -198,8 +203,9 @@ class DuelWebSocketService {
 
     final int safeAttempt = attempt < 0 ? 0 : (attempt > 10 ? 10 : attempt);
     final int rawSeconds = baseSeconds * (1 << safeAttempt);
-    final int seconds =
-        rawSeconds < 1 ? 1 : (rawSeconds > maxSeconds ? maxSeconds : rawSeconds);
+    final int seconds = rawSeconds < 1
+        ? 1
+        : (rawSeconds > maxSeconds ? maxSeconds : rawSeconds);
     final int jitterMs = _random.nextInt(750);
 
     return Duration(seconds: seconds, milliseconds: jitterMs);
@@ -237,4 +243,3 @@ class DuelWebSocketService {
 
   String? get connectedSessionId => _connectedSessionId;
 }
-

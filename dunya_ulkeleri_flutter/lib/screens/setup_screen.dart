@@ -4,11 +4,13 @@ import 'package:provider/provider.dart';
 import '../providers/settings_provider.dart';
 import '../screens/dictionary_screen.dart';
 import '../theme/app_theme.dart';
+import '../utils/legal_links.dart';
 import '../utils/page_trasitions.dart';
 import '../widgets/geo_background.dart';
 import '../widgets/geo_top_bar.dart';
 import '../widgets/glass_card.dart';
 import 'setup_screen/delete_account_dialog.dart';
+import 'setup_screen/leaderboard_name_preference.dart';
 
 class SetupScreen extends StatelessWidget {
   const SetupScreen({super.key});
@@ -114,6 +116,32 @@ class SetupScreen extends StatelessWidget {
                           ],
                         );
                       },
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const LeaderboardNamePreference(),
+                  const SizedBox(height: 14),
+                  GlassCard(
+                    onTap: () => openPrivacyPolicy(context),
+                    padding: const EdgeInsets.all(16),
+                    child: const Row(
+                      children: [
+                        Icon(
+                          Icons.privacy_tip_outlined,
+                          color: AppColors.primaryBlue,
+                        ),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'Gizlilik Politikası',
+                            style: TextStyle(
+                              color: AppColors.textDark,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                        Icon(Icons.open_in_new, color: AppColors.textMuted),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 14),

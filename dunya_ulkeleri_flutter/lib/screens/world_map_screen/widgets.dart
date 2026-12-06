@@ -1,4 +1,4 @@
-﻿part of '../world_map_screen.dart';
+part of '../world_map_screen.dart';
 
 class _WorldMapLoadResult {
   final Uint8List bytes;
@@ -141,6 +141,7 @@ class _WorldMapLayerState extends State<_WorldMapLayer> {
                 zoomPanBehavior: widget.zoomPanBehavior,
                 strokeColor: AppColors.borderLight,
                 strokeWidth: 0.6,
+                showDataLabels: false,
                 selectedIndex: widget.selectedIndex,
                 selectionSettings: MapSelectionSettings(
                   color: AppColors.primaryBlue.withValues(alpha: 0.25),
@@ -156,4 +157,3 @@ class _WorldMapLayerState extends State<_WorldMapLayer> {
     );
   }
 }
-

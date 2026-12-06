@@ -12,8 +12,8 @@ class _LeagueLeaderboardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final current = leaderboard.currentUser;
-    final currentInTop = current != null && leaderboard.topPlayers.any(
-      (entry) => entry.username == current.username,
+    final currentInTop = leaderboard.topPlayers.any(
+      (entry) => entry.currentUser,
     );
 
     return Column(
@@ -24,7 +24,11 @@ class _LeagueLeaderboardView extends StatelessWidget {
           borderRadius: BorderRadius.circular(22),
           child: Row(
             children: [
-              const Icon(Icons.emoji_events_rounded, color: AppColors.yellow, size: 30),
+              const Icon(
+                Icons.emoji_events_rounded,
+                color: AppColors.yellow,
+                size: 30,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -112,7 +116,9 @@ class _LeagueRankRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = _leagueColor(entry.league);
     return GlassCard(
-      tint: entry.currentUser ? color.withValues(alpha: 0.16) : AppColors.surface2,
+      tint: entry.currentUser
+          ? color.withValues(alpha: 0.16)
+          : AppColors.surface2,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       child: Row(
         children: [
@@ -180,6 +186,8 @@ Color _leagueColor(String league) {
   if (value.contains('elmas')) return const Color(0xFF0EA5E9);
   if (value.contains('platin')) return const Color(0xFF64748B);
   if (value.contains('alt')) return const Color(0xFFF59E0B);
-  if (value.contains('güm') || value.contains('gum')) return const Color(0xFF94A3B8);
+  if (value.contains('güm') || value.contains('gum')) {
+    return const Color(0xFF94A3B8);
+  }
   return const Color(0xFFB7791F);
 }

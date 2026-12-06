@@ -52,7 +52,19 @@ public class User {
 
     private String password;
 
+    @Column(name = "google_subject", unique = true)
+    private String googleSubject;
+
+    @Column(name = "active_token_id")
+    private String activeTokenId;
+
     private boolean isGuest;
+
+    @Column(name = "show_username_on_leaderboard", nullable = false, columnDefinition = "boolean default false")
+    private boolean showUsernameOnLeaderboard = false;
+
+    @Column(name = "show_avatar_on_leaderboard", nullable = false, columnDefinition = "boolean default false")
+    private boolean showAvatarOnLeaderboard = false;
 
     private int maxWinStreak;
 

@@ -11,6 +11,7 @@ class _ConquestOnlineGameMapSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.select<ConquestMultiplayerProvider, int>((p) => p.mapVisualKey);
     return FutureBuilder<_OnlineMapLoadResult>(
       future: state._loadFuture,
       builder: (context, snapshot) {
@@ -54,56 +55,103 @@ class _ConquestOnlineGameMapSection extends StatelessWidget {
             state._shapePlayableSignature != signature) {
           state._shapePlayableKeys =
               _ConquestOnlineGameScreenState._buildShapePlayableKeys(
-            mapCountries: mapCountries,
-            playableIsoCodes: playableIso,
-          );
+                mapCountries: mapCountries,
+                playableIsoCodes: playableIso,
+              );
           state._shapePlayableSignature = signature;
         }
 
-        final shapeKeys = state._shapePlayableKeys ??
+        final shapeKeys =
+            state._shapePlayableKeys ??
             List<String?>.filled(mapCountries.length, null, growable: false);
+        final colorKeys = List<String?>.generate(mapCountries.length, (index) {
+          if (shapeKeys[index] case final matchedKey?) return matchedKey;
+          final iso = mapCountries[index].isoCode.trim().toUpperCase();
+          return iso.isEmpty || iso == '-99' ? null : iso;
+        }, growable: false);
 
-        final colors = provider.conqueredCountryColorsAsColors;
+        final colors =
+            provider.sessionState?.conqueredCountryColors ??
+            const <String, String>{};
         final visualKey = Object.hash(
-          Object.hashAll(shapeKeys),
-          Object.hashAll(
-            colors.entries.map(
-              (entry) => Object.hash(entry.key, entry.value.toARGB32()),
-            ),
+          Object.hashAll(colorKeys),
+          Object.hashAllUnordered(
+            colors.entries.map((entry) => Object.hash(entry.key, entry.value)),
           ),
         );
 
         final geometryKey = Object.hash(result.bytes, mapCountries);
         if (state._mapSource == null ||
-            state._mapSourceGeometryKey != geometryKey ||
-            state._mapSourceVisualKey != visualKey) {
+            state._mapSourceGeometryKey != geometryKey) {
           state._mapSource = MapShapeSource.memory(
             result.bytes,
             shapeDataField: result.shapeDataField,
             dataCount: mapCountries.length,
             primaryValueMapper: (int index) => mapCountries[index].name,
-            shapeColorValueMapper: (int index) {
-              final keys = state._shapePlayableKeys;
-              final mapIso = mapCountries[index].isoCode.trim().toUpperCase();
-              final matchedKey = keys != null && index < keys.length
-                  ? keys[index]
-                  : null;
-              final key = matchedKey ??
-                  (mapIso.isEmpty || mapIso == '-99' ? null : mapIso);
-              if (key != null) {
-                final colorHex = provider.sessionState?.conqueredCountryColors[key];
-                final conquered = colorHex == null ? null : hexToColor(colorHex);
-                if (conquered != null) {
-                  return conquered.withValues(alpha: 0.85);
-                }
-              }
-              return AppColors.surface2.withValues(alpha: 0.70);
-            },
+            shapeColorValueMapper: (int index) =>
+                AppColors.surface2.withValues(alpha: 0.70),
           );
           state._mapSourceGeometryKey = geometryKey;
-          state._mapSourceVisualKey = visualKey;
+          state._conqueredSource = null;
+        }
+        if (state._conqueredSourceVisualKey != visualKey) {
+          final colorByIndex = List<Color>.filled(
+            mapCountries.length,
+            Colors.transparent,
+            growable: false,
+          );
+          for (var index = 0; index < colorKeys.length; index++) {
+            final key = colorKeys[index];
+            final value = key == null ? null : colors[key];
+            if (value != null) {
+              colorByIndex[index] = hexToColor(value).withValues(alpha: 0.85);
+            }
+          }
+          state._conqueredSource = MapShapeSource.memory(
+            result.bytes,
+            shapeDataField: result.shapeDataField,
+            dataCount: mapCountries.length,
+            primaryValueMapper: (int index) => mapCountries[index].name,
+            shapeColorValueMapper: (int index) => colorByIndex[index],
+          );
+          state._conqueredSourceVisualKey = visualKey;
         }
         final source = state._mapSource!;
+
+        Future<void> submitShape(int shapeIndex) async {
+          if (shapeIndex < 0 || shapeIndex >= mapCountries.length) return;
+          final now = DateTime.now();
+          if (state._lastSubmittedShapeIndex == shapeIndex &&
+              state._lastAnswerDispatchAt != null &&
+              now.difference(state._lastAnswerDispatchAt!) <
+                  const Duration(milliseconds: 200)) {
+            return;
+          }
+          state._lastSubmittedShapeIndex = shapeIndex;
+          state._lastAnswerDispatchAt = now;
+          state._lastTappedShapeIndex = shapeIndex;
+          context.read<SettingsProvider>().triggerButtonVibration();
+          final key = colorKeys[shapeIndex];
+          if (key == null) {
+            state._showSnackOnce('Bu bölge maç kapsamında değil.');
+            return;
+          }
+          final props =
+              mapCountries[shapeIndex].extra ?? const <String, dynamic>{};
+          await provider.submitOnlineAnswerFromMapProperties(props);
+        }
+
+        Future<void> handleSelection(int index) async {
+          final effectiveIndex = index >= 0
+              ? index
+              : state._lastTappedShapeIndex;
+          if (effectiveIndex == null ||
+              effectiveIndex < 0 ||
+              effectiveIndex >= mapCountries.length) {
+            return;
+          }
+          await submitShape(effectiveIndex);
+        }
 
         return Padding(
           padding: const EdgeInsets.fromLTRB(0, 0, 0, 6),
@@ -119,35 +167,26 @@ class _ConquestOnlineGameMapSection extends StatelessWidget {
                   MapShapeLayer(
                     source: source,
                     zoomPanBehavior: state._zoomPanBehavior,
+                    sublayers: [
+                      MapShapeSublayer(
+                        source: state._conqueredSource!,
+                        strokeWidth: 0,
+                        selectionSettings: MapSelectionSettings(
+                          color: Colors.transparent,
+                          strokeColor: Colors.transparent,
+                          strokeWidth: 0,
+                        ),
+                        onSelectionChanged: handleSelection,
+                      ),
+                    ],
                     strokeColor: AppColors.borderLight,
-                    strokeWidth: 0.6,
+                    strokeWidth: 0.55,
                     selectionSettings: MapSelectionSettings(
                       color: Colors.transparent,
                       strokeColor: Colors.transparent,
                       strokeWidth: 0,
                     ),
-                    onSelectionChanged: (int index) async {
-                      // Syncfusion: Tapping an already-selected shape again can yield `-1` (unselected).
-                      if (index < 0 || index >= mapCountries.length) {
-                        return;
-                      }
-
-                      context
-                          .read<SettingsProvider>()
-                          .triggerButtonVibration();
-
-                      final mapIso = mapCountries[index].isoCode.trim().toUpperCase();
-                      final key = shapeKeys[index] ??
-                          (mapIso.isEmpty || mapIso == '-99' ? null : mapIso);
-                      if (key == null) {
-                        state._showSnackOnce('Bu bölge maç kapsamında değil.');
-                        return;
-                      }
-
-                      final tapped = mapCountries[index];
-                      final props = tapped.extra ?? const <String, dynamic>{};
-                      await provider.submitOnlineAnswerFromMapProperties(props);
-                    },
+                    onSelectionChanged: handleSelection,
                   ),
                 ],
               ),

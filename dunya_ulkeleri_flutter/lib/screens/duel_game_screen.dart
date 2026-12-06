@@ -37,7 +37,10 @@ class _DuelGameScreenState extends State<DuelGameScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      context.read<DuelProvider>().connectToCurrentSession();
+      final token = context.read<AuthProvider>().token;
+      if (token != null) {
+        context.read<DuelProvider>().connectToCurrentSession(token);
+      }
     });
   }
 
@@ -72,7 +75,10 @@ class _DuelGameScreenState extends State<DuelGameScreen> {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
         final navigator = Navigator.of(context);
-        await duel.leaveSession(token: token);
+        if (!await duel.leaveSession(token: token)) {
+          _didAutoExitAfterOpponentLeft = false;
+          return;
+        }
         if (!mounted) return;
         navigator.pushAndRemoveUntil(
           FadePageRoute(page: const DuelEntryScreen()),
@@ -101,7 +107,7 @@ class _DuelGameScreenState extends State<DuelGameScreen> {
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
         final navigator = Navigator.of(context);
-        await duel.leaveSession(token: token);
+        if (!await duel.leaveSession(token: token)) return;
         if (!context.mounted) return;
         navigator.pop(result);
       },
@@ -118,7 +124,7 @@ class _DuelGameScreenState extends State<DuelGameScreen> {
             IconButton(
               onPressed: () async {
                 final navigator = Navigator.of(context);
-                await duel.leaveSession(token: token);
+                if (!await duel.leaveSession(token: token)) return;
                 if (!context.mounted) return;
                 navigator.maybePop();
               },
@@ -161,8 +167,9 @@ class _DuelGameScreenState extends State<DuelGameScreen> {
                   options: round?.options ?? const <String>[],
                   correctAnswer: round?.correctAnswer,
                   selectedOption: _selectedOption,
-                  selectedAnswerCorrect:
-                      duel.myAnswerCorrectForRound(round?.roundNumber),
+                  selectedAnswerCorrect: duel.myAnswerCorrectForRound(
+                    round?.roundNumber,
+                  ),
                   onSelect: (value) {
                     setState(() => _selectedOption = value);
                     duel.submitAnswer(value);

@@ -5,8 +5,6 @@ extension _CountryDetailScreenStateView on CountryDetailScreenState {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.primaryBlue,
-        foregroundColor: Colors.black,
         elevation: 0,
         centerTitle: false,
         title: Text(

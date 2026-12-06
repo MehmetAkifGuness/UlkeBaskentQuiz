@@ -1,4 +1,4 @@
-﻿// lib/screens/profile_screen.dart
+// lib/screens/profile_screen.dart
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -34,11 +34,7 @@ class ProfileScreen extends StatefulWidget {
   final ValueChanged<int>? onNavigateTab;
   final bool isActive;
 
-  const ProfileScreen({
-    super.key,
-    this.onNavigateTab,
-    this.isActive = false,
-  });
+  const ProfileScreen({super.key, this.onNavigateTab, this.isActive = false});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -79,7 +75,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-  void _updateLocalProfile(UserProfileModel Function(UserProfileModel current) updater) {
+  void _updateLocalProfile(
+    UserProfileModel Function(UserProfileModel current) updater,
+  ) {
     final current = _cachedProfileData;
     if (current == null) {
       _refresh();
@@ -87,18 +85,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
 
     final updatedProfile = updater(current.profile);
-    final updatedData = _ProfileData(profile: updatedProfile, scores: current.scores);
+    final updatedData = _ProfileData(
+      profile: updatedProfile,
+      scores: current.scores,
+    );
 
     setState(() {
       _cachedProfileData = updatedData;
       _profileFuture = Future.value(updatedData);
     });
 
-    Provider.of<ProfileProvider>(context, listen: false).setProfile(updatedProfile);
+    Provider.of<ProfileProvider>(
+      context,
+      listen: false,
+    ).setProfile(updatedProfile);
   }
 
   Future<void> _showAvatarOptions(String token) async {
-    Provider.of<SettingsProvider>(context, listen: false).triggerButtonVibration();
+    Provider.of<SettingsProvider>(
+      context,
+      listen: false,
+    ).triggerButtonVibration();
 
     await showModalBottomSheet<void>(
       context: context,
@@ -277,20 +284,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Navigator.of(context).maybePop();
               },
               onSettings: () {
-                Provider.of<SettingsProvider>(context, listen: false)
-                    .triggerButtonVibration();
+                Provider.of<SettingsProvider>(
+                  context,
+                  listen: false,
+                ).triggerButtonVibration();
                 Navigator.push(
                   context,
                   FadePageRoute(page: const SetupScreen()),
                 );
               },
               onAvatarTap: () {
-                final token = Provider.of<AuthProvider>(context, listen: false).token;
+                final token = Provider.of<AuthProvider>(
+                  context,
+                  listen: false,
+                ).token;
                 if (token == null) return;
                 _showAvatarOptions(token);
               },
               onEditUsername: () {
-                final token = Provider.of<AuthProvider>(context, listen: false).token;
+                final token = Provider.of<AuthProvider>(
+                  context,
+                  listen: false,
+                ).token;
                 if (token == null) return;
                 _editUsername(token, profile.username);
               },
@@ -304,5 +319,4 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
-
 }

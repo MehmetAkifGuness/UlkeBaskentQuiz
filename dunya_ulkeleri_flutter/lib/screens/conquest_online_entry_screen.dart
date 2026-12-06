@@ -10,7 +10,6 @@ import '../widgets/geo_background.dart';
 import '../widgets/glass_card.dart';
 import 'conquest_online_lobby_screen.dart';
 
-
 part 'conquest_online_entry_screen/content.dart';
 part 'conquest_online_entry_screen/quick_game_card.dart';
 part 'conquest_online_entry_screen/create_room_card.dart';
@@ -37,22 +36,12 @@ class _ConquestOnlineEntryScreenState extends State<ConquestOnlineEntryScreen> {
     'Oceania',
   ];
 
-  static const List<_ColorOption> _playerColors = <_ColorOption>[
-    _ColorOption('Kırmızı', Colors.red),
-    _ColorOption('Mavi', Colors.blue),
-    _ColorOption('Yeşil', Colors.green),
-    _ColorOption('Mor', Colors.purple),
-    _ColorOption('Turuncu', Colors.orange),
-  ];
-
   final TextEditingController _createUsernameController =
       TextEditingController();
   final TextEditingController _joinUsernameController = TextEditingController();
   final TextEditingController _roomCodeController = TextEditingController();
 
   String _selectedContinent = 'ALL';
-  Color _selectedCreateColor = Colors.blue;
-  Color _selectedJoinColor = Colors.blue;
 
   String? _lastSnackMessage;
 
@@ -92,12 +81,9 @@ class _ConquestOnlineEntryScreenState extends State<ConquestOnlineEntryScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(
-            content: Text(message),
-            behavior: SnackBarBehavior.floating,
-          ),
+          SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
         );
-     });
+    });
   }
 
   Future<void> _createRoom() => _createRoomImpl(this);
@@ -111,7 +97,9 @@ class _ConquestOnlineEntryScreenState extends State<ConquestOnlineEntryScreen> {
     final isBusy = context.select<ConquestMultiplayerProvider, bool>(
       (p) => p.isLoading,
     );
-    final isUsernameLocked = (context.watch<AuthProvider>().username ?? '').trim().isNotEmpty;
+    final isUsernameLocked = (context.watch<AuthProvider>().username ?? '')
+        .trim()
+        .isNotEmpty;
     final errorMessage = context.select<ConquestMultiplayerProvider, String?>(
       (p) => p.errorMessage,
     );
@@ -133,11 +121,6 @@ class _ConquestOnlineEntryScreenState extends State<ConquestOnlineEntryScreen> {
           selectedContinent: _selectedContinent,
           onContinentChanged: (filter) =>
               setState(() => _selectedContinent = filter),
-          playerColors: _playerColors,
-          selectedCreateColor: _selectedCreateColor,
-          onCreateColorChanged: (c) => setState(() => _selectedCreateColor = c),
-          selectedJoinColor: _selectedJoinColor,
-          onJoinColorChanged: (c) => setState(() => _selectedJoinColor = c),
           createUsernameController: _createUsernameController,
           joinUsernameController: _joinUsernameController,
           roomCodeController: _roomCodeController,
@@ -149,4 +132,3 @@ class _ConquestOnlineEntryScreenState extends State<ConquestOnlineEntryScreen> {
     );
   }
 }
-

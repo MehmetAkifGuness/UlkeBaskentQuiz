@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -7,6 +6,8 @@ import 'package:syncfusion_flutter_maps/maps.dart';
 import '../models/map_country_model.dart';
 import '../providers/settings_provider.dart';
 import '../providers/world_map_provider.dart';
+import '../services/map_geojson_decoder.dart';
+import '../services/country_catalog_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/page_trasitions.dart';
 import '../widgets/geo_background.dart';
@@ -24,8 +25,7 @@ class WorldMapScreen extends StatefulWidget {
 }
 
 class _WorldMapScreenState extends State<WorldMapScreen> {
-  // Syncfusion Maps GeoJSON asset'i.
-  // Not: Bu dosya Natural Earth / GeoJSON world countries datasından eklenecek.
+  // Standart harita projeksiyonunda 195 oynanabilir ülkenin geometrisi.
   static const String _assetPath = 'assets/maps/world_map_simplified.json';
 
   late final MapZoomPanBehavior _zoomPanBehavior = MapZoomPanBehavior(
@@ -123,15 +123,14 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
                       message: isMissingAsset
                           ? 'Harita verisi bulunamadı. Lütfen assets/maps/world_map_simplified.json dosyasını ekleyin.'
                           : 'Dünya haritası verisi okunamadı. Dosya formatını kontrol edin.',
-                      onRetry: () =>
-                          setState(() {
-                            _selectedIndex = -1;
-                            _lastTappedShapeIndex = null;
-                            _mapLayerSeed++;
-                            _loadFuture = _loadWorldGeoJson(_assetPath);
-                          }),
-                     );
-                   }
+                      onRetry: () => setState(() {
+                        _selectedIndex = -1;
+                        _lastTappedShapeIndex = null;
+                        _mapLayerSeed++;
+                        _loadFuture = _loadWorldGeoJson(_assetPath);
+                      }),
+                    );
+                  }
 
                   final result = snapshot.data;
                   if (result == null || result.countries.isEmpty) {
@@ -140,15 +139,14 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
                       message:
                           'Şu an `assets/maps/world_map_simplified.json` içinde ülke geometrisi bulunmuyor.\n'
                           'Dosya eklendiğinde bu ekran otomatik çalışacak.',
-                       onRetry: () =>
-                           setState(() {
-                             _selectedIndex = -1;
-                             _lastTappedShapeIndex = null;
-                             _mapLayerSeed++;
-                             _loadFuture = _loadWorldGeoJson(_assetPath);
-                           }),
-                     );
-                   }
+                      onRetry: () => setState(() {
+                        _selectedIndex = -1;
+                        _lastTappedShapeIndex = null;
+                        _mapLayerSeed++;
+                        _loadFuture = _loadWorldGeoJson(_assetPath);
+                      }),
+                    );
+                  }
 
                   final countries = result.countries;
 
@@ -160,13 +158,12 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
                     });
                   }
 
-
                   return _WorldMapLayer(
                     key: ValueKey<int>(_mapLayerSeed),
                     result: result,
-                     zoomPanBehavior: _zoomPanBehavior,
-                     selectedIndex: _selectedIndex,
-                     onSelectionChanged: (int index) async {
+                    zoomPanBehavior: _zoomPanBehavior,
+                    selectedIndex: _selectedIndex,
+                    onSelectionChanged: (int index) async {
                       if (_isCountrySheetOpen) return;
                       if (index >= 0 && mounted) {
                         setState(() => _selectedIndex = index);
@@ -185,30 +182,24 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
                         return;
                       }
 
-                      context
-                          .read<SettingsProvider>()
-                          .triggerButtonVibration();
+                      context.read<SettingsProvider>().triggerButtonVibration();
 
                       final mapCountry = countries[effectiveIndex];
                       final props =
-                          mapCountry.extra ??
-                          const <String, dynamic>{};
+                          mapCountry.extra ?? const <String, dynamic>{};
 
                       if (!mounted) return;
 
                       try {
-                        await provider.selectCountryFromMapProperties(
-                          props,
-                        );
+                        await provider.selectCountryFromMapProperties(props);
                       } catch (e) {
                         _showSnackOnce(e.toString());
                       }
 
                       if (!context.mounted) return;
 
-                       final matched = provider.selectedCountry;
-                       final errText = (provider.errorMessage ?? '')
-                           .trim();
+                      final matched = provider.selectedCountry;
+                      final errText = (provider.errorMessage ?? '').trim();
 
                       _isCountrySheetOpen = true;
                       try {
@@ -232,5 +223,3 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
     );
   }
 }
-
-

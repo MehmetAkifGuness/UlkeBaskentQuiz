@@ -17,6 +17,7 @@ import com.gunes.DunyaUlkeleri.dto.response.ConquestSessionStateDto;
 import com.gunes.DunyaUlkeleri.dto.response.CreateConquestSessionResponse;
 import com.gunes.DunyaUlkeleri.dto.response.JoinConquestSessionResponse;
 import com.gunes.DunyaUlkeleri.service.ConquestGameService;
+import com.gunes.DunyaUlkeleri.service.impl.SocialAccessService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -27,6 +28,7 @@ public class ConquestRestController {
 
     private final ConquestGameService conquestGameService;
     private final SimpMessagingTemplate messagingTemplate;
+    private final SocialAccessService socialAccess;
 
     // Oda oluşturma
     @PostMapping("/sessions")
@@ -34,6 +36,7 @@ public class ConquestRestController {
             @RequestBody CreateConquestSessionRequest request,
             Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         if (request == null) {
             request = new CreateConquestSessionRequest();
         }
@@ -52,6 +55,7 @@ public class ConquestRestController {
             @RequestBody JoinConquestSessionRequest request,
             Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         if (request == null) {
             request = new JoinConquestSessionRequest();
         }
@@ -69,6 +73,7 @@ public class ConquestRestController {
             @RequestBody CreateConquestSessionRequest request,
             Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         if (request == null) {
             request = new CreateConquestSessionRequest();
         }
@@ -101,8 +106,10 @@ public class ConquestRestController {
     @PostMapping("/sessions/{sessionId}/pause")
     public ResponseEntity<ConquestSessionStateDto> pauseSession(
             @PathVariable String sessionId,
-            @RequestBody StartConquestGameRequest request
+            @RequestBody StartConquestGameRequest request,
+            Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         final StartConquestGameRequest effective = request == null ? new StartConquestGameRequest() : request;
         if (effective.getSessionId() == null || effective.getSessionId().isBlank()) {
             effective.setSessionId(sessionId);
@@ -115,8 +122,10 @@ public class ConquestRestController {
     @PostMapping("/sessions/{sessionId}/resume")
     public ResponseEntity<ConquestSessionStateDto> resumeSession(
             @PathVariable String sessionId,
-            @RequestBody StartConquestGameRequest request
+            @RequestBody StartConquestGameRequest request,
+            Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         final StartConquestGameRequest effective = request == null ? new StartConquestGameRequest() : request;
         if (effective.getSessionId() == null || effective.getSessionId().isBlank()) {
             effective.setSessionId(sessionId);
@@ -128,7 +137,9 @@ public class ConquestRestController {
 
     // Mevcut state
     @GetMapping("/sessions/{sessionId}")
-    public ResponseEntity<ConquestSessionStateDto> getSessionState(@PathVariable String sessionId) {
+    public ResponseEntity<ConquestSessionStateDto> getSessionState(
+            @PathVariable String sessionId, Authentication authentication) {
+        socialAccess.requireAllowed(authentication.getName());
         return ResponseEntity.ok(conquestGameService.getSessionState(sessionId));
     }
 

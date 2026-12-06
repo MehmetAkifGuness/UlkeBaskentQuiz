@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Test backend
+        working-directory: DunyaUlkeleri
+        run: bash ./mvnw -q test
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.3
+          channel: stable
+          cache: true
+      - name: Get Flutter dependencies
+        working-directory: dunya_ulkeleri_flutter
+        run: flutter pub get
+      - name: Analyze Flutter code
+        working-directory: dunya_ulkeleri_flutter
+        run: flutter analyze
+      - name: Test Flutter code
+        working-directory: dunya_ulkeleri_flutter
+        run: flutter test
+      - name: Test map data
+        working-directory: dunya_ulkeleri_flutter
+        run: python -m unittest discover -s tools -p 'test_*.py'
+      - name: Check generated country catalog
+        working-directory: dunya_ulkeleri_flutter
+        run: |
+          dart run tools/generate_country_catalog.dart
+          git diff --exit-code -- assets/countries/country_catalog.json

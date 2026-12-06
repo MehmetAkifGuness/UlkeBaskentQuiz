@@ -22,7 +22,10 @@ class AuthProvider with ChangeNotifier {
   String? get username => _username;
   bool get isLoading => _isLoading;
 
-  Future<void> updateSession({required String token, required String username}) async {
+  Future<void> updateSession({
+    required String token,
+    required String username,
+  }) async {
     _token = token;
     _username = username;
 
@@ -30,30 +33,6 @@ class AuthProvider with ChangeNotifier {
     await _secureStorage.write(key: 'username', value: username);
 
     notifyListeners();
-  }
-
-  // Misafir olarak giriş yapma fonksiyonu
-  Future<bool> loginAsGuest() async {
-    _isLoading = true;
-    notifyListeners();
-
-    try {
-      final authData = await _authService.guestLogin();
-      _token = authData.token;
-      _username = authData.username;
-
-      // 🚨 GÜVENLİK YAMASI: Token'ı cihaza ŞİFRELİ olarak kaydet
-      await _secureStorage.write(key: 'token', value: _token!);
-      await _secureStorage.write(key: 'username', value: _username!);
-
-      return true;
-    } catch (e) {
-      debugPrint("Misafir giriş hatası: $e");
-      return false;
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
   }
 
   // giriş yapma
@@ -82,6 +61,23 @@ class AuthProvider with ChangeNotifier {
       notifyListeners();
       debugPrint("GİRİŞ HATASI: $e"); // Hatayı terminale yazdır
       return AuthModel(message: errorMessageFrom(e));
+    }
+  }
+
+  Future<AuthModel> loginWithGoogle(String idToken) async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      final result = await _authService.googleLogin(idToken);
+      if (result.token != null && result.username != null) {
+        await updateSession(token: result.token!, username: result.username!);
+      }
+      return result;
+    } catch (error) {
+      return AuthModel(message: errorMessageFrom(error));
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
   }
 
@@ -146,6 +142,15 @@ class AuthProvider with ChangeNotifier {
       return false;
     }
 
+    try {
+      if (!await _authService.isSessionValid(storedToken)) {
+        await logout();
+        return false;
+      }
+    } catch (_) {
+      // Ağ geçici olarak yoksa kayıtlı oturumu koru.
+    }
+
     _token = storedToken;
     _username = storedUsername;
 
@@ -165,8 +170,10 @@ class AuthProvider with ChangeNotifier {
       final exp = decoded['exp'];
       if (exp is! num) return false;
 
-      final expiry =
-          DateTime.fromMillisecondsSinceEpoch(exp.toInt() * 1000, isUtc: true);
+      final expiry = DateTime.fromMillisecondsSinceEpoch(
+        exp.toInt() * 1000,
+        isUtc: true,
+      );
       return expiry.isBefore(DateTime.now().toUtc());
     } catch (_) {
       return true;

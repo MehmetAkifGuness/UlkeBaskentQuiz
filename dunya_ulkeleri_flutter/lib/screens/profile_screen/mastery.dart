@@ -1,4 +1,4 @@
-﻿part of '../profile_screen.dart';
+part of '../profile_screen.dart';
 
 class _ContinentInfo {
   final String name;
@@ -63,8 +63,9 @@ class _MasteryCard extends StatelessWidget {
     final c2c = scores['${continent.name}_COUNTRY_TO_CAPITAL'] ?? 0;
     final c2cRev = scores['${continent.name}_CAPITAL_TO_COUNTRY'] ?? 0;
     final mixed = scores['${continent.name}_MIXED'] ?? 0;
+    final flag = scores['${continent.name}_FLAG_TO_COUNTRY'] ?? 0;
 
-    final best = math.max(c2c, math.max(c2cRev, mixed));
+    final best = math.max(flag, math.max(c2c, math.max(c2cRev, mixed)));
     final maxScore = continent.questions * 2000;
     final percentage = maxScore <= 0 ? 0.0 : (best / maxScore).clamp(0.0, 1.0);
 
@@ -152,10 +153,7 @@ class _MasteryCard extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          _MasteryRing(
-            percentage: percentage,
-            color: labelColor,
-          ),
+          _MasteryRing(percentage: percentage, color: labelColor),
         ],
       ),
     );
@@ -227,4 +225,3 @@ class _MasteryLabel {
     return const _MasteryLabel('Kötü', AppColors.errorRed);
   }
 }
-

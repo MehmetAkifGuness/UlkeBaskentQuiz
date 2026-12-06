@@ -121,12 +121,8 @@ public class ConquestQuickMatchService {
             CreateConquestSessionRequest request
     ) {
         final String username = safeTrim(request == null ? null : request.getUsername());
-        final String colorHex = safeTrim(request == null ? null : request.getColorHex());
         if (username == null || username.isBlank()) {
             throw AppException.badRequest("USERNAME_REQUIRED", "Kullanıcı adı boş olamaz.");
-        }
-        if (colorHex == null || colorHex.isBlank()) {
-            throw AppException.badRequest("COLOR_REQUIRED", "Renk bilgisi (colorHex) boş olamaz.");
         }
 
         final String waitingUsername = Optional.ofNullable(waiting.getPlayers())
@@ -134,15 +130,6 @@ public class ConquestQuickMatchService {
                 .stream()
                 .filter(Objects::nonNull)
                 .map(ConquestPlayer::getUsername)
-                .filter(Objects::nonNull)
-                .findFirst()
-                .orElse(null);
-
-        final String waitingColorHex = Optional.ofNullable(waiting.getPlayers())
-                .orElseGet(List::of)
-                .stream()
-                .filter(Objects::nonNull)
-                .map(ConquestPlayer::getColorHex)
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElse(null);
@@ -162,22 +149,11 @@ public class ConquestQuickMatchService {
             );
         }
 
-        final String normalizedColor = normalizeColorHex(colorHex);
-        final String normalizedWaitingColor = normalizeColorHex(waitingColorHex);
-        if (!normalizedColor.isBlank()
-                && !normalizedWaitingColor.isBlank()
-                && normalizedColor.equalsIgnoreCase(normalizedWaitingColor)) {
-            throw AppException.conflict(
-                    "COLOR_TAKEN",
-                    "Bu renk zaten seçildi. Lütfen farklı bir renk seçin."
-            );
-        }
-
         final String playerId = UUID.randomUUID().toString();
         final ConquestPlayer player = new ConquestPlayer(
                 playerId,
                 username,
-                colorHex,
+                null,
                 ConquestPlayerType.HUMAN,
                 0,
                 0,
@@ -196,6 +172,8 @@ public class ConquestQuickMatchService {
                 );
             }
 
+            player.setColorHex(ConquestPlayerColors.opponentOf(
+                    waiting.getPlayers().get(0).getColorHex()));
             waiting.addPlayer(player);
             waiting.setStatus(ConquestGameStatus.STARTED);
 
@@ -253,23 +231,6 @@ public class ConquestQuickMatchService {
 
     private static String safeTrim(String value) {
         return value == null ? null : value.trim();
-    }
-
-    private static String normalizeColorHex(String raw) {
-        final String v = safeTrim(raw);
-        if (v == null || v.isBlank()) return "";
-
-        String cleaned = v.replace("#", "");
-        if (cleaned.startsWith("0x") || cleaned.startsWith("0X")) {
-            cleaned = cleaned.substring(2);
-        }
-        cleaned = cleaned.trim().toUpperCase();
-
-        if (cleaned.length() == 6) {
-            cleaned = "FF" + cleaned;
-        }
-
-        return cleaned;
     }
 
     private static String normalizeContinentFilter(String value) {

@@ -14,6 +14,7 @@ class ConquestWebSocketService {
   StompUnsubscribe? _errorUnsubscribe;
 
   String? _connectedSessionId;
+  String? _token;
   int _generation = 0;
   bool _isManualDisconnect = false;
 
@@ -40,6 +41,7 @@ class ConquestWebSocketService {
 
   void connect({
     required String sessionId,
+    required String token,
     required void Function(ConquestSessionState state) onState,
     required void Function(String message) onError,
     void Function()? onConnected,
@@ -52,6 +54,7 @@ class ConquestWebSocketService {
     _reconnectAttempt = 0;
 
     _connectedSessionId = sessionId;
+    _token = token;
     _onState = onState;
     _onError = onError;
     _onConnected = onConnected;
@@ -72,6 +75,7 @@ class ConquestWebSocketService {
     _client?.deactivate();
     _client = null;
     _connectedSessionId = null;
+    _token = null;
     _onState = null;
     _onError = null;
     _onConnected = null;
@@ -90,6 +94,7 @@ class ConquestWebSocketService {
     _client = StompClient(
       config: StompConfig.sockJS(
         url: wsUrl,
+        stompConnectHeaders: {'Authorization': 'Bearer $_token'},
         // Sabit reconnectDelay "thundering herd" riski yaratıyor.
         // 0ms -> otomatik reconnect kapalı. Backoff+jitter'i biz yönetiyoruz.
         reconnectDelay: Duration.zero,
@@ -113,9 +118,11 @@ class ConquestWebSocketService {
                 if (decoded is Map<String, dynamic>) {
                   onState(ConquestSessionState.fromJson(decoded));
                 } else if (decoded is Map) {
-                  onState(ConquestSessionState.fromJson(
-                    Map<String, dynamic>.from(decoded),
-                  ));
+                  onState(
+                    ConquestSessionState.fromJson(
+                      Map<String, dynamic>.from(decoded),
+                    ),
+                  );
                 }
               } catch (e) {
                 onError("State parse hatası: $e");
@@ -204,8 +211,9 @@ class ConquestWebSocketService {
 
     final int safeAttempt = attempt < 0 ? 0 : (attempt > 10 ? 10 : attempt);
     final int rawSeconds = baseSeconds * (1 << safeAttempt);
-    final int seconds =
-        rawSeconds < 1 ? 1 : (rawSeconds > maxSeconds ? maxSeconds : rawSeconds);
+    final int seconds = rawSeconds < 1
+        ? 1
+        : (rawSeconds > maxSeconds ? maxSeconds : rawSeconds);
     final int jitterMs = _random.nextInt(750);
 
     return Duration(seconds: seconds, milliseconds: jitterMs);

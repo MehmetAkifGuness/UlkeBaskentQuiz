@@ -20,10 +20,10 @@ import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  try {
-    await dotenv.load(fileName: ".env.local");
-  } catch (_) {
-    await dotenv.load(fileName: ".env");
+  await dotenv.load(fileName: '.env');
+  const apiBaseUrlOverride = String.fromEnvironment('API_BASE_URL_OVERRIDE');
+  if (apiBaseUrlOverride.isNotEmpty) {
+    dotenv.env['API_BASE_URL'] = apiBaseUrlOverride;
   }
 
   unawaited(CountryCatalogService().preload());

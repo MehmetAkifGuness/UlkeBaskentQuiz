@@ -33,7 +33,8 @@ public class LeaderboardServiceImpl implements LeaderboardService {
     private final LeagueService leagueService;
 
     @Override
-    public List<LeaderboardEntryResponse> getCategoryLeaderboard(String category, String mode) {
+    public List<LeaderboardEntryResponse> getCategoryLeaderboard(String category, String mode,
+                                                                 String viewerUsername) {
         List<Object[]> rows;
         if ("DailyChallenge".equals(category)) {
             LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
@@ -77,12 +78,16 @@ public class LeaderboardServiceImpl implements LeaderboardService {
             Integer score = toInteger(row[1]);
             Integer avatarId = (row.length > 2) ? toInteger(row[2]) : null;
             boolean hasCustomAvatar = (row.length > 3) && Boolean.TRUE.equals(row[3]);
+            User user = username == null ? null : userRepository.findByUsername(username).orElse(null);
+            boolean protectedIdentity = PublicPlayerIdentity.isProtected(user);
 
             LeaderboardEntryResponse dto = new LeaderboardEntryResponse();
-            dto.setUsername(username);
+            dto.setUsername(username != null && username.equals(viewerUsername)
+                    ? username : PublicPlayerIdentity.name(user, out.size() + 1));
             dto.setScore(score);
-            dto.setAvatarId(avatarId);
-            dto.setHasCustomAvatar(hasCustomAvatar);
+            dto.setAvatarId(protectedIdentity ? 1 : avatarId);
+            dto.setHasCustomAvatar(!protectedIdentity && hasCustomAvatar);
+            dto.setCurrentUser(username != null && username.equals(viewerUsername));
             out.add(dto);
         }
         return out;
@@ -125,11 +130,12 @@ public class LeaderboardServiceImpl implements LeaderboardService {
     private LeagueLeaderboardEntryResponse toLeagueEntry(User user, int rank, String currentUsername) {
         LeagueLeaderboardEntryResponse entry = new LeagueLeaderboardEntryResponse();
         entry.setRank(rank);
-        entry.setUsername(user.getUsername());
+        entry.setUsername(user.getUsername().equals(currentUsername)
+                ? user.getUsername() : PublicPlayerIdentity.name(user, rank));
         entry.setTrophies(user.getTrophies());
         entry.setLeague(leagueService.leagueNameOf(user.getTrophies()));
-        entry.setAvatarId(user.getAvatarId());
-        entry.setHasCustomAvatar(user.getCustomAvatar() != null && user.getCustomAvatar().length > 0);
+        entry.setAvatarId(PublicPlayerIdentity.avatarId(user));
+        entry.setHasCustomAvatar(PublicPlayerIdentity.hasPublicCustomAvatar(user));
         entry.setCurrentUser(user.getUsername().equals(currentUsername));
         return entry;
     }

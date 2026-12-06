@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dünya Pusulası Hesap Silme</title>
+  <link rel="stylesheet" href="/legal.css">
+  <script src="/delete.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Dünya Pusulası Hesap Silme</h1>
+  <p class="meta">Geliştirici: gunes</p>
+  <p>Hesabınızı uygulamada <strong>Ayarlar → Hesabı Sil</strong> yoluyla silebilirsiniz. Parolalı hesabınız varsa bu sayfadan da silme isteği başlatabilirsiniz. Hesabınız ve kalıcı profil/oyun kayıtları silinir; işlem geri alınamaz. Google ile açılmış parolasız hesaplar uygulamadan veya destek adresine yazarak silme talep edebilir.</p>
+  <form id="delete-form" class="card" method="post" action="/account-deletion" autocomplete="off">
+    <label for="username">Kullanıcı adı</label>
+    <input id="username" name="username" required autocomplete="username">
+    <label for="password">Parola</label>
+    <input id="password" name="password" type="password" required autocomplete="current-password">
+    <label for="confirmation">Onaylamak için SİL yazın</label>
+    <input id="confirmation" name="confirmation" required autocomplete="off">
+    <button type="submit">Hesabımı Kalıcı Olarak Sil</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+  <p>Parolanızı bilmiyorsanız uygulamadaki şifre sıfırlama yolunu kullanın veya <a href="mailto:gunesmehmetakif288@gmail.com?subject=Dunya%20Pusulasi%20hesap%20silme">gunesmehmetakif288@gmail.com</a> adresine hesap silme talebi gönderin. Güvenlik için e-postada parolanızı paylaşmayın.</p>
+  <p><a href="/privacy">Gizlilik Politikası</a></p>
+</main>
+</body>
+</html>

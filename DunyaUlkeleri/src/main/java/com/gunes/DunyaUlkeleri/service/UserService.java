@@ -8,6 +8,8 @@ public interface UserService {
     // updateWinStreak metodunu tamamen sildik, sadece profil getirme kaldı.
     // Parametre olarak artık 'email' değil 'username' alıyor.
     UserProfileResponse getUserProfile(String username);
+    UserProfileResponse updateLeaderboardNameVisibility(String username, boolean visible);
+    UserProfileResponse updateLeaderboardAvatarVisibility(String username, boolean visible);
     void updateAvatar(String username, Integer avatarId);
 
     AuthResponse updateUsername(String username, String newUsername);

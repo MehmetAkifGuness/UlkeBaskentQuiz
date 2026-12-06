@@ -30,4 +30,32 @@ void main() {
 
     expect(tappedIndex, 1);
   });
+
+  testWidgets('GeoBottomNav keeps buttons above system navigation inset', (
+    tester,
+  ) async {
+    Widget app(double bottomInset) => MaterialApp(
+      home: MediaQuery(
+        data: MediaQueryData(padding: EdgeInsets.only(bottom: bottomInset)),
+        child: Scaffold(
+          bottomNavigationBar: GeoBottomNav(
+            currentIndex: 0,
+            items: const [
+              GeoNavItem(icon: Icons.home_rounded, label: 'Anasayfa'),
+              GeoNavItem(icon: Icons.public_rounded, label: 'Harita'),
+            ],
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(app(0));
+    final originalBottom = tester.getBottomLeft(find.text('Anasayfa')).dy;
+    await tester.pumpWidget(app(32));
+    await tester.pumpAndSettle();
+    final insetBottom = tester.getBottomLeft(find.text('Anasayfa')).dy;
+
+    expect(originalBottom - insetBottom, 32);
+  });
 }

@@ -24,9 +24,6 @@ public class GameSessionCleanupService {
                 gameSessionRepository.findByUserAndIsFinishedFalse(user);
         if (abandonedSessions.isEmpty()) return;
 
-        for (GameSession abandoned : abandonedSessions) {
-            abandoned.setFinished(true);
-        }
-        gameSessionRepository.saveAll(abandonedSessions);
+        gameSessionRepository.deleteAll(abandonedSessions);
     }
 }

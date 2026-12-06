@@ -2,6 +2,7 @@ package com.gunes.DunyaUlkeleri.service.impl;
 
 import java.time.LocalDate;
 import java.util.Optional;
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.unit.DataSize;
@@ -52,6 +53,37 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
+    public UserProfileResponse updateLeaderboardNameVisibility(String username, boolean visible) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Kullanıcı bulunamadı."));
+        if (user.isGuest() || !user.isVerified()) {
+            throw AppException.forbidden("LEADERBOARD_NAME_NOT_ALLOWED",
+                    "Sıralamada ad göstermek için doğrulanmış hesap gerekir.");
+        }
+        user.setShowUsernameOnLeaderboard(visible);
+        if (!visible) user.setShowAvatarOnLeaderboard(false);
+        return toUserProfileResponse(user);
+    }
+
+    @Override
+    @Transactional
+    public UserProfileResponse updateLeaderboardAvatarVisibility(String username, boolean visible) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Kullanıcı bulunamadı."));
+        if (user.isGuest() || !user.isVerified()) {
+            throw AppException.forbidden("LEADERBOARD_AVATAR_NOT_ALLOWED",
+                    "Sıralamada fotoğraf göstermek için doğrulanmış hesap gerekir.");
+        }
+        if (visible && !user.isShowUsernameOnLeaderboard()) {
+            throw AppException.badRequest("LEADERBOARD_NAME_REQUIRED",
+                    "Fotoğrafı göstermek için önce kullanıcı adını göstermeyi açın.");
+        }
+        user.setShowAvatarOnLeaderboard(visible);
+        return toUserProfileResponse(user);
+    }
+
+    @Override
+    @Transactional
     public void updateAvatar(String username, Integer avatarId) {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Kullanıcı bulunamadı."));
@@ -66,6 +98,10 @@ public class UserServiceImpl implements UserService {
     public AuthResponse updateUsername(String username, String newUsername) {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Kullanıcı bulunamadı."));
+        if (user.isGuest()) {
+            throw AppException.forbidden("USERNAME_NOT_ALLOWED",
+                    "Bu hesapta kullanıcı adı değiştirilemez.");
+        }
 
         String normalized = newUsername == null ? null : newUsername.trim();
         if (normalized == null || normalized.isBlank()) {
@@ -96,7 +132,8 @@ public class UserServiceImpl implements UserService {
             throw AppException.conflict("USERNAME_TAKEN", "Bu kullanıcı adı zaten kullanılıyor.");
         }
 
-        String token = jwtUtil.generateToken(normalized);
+        user.setActiveTokenId(UUID.randomUUID().toString());
+        String token = jwtUtil.generateToken(normalized, user.getActiveTokenId());
         AuthResponse response = new AuthResponse();
         response.setToken(token);
         response.setUsername(normalized);
@@ -109,6 +146,10 @@ public class UserServiceImpl implements UserService {
     public UserProfileResponse uploadCustomAvatar(String username, byte[] imageBytes, String contentType) {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Kullanıcı bulunamadı."));
+        if (user.isGuest()) {
+            throw AppException.forbidden("AVATAR_NOT_ALLOWED",
+                    "Bu hesapta özel profil fotoğrafı kullanılamaz.");
+        }
 
         if (imageBytes == null || imageBytes.length == 0) {
             throw AppException.badRequest("AVATAR_IMAGE_REQUIRED", "Profil fotoğrafı boş olamaz.");
@@ -149,12 +190,7 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Kullanıcı bulunamadı."));
 
-        // FK constraint hatası almamak için önce bağımlı verileri temizle.
-        user.getFailedQuestions().clear();
-        user.getCategoryBestScores().clear();
-        gameSessionRepository.deleteByUser(user);
-
-        userRepository.delete(user);
+        deleteUserData(user);
 
         try {
             userRepository.flush();
@@ -163,6 +199,13 @@ public class UserServiceImpl implements UserService {
                     "USER_DELETE_CONSTRAINT",
                     "Hesap silinemedi. Lütfen daha sonra tekrar deneyin.");
         }
+    }
+
+    private void deleteUserData(User user) {
+        user.getFailedQuestions().clear();
+        user.getCategoryBestScores().clear();
+        gameSessionRepository.deleteByUser(user);
+        userRepository.delete(user);
     }
 
     private UserProfileResponse toUserProfileResponse(User user) {
@@ -185,6 +228,8 @@ public class UserServiceImpl implements UserService {
         response.setTrophySeason(user.getTrophySeason());
         response.setSeasonDaysRemaining(leagueService.daysRemainingInSeason());
         response.setHasCustomAvatar(user.getCustomAvatar() != null && user.getCustomAvatar().length > 0);
+        response.setShowUsernameOnLeaderboard(user.isShowUsernameOnLeaderboard());
+        response.setShowAvatarOnLeaderboard(user.isShowAvatarOnLeaderboard());
 
         boolean playedToday = user.getLastDailyDate() != null && user.getLastDailyDate().equals(LocalDate.now());
         response.setHasPlayedDaily(playedToday);

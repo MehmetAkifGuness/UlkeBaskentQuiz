@@ -22,6 +22,8 @@ class UserProfileModel {
 
   final int avatarId;
   final bool hasCustomAvatar;
+  final bool showUsernameOnLeaderboard;
+  final bool showAvatarOnLeaderboard;
   final Uint8List? customAvatarBytes;
 
   UserProfileModel({
@@ -43,6 +45,8 @@ class UserProfileModel {
     required this.dailyStreak,
     required this.avatarId,
     required this.hasCustomAvatar,
+    this.showUsernameOnLeaderboard = false,
+    this.showAvatarOnLeaderboard = false,
     this.customAvatarBytes,
   });
 
@@ -50,6 +54,8 @@ class UserProfileModel {
     String? username,
     int? avatarId,
     bool? hasCustomAvatar,
+    bool? showUsernameOnLeaderboard,
+    bool? showAvatarOnLeaderboard,
     int? trophies,
     String? league,
     int? leagueMinTrophies,
@@ -71,7 +77,8 @@ class UserProfileModel {
       league: league ?? this.league,
       leagueMinTrophies: leagueMinTrophies ?? this.leagueMinTrophies,
       nextLeague: nextLeague ?? this.nextLeague,
-      nextLeagueMinTrophies: nextLeagueMinTrophies ?? this.nextLeagueMinTrophies,
+      nextLeagueMinTrophies:
+          nextLeagueMinTrophies ?? this.nextLeagueMinTrophies,
       trophiesToNextLeague: trophiesToNextLeague ?? this.trophiesToNextLeague,
       trophySeason: trophySeason ?? this.trophySeason,
       seasonDaysRemaining: seasonDaysRemaining ?? this.seasonDaysRemaining,
@@ -79,6 +86,10 @@ class UserProfileModel {
       dailyStreak: dailyStreak,
       avatarId: avatarId ?? this.avatarId,
       hasCustomAvatar: hasCustomAvatar ?? this.hasCustomAvatar,
+      showUsernameOnLeaderboard:
+          showUsernameOnLeaderboard ?? this.showUsernameOnLeaderboard,
+      showAvatarOnLeaderboard:
+          showAvatarOnLeaderboard ?? this.showAvatarOnLeaderboard,
       customAvatarBytes: identical(customAvatarBytes, _noValue)
           ? this.customAvatarBytes
           : customAvatarBytes as Uint8List?,
@@ -97,16 +108,18 @@ class UserProfileModel {
       league: (json['league'] ?? '').toString(),
       leagueMinTrophies: ((json['leagueMinTrophies'] ?? 0) as num).toInt(),
       nextLeague: (json['nextLeague'] ?? '').toString(),
-      nextLeagueMinTrophies:
-          ((json['nextLeagueMinTrophies'] ?? 0) as num).toInt(),
-      trophiesToNextLeague:
-          ((json['trophiesToNextLeague'] ?? 0) as num).toInt(),
+      nextLeagueMinTrophies: ((json['nextLeagueMinTrophies'] ?? 0) as num)
+          .toInt(),
+      trophiesToNextLeague: ((json['trophiesToNextLeague'] ?? 0) as num)
+          .toInt(),
       trophySeason: ((json['trophySeason'] ?? 0) as num).toInt(),
       seasonDaysRemaining: ((json['seasonDaysRemaining'] ?? 0) as num).toInt(),
       hasPlayedDaily: json['hasPlayedDaily'] ?? false,
       dailyStreak: json['dailyStreak'] ?? 0,
       avatarId: json['avatarId'] ?? 1,
       hasCustomAvatar: json['hasCustomAvatar'] ?? false,
+      showUsernameOnLeaderboard: json['showUsernameOnLeaderboard'] == true,
+      showAvatarOnLeaderboard: json['showAvatarOnLeaderboard'] == true,
     );
   }
 }

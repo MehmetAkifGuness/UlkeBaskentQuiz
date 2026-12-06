@@ -25,6 +25,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtUtil jwtUtil;
     private final UserRepository userRepository;
     private final ObjectMapper objectMapper;
+    private final LegacyClientSupport legacyClientSupport;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -60,16 +61,32 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            boolean userExists = userRepository.existsByUsername(username);
-
-            if (userExists && jwtUtil.validateToken(jwt, username)) {
-                // ✅ DÜZELTİLDİ: Principal olarak sadece username (String) veriyoruz.
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        username, null, new ArrayList<>());
-                
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
+            final String tokenId = jwtUtil.extractTokenId(jwt);
+            final var activeTokenId = userRepository.findActiveTokenIdByUsername(username);
+            boolean currentSession = tokenId != null
+                    && activeTokenId.filter(tokenId::equals).isPresent();
+            if (!currentSession && tokenId == null && activeTokenId.isEmpty()
+                    && legacyClientSupport.isActive()) {
+                currentSession = userRepository.existsByUsername(username);
             }
+
+            if (!currentSession || !jwtUtil.validateToken(jwt, username)) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.setContentType("application/json;charset=UTF-8");
+                objectMapper.writeValue(response.getWriter(), ApiErrorResponse.of(
+                        HttpStatus.UNAUTHORIZED,
+                        "SESSION_EXPIRED",
+                        "Bu oturum başka bir cihazdan giriş yapıldığı için geçersiz.",
+                        request.getRequestURI(),
+                        null
+                ));
+                return;
+            }
+
+            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                    username, null, new ArrayList<>());
+            authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            SecurityContextHolder.getContext().setAuthentication(authToken);
         }
         
         filterChain.doFilter(request, response);

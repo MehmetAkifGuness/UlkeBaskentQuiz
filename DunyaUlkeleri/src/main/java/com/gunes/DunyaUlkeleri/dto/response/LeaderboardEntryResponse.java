@@ -8,4 +8,5 @@ public class LeaderboardEntryResponse {
     private Integer score;
     private Integer avatarId;
     private boolean hasCustomAvatar;
+    private boolean currentUser;
 }

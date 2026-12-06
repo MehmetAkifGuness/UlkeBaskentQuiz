@@ -1,13 +1,50 @@
 part of '../conquest_online_game_screen.dart';
 
 extension _ConquestOnlineGameNavigation on _ConquestOnlineGameScreenState {
+  Future<void> _exitToMainMenu(BuildContext context) async {
+    if (_isReturningToLobby) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Oyundan çıkılsın mı?'),
+        content: const Text('Maçtan çıkarsan hükmen mağlup sayılırsın.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Ana Menüye Çık'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    _isReturningToLobby = true;
+    final provider = context.read<ConquestMultiplayerProvider>();
+    final left = await provider.leaveSession(
+      token: context.read<AuthProvider>().token,
+    );
+    if (context.mounted && left) {
+      Navigator.pushAndRemoveUntil(
+        context,
+        FadePageRoute(page: const MainScreen()),
+        (route) => false,
+      );
+    }
+    _isReturningToLobby = false;
+  }
+
   Future<void> _returnToLobby(BuildContext context) async {
     if (_isReturningToLobby) return;
     _isReturningToLobby = true;
 
     final provider = context.read<ConquestMultiplayerProvider>();
     final shouldPause = provider.isGameStarted;
-    final paused = !shouldPause ||
+    final paused =
+        !shouldPause ||
         await provider.pauseGame(token: context.read<AuthProvider>().token);
 
     if (context.mounted && paused) {
@@ -47,18 +84,21 @@ class _ConquestOnlineGameView extends StatelessWidget {
       state._showFinishedDialog(provider);
     }
 
-    final targetName = context.select<ConquestMultiplayerProvider, String?>(
+    final targetName =
+        context.select<ConquestMultiplayerProvider, String?>(
           (p) => p.currentTargetName,
         ) ??
         '...';
-    final room = (context.select<ConquestMultiplayerProvider, String?>(
-              (p) => p.roomCode,
-            ) ??
-            '')
-        .trim();
-    final sessionState = context.select<ConquestMultiplayerProvider, ConquestSessionState?>(
-      (p) => p.sessionState,
-    );
+    final room =
+        (context.select<ConquestMultiplayerProvider, String?>(
+                  (p) => p.roomCode,
+                ) ??
+                '')
+            .trim();
+    final sessionState = context
+        .select<ConquestMultiplayerProvider, ConquestSessionState?>(
+          (p) => p.sessionState,
+        );
     final status = (sessionState?.status ?? '').toUpperCase();
     final players = sessionState?.players ?? const [];
     final lastMessage = sessionState?.lastEventMessage?.trim();
@@ -77,6 +117,11 @@ class _ConquestOnlineGameView extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Online Dünya Fethi'),
           actions: [
+            IconButton(
+              tooltip: 'Ana Menüye Çık',
+              icon: const Icon(Icons.exit_to_app_rounded),
+              onPressed: () => state._exitToMainMenu(context),
+            ),
             IconButton(
               tooltip: 'Lobi',
               icon: const Icon(Icons.meeting_room_outlined),
@@ -136,16 +181,19 @@ class _ConquestOnlineGameView extends StatelessWidget {
                         ),
                       ],
                     ),
-                    if (lastMessage != null && lastMessage.isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      Text(
-                        lastMessage,
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      height: 36,
+                      child: Text(
+                        lastMessage ?? '',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: AppColors.textDark,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
-                    ],
+                    ),
                   ],
                 ),
               ),
@@ -198,7 +246,10 @@ class _ConquestOnlineGameView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              _ConquestOnlineGameMapSection(state: state, provider: provider),
+              state._cachedMapSection ??= _ConquestOnlineGameMapSection(
+                state: state,
+                provider: provider,
+              ),
               if (!isConnected)
                 const Text(
                   'Bağlantı kuruluyor... (WebSocket)',

@@ -1,9 +1,9 @@
 part of '../duel_provider.dart';
 
 extension DuelProviderConnection on DuelProvider {
-  Future<void> connectToCurrentSession() => connectToSession();
+  Future<void> connectToCurrentSession(String token) => connectToSession(token);
 
-  Future<void> connectToSession() async {
+  Future<void> connectToSession(String token) async {
     final sid = sessionId;
     if (sid == null || sid.isEmpty) return;
 
@@ -12,6 +12,7 @@ extension DuelProviderConnection on DuelProvider {
 
     _wsService.connect(
       sessionId: sid,
+      token: token,
       onState: (state) {
         sessionState = state;
         _captureMyAnswerResult(state);

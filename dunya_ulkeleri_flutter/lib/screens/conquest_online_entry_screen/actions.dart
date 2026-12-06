@@ -9,27 +9,27 @@ Future<void> _createRoomImpl(_ConquestOnlineEntryScreenState state) async {
     return;
   }
 
-  final username = (state.context.read<AuthProvider>().username ??
-          state._createUsernameController.text)
-      .trim();
+  final username =
+      (state.context.read<AuthProvider>().username ??
+              state._createUsernameController.text)
+          .trim();
   if (username.isEmpty) {
     state._showSnackOnce('Kullanıcı adı boş olamaz.');
     return;
   }
 
   final provider = state.context.read<ConquestMultiplayerProvider>();
-  await provider.leaveSession(token: token);
+  if (!await provider.leaveSession(token: token)) return;
   final ok = await provider.createOnlineSession(
     token: token,
     username: username,
-    color: state._selectedCreateColor,
     continentFilter: state._selectedContinent,
   );
   if (!ok || !state.mounted) return;
 
-  await Navigator.of(state.context).push(
-    FadePageRoute(page: const ConquestOnlineLobbyScreen()),
-  );
+  await Navigator.of(
+    state.context,
+  ).push(FadePageRoute(page: const ConquestOnlineLobbyScreen()));
 }
 
 Future<void> _quickGameImpl(_ConquestOnlineEntryScreenState state) async {
@@ -41,27 +41,27 @@ Future<void> _quickGameImpl(_ConquestOnlineEntryScreenState state) async {
     return;
   }
 
-  final username = (state.context.read<AuthProvider>().username ??
-          state._createUsernameController.text)
-      .trim();
+  final username =
+      (state.context.read<AuthProvider>().username ??
+              state._createUsernameController.text)
+          .trim();
   if (username.isEmpty) {
     state._showSnackOnce('Kullanıcı adı boş olamaz.');
     return;
   }
 
   final provider = state.context.read<ConquestMultiplayerProvider>();
-  await provider.leaveSession(token: token);
+  if (!await provider.leaveSession(token: token)) return;
   final ok = await provider.quickMatch(
     token: token,
     username: username,
-    color: state._selectedCreateColor,
     continentFilter: state._selectedContinent,
   );
   if (!ok || !state.mounted) return;
 
-  await Navigator.of(state.context).push(
-    FadePageRoute(page: const ConquestOnlineLobbyScreen()),
-  );
+  await Navigator.of(
+    state.context,
+  ).push(FadePageRoute(page: const ConquestOnlineLobbyScreen()));
 }
 
 Future<void> _joinRoomImpl(_ConquestOnlineEntryScreenState state) async {
@@ -74,7 +74,8 @@ Future<void> _joinRoomImpl(_ConquestOnlineEntryScreenState state) async {
   }
 
   final username =
-      (state.context.read<AuthProvider>().username ?? state._joinUsernameController.text)
+      (state.context.read<AuthProvider>().username ??
+              state._joinUsernameController.text)
           .trim();
   if (username.isEmpty) {
     state._showSnackOnce('Kullanıcı adı boş olamaz.');
@@ -88,17 +89,15 @@ Future<void> _joinRoomImpl(_ConquestOnlineEntryScreenState state) async {
   }
 
   final provider = state.context.read<ConquestMultiplayerProvider>();
-  await provider.leaveSession(token: token);
+  if (!await provider.leaveSession(token: token)) return;
   final ok = await provider.joinOnlineSession(
     token: token,
     username: username,
     roomCode: roomCode,
-    color: state._selectedJoinColor,
   );
   if (!ok || !state.mounted) return;
 
-  await Navigator.of(state.context).push(
-    FadePageRoute(page: const ConquestOnlineLobbyScreen()),
-  );
+  await Navigator.of(
+    state.context,
+  ).push(FadePageRoute(page: const ConquestOnlineLobbyScreen()));
 }
-

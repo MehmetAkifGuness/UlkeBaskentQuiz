@@ -1,10 +1,11 @@
 part of '../world_map_screen.dart';
 
 Future<_WorldMapLoadResult> _loadWorldGeoJson(String assetPath) async {
+  await CountryCatalogService().preload();
   // Kullanıcı dostu hata için: dosyayı önce biz okuyup doğruluyoruz.
   final ByteData data = await rootBundle.load(assetPath);
   final Uint8List bytes = data.buffer.asUint8List();
-  final Object decoded = jsonDecode(utf8.decode(bytes));
+  final Object? decoded = await decodeMapGeoJson(bytes);
 
   if (decoded is! Map) {
     throw const FormatException(
@@ -130,12 +131,7 @@ String? _pickIsoCode(Map<String, dynamic> props) {
 }
 
 String? _pickContinent(Map<String, dynamic> props) {
-  const candidates = <String>[
-    'continent',
-    'CONTINENT',
-    'region',
-    'REGION_UN',
-  ];
+  const candidates = <String>['continent', 'CONTINENT', 'region', 'REGION_UN'];
   for (final key in candidates) {
     final raw = props[key];
     final value = raw?.toString().trim();
@@ -209,9 +205,7 @@ Future<void> _openSelectedCountrySheet({
                         onPressed: () => Navigator.of(sheetContext).pop(),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.textDark,
-                          side: const BorderSide(
-                            color: AppColors.borderLight,
-                          ),
+                          side: const BorderSide(color: AppColors.borderLight),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),

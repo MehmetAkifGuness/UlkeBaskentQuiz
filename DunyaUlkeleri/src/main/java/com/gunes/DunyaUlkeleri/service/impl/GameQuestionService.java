@@ -35,7 +35,11 @@ public class GameQuestionService {
         List<String> options = new ArrayList<>();
         String questionText;
 
-        if (askForCapital) {
+        if ("FLAG_TO_COUNTRY".equals(session.getGameMode())) {
+            options.add(question.getCountryName());
+            options.addAll(questionRepository.findRandomWrongCountries(question.getCountryName()));
+            questionText = "Bu bayrak hangi ülkeye ait?";
+        } else if (askForCapital) {
             options.add(question.getCapitalName());
             options.addAll(questionRepository.findRandomWrongAnswers(question.getCapitalName()));
             questionText = question.getCountryName() + " ülkesinin başkenti neresidir?";
@@ -121,7 +125,12 @@ public class GameQuestionService {
         String correctAnswer;
         String questionText;
 
-        if (askForCapital) {
+        if ("FLAG_TO_COUNTRY".equals(session.getGameMode())) {
+            correctAnswer = question.getCountryName();
+            options.add(correctAnswer);
+            options.addAll(questionRepository.findRandomWrongCountries(correctAnswer));
+            questionText = "Bu bayrak hangi ülkeye ait?";
+        } else if (askForCapital) {
             correctAnswer = question.getCapitalName();
             options.add(correctAnswer);
             options.addAll(questionRepository.findRandomWrongAnswers(correctAnswer));

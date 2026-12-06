@@ -6,6 +6,7 @@ import '../providers/settings_provider.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/error_message_utils.dart';
+import '../utils/legal_links.dart';
 import 'verify_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -45,12 +46,12 @@ class RegisterScreenState extends State<RegisterScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Üstte ufak bir ikon ekleyelim (Opsiyonel şıklık)
-               Icon(
-                 Icons.person_add_alt_1_rounded,
-                 size: 80,
-                 color: AppColors.primaryBlue,
-               ),
-               SizedBox(height: 20),
+              Icon(
+                Icons.person_add_alt_1_rounded,
+                size: 80,
+                color: AppColors.primaryBlue,
+              ),
+              SizedBox(height: 20),
 
               TextField(
                 controller: _usernameController,
@@ -90,13 +91,13 @@ class RegisterScreenState extends State<RegisterScreen> {
               ),
               SizedBox(height: 30),
 
-               _isLoading
-                   ? CircularProgressIndicator(color: AppColors.primaryBlue)
-                   : ElevatedButton(
-                       style: ElevatedButton.styleFrom(
-                         minimumSize: Size(double.infinity, 55),
-                       ),
-                       onPressed: () async {
+              _isLoading
+                  ? CircularProgressIndicator(color: AppColors.primaryBlue)
+                  : ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: Size(double.infinity, 55),
+                      ),
+                      onPressed: () async {
                         Provider.of<SettingsProvider>(
                           context,
                           listen: false,
@@ -187,6 +188,10 @@ class RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                     ),
+              TextButton(
+                onPressed: () => openPrivacyPolicy(context),
+                child: const Text('Gizlilik Politikası'),
+              ),
             ],
           ),
         ),

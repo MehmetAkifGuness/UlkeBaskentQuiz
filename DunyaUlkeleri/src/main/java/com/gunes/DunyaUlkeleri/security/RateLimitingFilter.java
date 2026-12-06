@@ -26,6 +26,12 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class RateLimitingFilter extends OncePerRequestFilter {
 
+    private static final Rule LOGIN_RULE = new Rule(
+            "login", 10, 10, Duration.ofMinutes(5)
+    );
+    private static final Rule REGISTER_RULE = new Rule(
+            "register", 10, 10, Duration.ofMinutes(10)
+    );
     private static final Rule AVATAR_UPLOAD_RULE = new Rule(
             "avatar_upload",
             5,
@@ -103,6 +109,13 @@ public class RateLimitingFilter extends OncePerRequestFilter {
         String method = request.getMethod();
         String path = request.getRequestURI();
 
+        if ("POST".equalsIgnoreCase(method)
+                && ("/api/auth/login".equals(path) || "/api/auth/google".equals(path))) {
+            return LOGIN_RULE;
+        }
+        if ("POST".equalsIgnoreCase(method) && "/api/auth/register".equals(path)) {
+            return REGISTER_RULE;
+        }
         if ("POST".equalsIgnoreCase(method) && "/api/user/avatar/upload".equals(path)) {
             return AVATAR_UPLOAD_RULE;
         }

@@ -1,4 +1,4 @@
-package com.example.dunya_ulkeleri_flutter
+package com.gunes.dunyapusulasi
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -52,8 +52,9 @@ class _RankList extends StatelessWidget {
               user: users[i],
               avatarBytesByUsername: avatarBytesByUsername,
               highlight:
-                  myUsername != null &&
-                  users[i]['username']?.toString() == myUsername,
+                  users[i]['currentUser'] == true ||
+                  (myUsername != null &&
+                      users[i]['username']?.toString() == myUsername),
             ),
           ),
       ],

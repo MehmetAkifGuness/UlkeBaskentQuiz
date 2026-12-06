@@ -96,7 +96,7 @@ INSERT INTO question (country_name, capital_name, continent) VALUES ('Irak', 'Ba
 INSERT INTO question (country_name, capital_name, continent) VALUES ('İran', 'Tahran', 'Asya') ON CONFLICT (country_name) DO NOTHING;
 INSERT INTO question (country_name, capital_name, continent) VALUES ('İrlanda', 'Dublin', 'Avrupa') ON CONFLICT (country_name) DO NOTHING;
 INSERT INTO question (country_name, capital_name, continent) VALUES ('İspanya', 'Madrid', 'Avrupa') ON CONFLICT (country_name) DO NOTHING;
-INSERT INTO question (country_name, capital_name, continent) VALUES ('İsrail', 'Kudüs', 'Asya') ON CONFLICT (country_name) DO NOTHING;
+INSERT INTO question (country_name, capital_name, continent) VALUES ('İsrail', 'Tel Aviv', 'Asya') ON CONFLICT (country_name) DO NOTHING;
 INSERT INTO question (country_name, capital_name, continent) VALUES ('İsveç', 'Stokholm', 'Avrupa') ON CONFLICT (country_name) DO NOTHING;
 INSERT INTO question (country_name, capital_name, continent) VALUES ('İsviçre', 'Bern', 'Avrupa') ON CONFLICT (country_name) DO NOTHING;
 INSERT INTO question (country_name, capital_name, continent) VALUES ('İtalya', 'Roma', 'Avrupa') ON CONFLICT (country_name) DO NOTHING;

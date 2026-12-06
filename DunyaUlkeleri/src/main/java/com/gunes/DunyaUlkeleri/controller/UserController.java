@@ -12,7 +12,9 @@ import com.gunes.DunyaUlkeleri.util.exception.AppException;
 import com.gunes.DunyaUlkeleri.service.LeaderboardService;
 import com.gunes.DunyaUlkeleri.service.UserProfileQueryService;
 import com.gunes.DunyaUlkeleri.service.UserService;
+import com.gunes.DunyaUlkeleri.service.impl.SocialAccessService;
 import lombok.RequiredArgsConstructor;
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -35,6 +37,12 @@ public class UserController {
     private final UserService userService;
     private final LeaderboardService leaderboardService;
     private final UserProfileQueryService userProfileQueryService;
+    private final SocialAccessService socialAccess;
+
+    @GetMapping("/session")
+    public ResponseEntity<Void> checkSession() {
+        return ResponseEntity.ok().build();
+    }
 
     @GetMapping("/profile")
     public ResponseEntity<UserProfileResponse> getUserProfile() {
@@ -45,6 +53,25 @@ public class UserController {
             return ResponseEntity.ok(response);
         }
         return ResponseEntity.notFound().build(); 
+    }
+
+    @PutMapping("/leaderboard-name-visibility")
+    public ResponseEntity<UserProfileResponse> updateLeaderboardNameVisibility(
+            @RequestBody Boolean visible, Authentication authentication) {
+        if (visible == null) {
+            throw AppException.badRequest("LEADERBOARD_VISIBILITY_REQUIRED", "Görünürlük seçimi gerekli.");
+        }
+        return ResponseEntity.ok(userService.updateLeaderboardNameVisibility(
+                authentication.getName(), visible));
+    }
+
+    @PutMapping("/leaderboard-avatar-visibility")
+    public ResponseEntity<UserProfileResponse> updateLeaderboardAvatarVisibility(
+            @RequestBody Boolean visible, Authentication authentication) {
+        if (visible == null) {
+            throw AppException.badRequest("LEADERBOARD_VISIBILITY_REQUIRED", "Görünürlük seçimi gerekli.");
+        }
+        return ResponseEntity.ok(userService.updateLeaderboardAvatarVisibility(authentication.getName(), visible));
     }
 
     @GetMapping("/my-category-scores")
@@ -63,12 +90,16 @@ public class UserController {
     @GetMapping("/leaderboard/{category}")
     public ResponseEntity<List<LeaderboardEntryResponse>> getCategoryLeaderboard(
             @PathVariable String category,
-            @RequestParam(defaultValue = "MIXED") String mode) {
-        return ResponseEntity.ok(leaderboardService.getCategoryLeaderboard(category, mode));
+            @RequestParam(defaultValue = "MIXED") String mode,
+            Authentication authentication) {
+        socialAccess.requireAllowed(authentication.getName());
+        return ResponseEntity.ok(leaderboardService.getCategoryLeaderboard(
+                category, mode, authentication.getName()));
     }
 
     @GetMapping("/league-leaderboard")
     public ResponseEntity<LeagueLeaderboardResponse> getLeagueLeaderboard(Authentication authentication) {
+        socialAccess.requireAllowed(authentication.getName());
         return ResponseEntity.ok(leaderboardService.getLeagueLeaderboard(authentication.getName()));
     }
 
@@ -104,17 +135,14 @@ public class UserController {
             throw AppException.badRequest("AVATAR_IMAGE_REQUIRED", "Profil fotoğrafı boş olamaz.");
         }
 
+        final byte[] imageBytes;
         try {
-            return ResponseEntity.ok(
-                    userService.uploadCustomAvatar(
-                            username,
-                            avatar.getBytes(),
-                            avatar.getContentType()
-                    )
-            );
-        } catch (Exception e) {
+            imageBytes = avatar.getBytes();
+        } catch (IOException e) {
             throw AppException.badRequest("AVATAR_IMAGE_INVALID", "Profil fotoğrafı okunamadı.");
         }
+        return ResponseEntity.ok(userService.uploadCustomAvatar(
+                username, imageBytes, avatar.getContentType()));
     }
 
     @DeleteMapping("/avatar/custom")
@@ -125,8 +153,9 @@ public class UserController {
     }
 
     @GetMapping("/avatar/image/{username}")
-    public ResponseEntity<byte[]> getCustomAvatarImage(@PathVariable String username) {
-        UserAvatarImageResponse imageResponse = userProfileQueryService.getCustomAvatarImage(username);
+    public ResponseEntity<byte[]> getCustomAvatarImage(@PathVariable String username, Authentication authentication) {
+        UserAvatarImageResponse imageResponse = userProfileQueryService.getCustomAvatarImage(
+                username, authentication.getName());
         byte[] image = imageResponse.bytes();
         String contentType = imageResponse.contentType();
         MediaType mediaType = (contentType == null || contentType.isBlank())

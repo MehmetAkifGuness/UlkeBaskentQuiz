@@ -5,9 +5,6 @@ class _JoinRoomCard extends StatelessWidget {
   final bool isUsernameLocked;
   final TextEditingController usernameController;
   final TextEditingController roomCodeController;
-  final List<_ColorOption> playerColors;
-  final Color selectedColor;
-  final ValueChanged<Color> onColorChanged;
   final VoidCallback onJoinRoom;
 
   const _JoinRoomCard({
@@ -15,9 +12,6 @@ class _JoinRoomCard extends StatelessWidget {
     required this.isUsernameLocked,
     required this.usernameController,
     required this.roomCodeController,
-    required this.playerColors,
-    required this.selectedColor,
-    required this.onColorChanged,
     required this.onJoinRoom,
   });
 
@@ -42,7 +36,9 @@ class _JoinRoomCard extends StatelessWidget {
             enabled: !isBusy,
             readOnly: isUsernameLocked,
             decoration: InputDecoration(
-              labelText: isUsernameLocked ? 'Kullanıcı adı (hesabın)' : 'Kullanıcı adı',
+              labelText: isUsernameLocked
+                  ? 'Kullanıcı adı (hesabın)'
+                  : 'Kullanıcı adı',
               labelStyle: const TextStyle(color: AppColors.textMuted),
               filled: true,
               fillColor: AppColors.surface2.withValues(alpha: 0.55),
@@ -76,21 +72,6 @@ class _JoinRoomCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          const Text(
-            'Oyuncu rengi',
-            style: TextStyle(
-              color: AppColors.textDark,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          _ColorPicker(
-            options: playerColors,
-            selected: selectedColor,
-            enabled: !isBusy,
-            onChanged: onColorChanged,
-          ),
           const SizedBox(height: 14),
           SizedBox(
             width: double.infinity,
@@ -110,5 +91,3 @@ class _JoinRoomCard extends StatelessWidget {
     );
   }
 }
-
-

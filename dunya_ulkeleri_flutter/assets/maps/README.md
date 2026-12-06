@@ -1,26 +1,15 @@
-# Harita Asset'leri
+# Harita verileri
 
-Bu klasöre GeoJSON formatında dünya ülkeleri haritası eklenmelidir. Ülke
-özelliklerinde `name`, `iso_a2` veya `iso_a3` alanları bulunmalıdır.
+`world_map.json`, GeoJSON başlığında `ne_10m_admin_0_countries` olarak tanımlanan [Natural Earth Admin 0 ülke sınırlarıdır](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/). Uygulama bu büyük dosyayı paketlemez. Natural Earth verileri [kamu malıdır](https://www.naturalearthdata.com/about/terms-of-use/).
 
-Beklenen dosyalar:
-- `world_map_simplified.json` (önerilen, performans için sadeleştirilmiş)
-- `world_map.json` (opsiyonel, ham/yüksek detay kaynak)
+- `world_map_display.json`: Dünya haritası ekranında yalnızca sözlükte bulunan 195 ülke. Enlemler, harita bileşeninin Mercator çizimi üzerinde düz aralıklı siyasi harita görünümü elde etmek için görsel olarak dönüştürülmüştür; konum hesabında kullanılmaz.
+- `world_map_simplified.json`: Fetih modlarında ve konum kartlarında kullanılan, başkenti katalogda bulunan 195 ülke.
 
-Not:
-- `world_map_simplified.json`, `world_map.json` üzerinden sadeleştirme (vertex azaltma) yapılarak üretilir.
-- Harita performansı düşük cihazlarda kasıyorsa öncelikle GeoJSON sadeleştirme seviyesini artırın.
+Fetih dosyası gerçek koordinatları korur. Dünya haritası dosyası yalnızca çizim için dönüştürülür. Yeniden üretmek için `dunya_ulkeleri_flutter` dizininde:
 
-Örnek (CLI):
-- `cd dunya_ulkeleri_flutter`
-- `python tools/simplify_world_map_geojson.py --tolerance 0.02`
+```sh
+python tools/simplify_world_map_geojson.py --input assets/maps/world_map.json --output assets/maps/world_map_display.json --catalog assets/countries/country_catalog.json --equirectangular-display --tolerance 0.04
+python tools/simplify_world_map_geojson.py --input assets/maps/world_map.json --output assets/maps/world_map_simplified.json --catalog assets/countries/country_catalog.json --tolerance 0.04
+```
 
-Önerilen veri kaynağı:
-- Natural Earth "Admin 0 - Countries" (GeoJSON / Shapefile'dan dönüştürülmüş)
-
-Beklenen özellik alanları (en az biri yeterlidir):
-- Ülke adı: `name`, `NAME`, `admin`, `ADMIN`
-- ISO kodu: `iso_a2`, `ISO_A2`, `iso_a3`, `ISO_A3` (tercihen `ISO_A3`)
-
-Not:
-- Bu repo, harita verisi eksik olsa bile uygulamanın crash etmemesi için kullanıcı dostu hata mesajı gösterir.
+Siyasi sınırlar veri kaynağının temsilidir; tartışmalı bölgeler ve güncel değişiklikler için ayrıca kaynak kontrolü gerekir.

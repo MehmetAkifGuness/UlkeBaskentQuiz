@@ -30,9 +30,10 @@ class _DuelResultScreenState extends State<DuelResultScreen> {
     final token = context.read<AuthProvider>().token;
     final navigator = Navigator.of(context);
 
-    try {
-      await duel.leaveSession(token: token);
-    } catch (_) {}
+    if (!await duel.leaveSession(token: token)) {
+      if (mounted) setState(() => _isLeaving = false);
+      return;
+    }
 
     if (!mounted) return;
     navigator.pushAndRemoveUntil(
@@ -101,7 +102,12 @@ class _DuelResultScreenState extends State<DuelResultScreen> {
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        _pill('Kategori', (state.category ?? '').trim().isEmpty ? '-' : state.category!.trim()),
+                        _pill(
+                          'Kategori',
+                          (state.category ?? '').trim().isEmpty
+                              ? '-'
+                              : state.category!.trim(),
+                        ),
                         const SizedBox(width: 10),
                         _pill('Mod', modeLabel),
                       ],
@@ -167,13 +173,19 @@ class _DuelResultScreenState extends State<DuelResultScreen> {
     };
   }
 
-  static String _resultTitle(DuelSessionState state, List<DuelPlayerState> players) {
+  static String _resultTitle(
+    DuelSessionState state,
+    List<DuelPlayerState> players,
+  ) {
     final winner = _winnerName(state, players);
     if (winner != null) return 'Kazanan: $winner';
     return 'Berabere';
   }
 
-  static String _resultSubtitle(DuelSessionState state, List<DuelPlayerState> players) {
+  static String _resultSubtitle(
+    DuelSessionState state,
+    List<DuelPlayerState> players,
+  ) {
     final room = (state.roomCode ?? '').trim();
     final parts = <String>[];
     if (room.isNotEmpty) parts.add('Oda: $room');
@@ -183,7 +195,10 @@ class _DuelResultScreenState extends State<DuelResultScreen> {
     return parts.join(' • ');
   }
 
-  static String? _winnerName(DuelSessionState state, List<DuelPlayerState> players) {
+  static String? _winnerName(
+    DuelSessionState state,
+    List<DuelPlayerState> players,
+  ) {
     final raw = (state.winnerUsername ?? '').trim();
     if (raw.isNotEmpty) return raw;
     if (players.length < 2) return null;

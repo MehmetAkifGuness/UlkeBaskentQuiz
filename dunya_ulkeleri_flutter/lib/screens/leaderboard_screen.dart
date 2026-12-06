@@ -38,7 +38,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     'Ligler',
     "🔥 Günün Görevi",
     "♾️ Sonsuz Mod",
-    "Dünya",
     "Avrupa",
     "Asya",
     "Afrika",

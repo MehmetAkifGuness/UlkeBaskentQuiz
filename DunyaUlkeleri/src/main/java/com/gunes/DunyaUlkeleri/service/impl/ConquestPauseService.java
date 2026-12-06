@@ -28,19 +28,12 @@ public class ConquestPauseService {
             if (session.getStatus() != ConquestGameStatus.STARTED) {
                 throw AppException.conflict("GAME_NOT_PAUSABLE", "Oyun şu anda duraklatılamaz.");
             }
-            if (session.isPauseUsed()) {
-                throw AppException.conflict(
-                        "PAUSE_ALREADY_USED",
-                        "Bu oyunda duraklatma hakkı zaten kullanıldı."
-                );
-            }
-
             session.setPauseUsed(true);
             session.setStatus(ConquestGameStatus.PAUSED);
             session.touch();
             sessionStore.save(session);
             roundScheduler.clear(session.getSessionId());
-            return stateMapper.toStateDto(session, "Oyun duraklatıldı. Tek duraklatma hakkı kullanıldı.", null, true);
+            return stateMapper.toStateDto(session, "Oyun duraklatıldı.", null, true);
         }
     }
 

@@ -62,7 +62,7 @@ public interface GameSessionRepository extends JpaRepository<GameSession, Long> 
             "SELECT g.user.username, MAX(g.currentScore) " +
             "FROM GameSession g " +
             "WHERE g.category = :category " +
-            "AND (g.gameMode IN ('COUNTRY_TO_CAPITAL', 'CAPITAL_TO_COUNTRY', 'MIXED')) " +
+            "AND (g.gameMode IN ('COUNTRY_TO_CAPITAL', 'CAPITAL_TO_COUNTRY', 'MIXED', 'FLAG_TO_COUNTRY')) " +
             "GROUP BY g.user.username " +
             "ORDER BY MAX(g.currentScore) DESC"
     )
@@ -74,7 +74,7 @@ public interface GameSessionRepository extends JpaRepository<GameSession, Long> 
             "FROM GameSession g " +
             "WHERE g.category = :category " +
             "AND g.createdAt >= :startDate " +
-            "AND (g.gameMode IN ('COUNTRY_TO_CAPITAL', 'CAPITAL_TO_COUNTRY', 'MIXED')) " +
+            "AND (g.gameMode IN ('COUNTRY_TO_CAPITAL', 'CAPITAL_TO_COUNTRY', 'MIXED', 'FLAG_TO_COUNTRY')) " +
             "GROUP BY g.user.username, g.user.avatarId, " +
             "CASE WHEN g.user.customAvatar IS NOT NULL THEN true ELSE false END " +
             "ORDER BY MAX(g.currentScore) DESC"

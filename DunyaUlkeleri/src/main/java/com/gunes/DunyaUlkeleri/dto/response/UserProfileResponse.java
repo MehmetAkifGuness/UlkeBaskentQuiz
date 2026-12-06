@@ -23,6 +23,8 @@ public class UserProfileResponse {
     private int seasonDaysRemaining;
     private Integer avatarId;
     private boolean hasCustomAvatar;
+    private boolean showUsernameOnLeaderboard;
+    private boolean showAvatarOnLeaderboard;
 
     private boolean hasPlayedDaily;
 

@@ -110,6 +110,36 @@ def round_geometry_coordinates(geometry, decimals):
     return {**geometry, "coordinates": round_any(coords)}
 
 
+def flatten_latitude_for_mercator(geometry):
+    """Prewarp shapes so one degree of latitude and longitude has equal scale."""
+    coords = geometry.get("coordinates")
+    if coords is None:
+        return geometry
+
+    def project(value):
+        if isinstance(value, list):
+            if len(value) >= 2 and all(isinstance(n, (int, float)) for n in value[:2]):
+                longitude, latitude = value[:2]
+                visual_latitude = math.degrees(math.atan(math.sinh(math.radians(latitude))))
+                return [longitude, visual_latitude, *value[2:]]
+            return [project(item) for item in value]
+        return value
+
+    return {**geometry, "coordinates": project(coords)}
+
+
+def filter_playable_features(features, playable_alpha2):
+    # Kaynak haritada Fransa ve Norveç'in ISO kodu -99 olarak geliyor.
+    name_fallback = {"France": "FR", "Norway": "NO"}
+    selected = []
+    for feature in features:
+        properties = feature.get("properties") or {}
+        alpha2 = properties.get("ISO3166-1-Alpha-2")
+        if alpha2 in playable_alpha2 or name_fallback.get(properties.get("name")) in playable_alpha2:
+            selected.append(feature)
+    return selected
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="GeoJSON world map'i performans için sadeleştirir (RDP)."
@@ -136,6 +166,15 @@ def main():
         default=5,
         help="Koordinat yuvarlama basamağı (dosya boyutunu azaltır).",
     )
+    parser.add_argument(
+        "--catalog",
+        help="Yalnızca bu ülke kataloğunda bulunan ülkeleri haritaya dahil et.",
+    )
+    parser.add_argument(
+        "--equirectangular-display",
+        action="store_true",
+        help="Yalnızca görsel harita için enlemleri düz aralıklı gösterime dönüştür.",
+    )
     args = parser.parse_args()
 
     src = Path(args.input)
@@ -143,12 +182,18 @@ def main():
 
     data = json.loads(src.read_text(encoding="utf-8"))
     features = data.get("features", [])
+    if args.catalog:
+        catalog = json.loads(Path(args.catalog).read_text(encoding="utf-8"))
+        playable_alpha2 = {entry["alpha2"] for entry in catalog}
+        features = filter_playable_features(features, playable_alpha2)
 
     new_features = []
     for feat in features:
         geom = feat.get("geometry") or {}
         if isinstance(geom, dict):
-            new_geom = simplify_geometry(geom, args.tolerance)
+            new_geom = simplify_geometry(geom, args.tolerance) if args.tolerance > 0 else geom
+            if args.equirectangular_display:
+                new_geom = flatten_latitude_for_mercator(new_geom)
             if args.round is not None and args.round >= 0:
                 new_geom = round_geometry_coordinates(new_geom, args.round)
             new_feat = {**feat, "geometry": new_geom}

@@ -48,7 +48,7 @@ class UserService {
     );
 
     // 🚨 YENİ EKLENDİ
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       return null;
     }
@@ -62,13 +62,55 @@ class UserService {
     }
   }
 
+  Future<UserProfileModel> updateLeaderboardNameVisibility(
+    String token,
+    bool visible,
+  ) async {
+    final response = await http.put(
+      Uri.parse('$baseUrl/leaderboard-name-visibility'),
+      headers: {
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode(visible),
+    );
+    if (response.statusCode == 401) {
+      _handleUnauthorized();
+    }
+    if (response.statusCode != 200) {
+      throw ApiException.fromResponse(response);
+    }
+    return UserProfileModel.fromJson(
+      Map<String, dynamic>.from(json.decode(utf8.decode(response.bodyBytes))),
+    );
+  }
+
+  Future<UserProfileModel> updateLeaderboardAvatarVisibility(
+    String token,
+    bool visible,
+  ) async {
+    final response = await http.put(
+      Uri.parse('$baseUrl/leaderboard-avatar-visibility'),
+      headers: {
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode(visible),
+    );
+    if (response.statusCode == 401) _handleUnauthorized();
+    if (response.statusCode != 200) throw ApiException.fromResponse(response);
+    return UserProfileModel.fromJson(
+      Map<String, dynamic>.from(json.decode(utf8.decode(response.bodyBytes))),
+    );
+  }
+
   Future<Uint8List?> getCustomAvatarBytes(String token, String username) async {
     final response = await http.get(
       Uri.parse('$baseUrl/avatar/image/${Uri.encodeComponent(username)}'),
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       return null;
     }
@@ -92,7 +134,7 @@ class UserService {
     );
 
     // 🚨 YENİ EKLENDİ
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -116,7 +158,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -127,11 +169,7 @@ class UserService {
       );
       return jsonResponse
           .whereType<Map>()
-          .map(
-            (e) => RecentSessionModel.fromJson(
-              Map<String, dynamic>.from(e),
-            ),
-          )
+          .map((e) => RecentSessionModel.fromJson(Map<String, dynamic>.from(e)))
           .toList();
     }
 
@@ -151,7 +189,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -170,7 +208,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -191,7 +229,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -210,7 +248,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -229,7 +267,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -251,7 +289,7 @@ class UserService {
       body: jsonEncode({'username': newUsername}),
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }
@@ -286,7 +324,7 @@ class UserService {
     final streamed = await request.send();
     final response = await http.Response.fromStream(streamed);
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       return false;
     }
@@ -304,7 +342,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       return false;
     }
@@ -318,7 +356,7 @@ class UserService {
       headers: {'Authorization': 'Bearer $token'},
     );
 
-    if (response.statusCode == 401 || response.statusCode == 403) {
+    if (response.statusCode == 401) {
       _handleUnauthorized();
       throw ApiException.fromResponse(response);
     }

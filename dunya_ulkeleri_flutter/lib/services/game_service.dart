@@ -56,7 +56,7 @@ class GameService {
           )
           .timeout(const Duration(seconds: 15));
 
-      if (response.statusCode == 401 || response.statusCode == 403) {
+      if (response.statusCode == 401) {
         _handleUnauthorized();
         throw ApiException.fromResponse(response);
       }
@@ -101,7 +101,7 @@ class GameService {
           )
           .timeout(const Duration(seconds: 15));
 
-      if (response.statusCode == 401 || response.statusCode == 403) {
+      if (response.statusCode == 401) {
         _handleUnauthorized();
         throw ApiException.fromResponse(response);
       }
@@ -135,7 +135,7 @@ class GameService {
         return GameStatusModel.fromJson(
           jsonDecode(utf8.decode(response.bodyBytes)),
         );
-      } else if (response.statusCode == 401 || response.statusCode == 403) {
+      } else if (response.statusCode == 401) {
         _handleUnauthorized();
         throw ApiException.fromResponse(response);
       }

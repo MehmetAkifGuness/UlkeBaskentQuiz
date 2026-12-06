@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 
 import '../models/duel_session_dto.dart';
 import '../services/duel_api_service.dart';
+import '../services/active_match_store.dart';
+import '../services/api_exception.dart';
 import '../services/duel_websocket_service.dart';
 import '../utils/error_message_utils.dart';
 
@@ -14,6 +16,7 @@ part 'duel_provider/exit.dart';
 class DuelProvider with ChangeNotifier {
   final DuelApiService _apiService = DuelApiService();
   final DuelWebSocketService _wsService = DuelWebSocketService();
+  final ActiveMatchStore _activeMatchStore = const ActiveMatchStore();
 
   String? _connectingSessionId;
   Timer? _quickMatchPollingTimer;
@@ -36,8 +39,10 @@ class DuelProvider with ChangeNotifier {
   final Map<int, bool> _myAnswerCorrectByRound = <int, bool>{};
 
   bool get isInLobby => (sessionState?.status ?? '').toUpperCase() == 'WAITING';
-  bool get isGameStarted => (sessionState?.status ?? '').toUpperCase() == 'STARTED';
-  bool get isGameFinished => (sessionState?.status ?? '').toUpperCase() == 'FINISHED';
+  bool get isGameStarted =>
+      (sessionState?.status ?? '').toUpperCase() == 'STARTED';
+  bool get isGameFinished =>
+      (sessionState?.status ?? '').toUpperCase() == 'FINISHED';
 
   bool? myAnswerCorrectForRound(int? roundNumber) {
     if (roundNumber == null) return null;
@@ -93,6 +98,8 @@ class DuelProvider with ChangeNotifier {
       isQuickMatchMode = false;
       _myAnswerCorrectByRound.clear();
 
+      await _rememberMatch();
+
       notifyListeners();
       return true;
     } catch (e) {
@@ -126,6 +133,8 @@ class DuelProvider with ChangeNotifier {
       playerId = response.playerId;
       isQuickMatchMode = false;
       _myAnswerCorrectByRound.clear();
+
+      await _rememberMatch();
 
       notifyListeners();
       return true;
@@ -163,6 +172,7 @@ class DuelProvider with ChangeNotifier {
       isQuickMatchMode = true;
       sessionState = null;
       _myAnswerCorrectByRound.clear();
+      await _rememberMatch();
       _startQuickMatchPolling(token);
 
       notifyListeners();
@@ -176,9 +186,54 @@ class DuelProvider with ChangeNotifier {
     }
   }
 
-  Future<void> refreshSessionState({
+  Future<void> _rememberMatch() async {
+    final sid = sessionId;
+    final pid = playerId;
+    if (sid == null || pid == null) return;
+    try {
+      await _activeMatchStore.save(
+        ActiveMatch(kind: ActiveMatchKind.duel, sessionId: sid, playerId: pid),
+      );
+    } catch (_) {
+      errorMessage = 'Maç geri yükleme kaydı oluşturulamadı.';
+    }
+  }
+
+  Future<bool?> restoreSession(
+    ActiveMatch match, {
     required String token,
+    required String username,
   }) async {
+    try {
+      final state = await _apiService.getSessionState(
+        match.sessionId,
+        token: token,
+      );
+      final player = state.players.any((p) => p.playerId == match.playerId);
+      if (state.finished || !player) return false;
+      sessionId = match.sessionId;
+      playerId = match.playerId;
+      roomCode = state.roomCode;
+      category = state.category;
+      mode = state.mode;
+      isQuickMatchMode = state.quickMatch;
+      sessionState = state;
+      if (isQuickMatchMode && (state.status ?? '').toUpperCase() == 'WAITING') {
+        _startQuickMatchPolling(token);
+      }
+      notifyListeners();
+      return true;
+    } on ApiException catch (e) {
+      if (e.statusCode == 404 || e.statusCode == 403) return false;
+      errorMessage = errorMessageFrom(e);
+      return null;
+    } catch (e) {
+      errorMessage = errorMessageFrom(e);
+      return null;
+    }
+  }
+
+  Future<void> refreshSessionState({required String token}) async {
     final currentSessionId = sessionId;
     if (currentSessionId == null || currentSessionId.isEmpty) return;
 
@@ -210,7 +265,11 @@ class DuelProvider with ChangeNotifier {
     }
 
     _wsService.submitAnswer(
-      SubmitDuelAnswerRequest(sessionId: sid, playerId: pid, selectedOption: option),
+      SubmitDuelAnswerRequest(
+        sessionId: sid,
+        playerId: pid,
+        selectedOption: option,
+      ),
     );
   }
 

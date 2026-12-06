@@ -1,4 +1,4 @@
-﻿// lib/theme/app_theme.dart
+// lib/theme/app_theme.dart
 import 'package:flutter/material.dart';
 
 class AppColors {
@@ -30,6 +30,7 @@ class AppColors {
   // Çizgiler ve kenarlıklar
   static const Color borderLight = Color(0x26FFFFFF); // %15 beyaz
   static const Color borderBlueish = Color(0x3348D2FF);
+
 }
 
 class AppGradients {
@@ -143,4 +144,3 @@ class AppTheme {
   // Geriye dönük kullanım için (istersen ileride tamamen kaldırabiliriz)
   static ThemeData get lightTheme => darkTheme;
 }
-

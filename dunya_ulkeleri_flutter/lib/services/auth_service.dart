@@ -11,6 +11,18 @@ import 'api_exception.dart';
 class AuthService {
   final String baseUrl = "${dotenv.env['API_BASE_URL']}/auth";
 
+  Future<bool> isSessionValid(String token) async {
+    final response = await http
+        .get(
+          Uri.parse("${dotenv.env['API_BASE_URL']}/user/session"),
+          headers: {'Authorization': 'Bearer $token'},
+        )
+        .timeout(const Duration(seconds: 5));
+    if (response.statusCode == 200) return true;
+    if (response.statusCode == 401) return false;
+    throw ApiException.fromResponse(response);
+  }
+
   Future<AuthModel> register(
     String username,
     String email,
@@ -34,7 +46,9 @@ class AuthService {
       }
       throw ApiException.fromResponse(response);
     } on TimeoutException {
-      throw Exception("Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.");
+      throw Exception(
+        "Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.",
+      );
     } on SocketException {
       throw Exception("İnternet bağlantınız koptu.");
     }
@@ -55,30 +69,26 @@ class AuthService {
       }
       throw ApiException.fromResponse(response);
     } on TimeoutException {
-      throw Exception("Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.");
+      throw Exception(
+        "Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.",
+      );
     } on SocketException {
       throw Exception("İnternet bağlantınız koptu.");
     }
   }
 
-  Future<AuthModel> guestLogin() async {
-    try {
-      final response = await http
-          .post(
-            Uri.parse('$baseUrl/guest'),
-            headers: {'Content-Type': 'application/json'},
-          )
-          .timeout(const Duration(seconds: 15));
-
-      if (response.statusCode == 200) {
-        return AuthModel.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
-      }
-      throw ApiException.fromResponse(response);
-    } on TimeoutException {
-      throw Exception("Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.");
-    } on SocketException {
-      throw Exception("İnternet bağlantınız koptu.");
+  Future<AuthModel> googleLogin(String idToken) async {
+    final response = await http
+        .post(
+          Uri.parse('$baseUrl/google'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'idToken': idToken}),
+        )
+        .timeout(const Duration(seconds: 15));
+    if (response.statusCode == 200) {
+      return AuthModel.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
     }
+    throw ApiException.fromResponse(response);
   }
 
   Future<AuthModel> verify(String email, String code) async {
@@ -96,7 +106,9 @@ class AuthService {
       }
       throw ApiException.fromResponse(response);
     } on TimeoutException {
-      throw Exception("Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.");
+      throw Exception(
+        "Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.",
+      );
     } on SocketException {
       throw Exception("İnternet bağlantınız koptu.");
     }
@@ -117,7 +129,9 @@ class AuthService {
       }
       throw ApiException.fromResponse(response);
     } on TimeoutException {
-      throw Exception("Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.");
+      throw Exception(
+        "Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.",
+      );
     } on SocketException {
       throw Exception("İnternet bağlantınız koptu.");
     }
@@ -146,7 +160,9 @@ class AuthService {
       }
       throw ApiException.fromResponse(response);
     } on TimeoutException {
-      throw Exception("Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.");
+      throw Exception(
+        "Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.",
+      );
     } on SocketException {
       throw Exception("İnternet bağlantınız koptu.");
     }
@@ -163,10 +179,11 @@ class AuthService {
       }
       throw ApiException.fromResponse(response);
     } on TimeoutException {
-      throw Exception("Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.");
+      throw Exception(
+        "Sunucu yanıt vermedi. Lütfen internetinizi kontrol edin.",
+      );
     } on SocketException {
       throw Exception("İnternet bağlantınız koptu.");
     }
   }
 }
-

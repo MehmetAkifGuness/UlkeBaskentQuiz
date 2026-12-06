@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../models/conquest_session_dto.dart';
 import '../models/map_country_model.dart';
 import '../services/conquest_api_service.dart';
+import '../services/active_match_store.dart';
+import '../services/api_exception.dart';
 import '../services/conquest_websocket_service.dart';
 import '../services/country_match_service.dart';
 import '../services/iso_country_service.dart';
@@ -21,6 +23,7 @@ part 'conquest_multiplayer_provider/target.dart';
 class ConquestMultiplayerProvider with ChangeNotifier {
   final ConquestApiService _apiService = ConquestApiService();
   final ConquestWebSocketService _wsService = ConquestWebSocketService();
+  final ActiveMatchStore _activeMatchStore = const ActiveMatchStore();
 
   // Aynı session için peş peşe connect() çağrılarını engellemek için.
   // (Örn: oda oluştur -> lobiye geçiş anında iki kere bağlanma denemesi.)
@@ -61,14 +64,26 @@ class ConquestMultiplayerProvider with ChangeNotifier {
   String? get currentTargetIsoCode => sessionState?.currentRound?.targetIsoCode;
 
   Map<String, Color> get conqueredCountryColorsAsColors {
-    final raw = sessionState?.conqueredCountryColors ?? const <String, String>{};
+    final raw =
+        sessionState?.conqueredCountryColors ?? const <String, String>{};
     return raw.map((key, value) => MapEntry(key, hexToColor(value)));
+  }
+
+  int get mapVisualKey {
+    final state = sessionState;
+    return Object.hash(
+      Object.hashAllUnordered(state?.playableIsoCodes ?? const <String>[]),
+      Object.hashAllUnordered(
+        (state?.conqueredCountryColors ?? const <String, String>{}).entries.map(
+          (entry) => Object.hash(entry.key, entry.value),
+        ),
+      ),
+    );
   }
 
   Future<bool> createOnlineSession({
     required String token,
     required String username,
-    required Color color,
     required String continentFilter,
   }) async {
     if (isLoading) return false;
@@ -80,7 +95,7 @@ class ConquestMultiplayerProvider with ChangeNotifier {
       final response = await _apiService.createSession(
         CreateConquestSessionRequest(
           username: username,
-          colorHex: colorToHex(color),
+          colorHex: '',
           continentFilter: continentFilter,
         ),
         token: token,
@@ -90,8 +105,9 @@ class ConquestMultiplayerProvider with ChangeNotifier {
       roomCode = response.roomCode;
       playerId = response.playerId;
       playerName = username;
-      playerColor = color;
       isQuickMatchMode = false;
+
+      await _rememberMatch();
 
       notifyListeners();
       return true;
@@ -108,7 +124,6 @@ class ConquestMultiplayerProvider with ChangeNotifier {
     required String token,
     required String username,
     required String roomCode,
-    required Color color,
   }) async {
     if (isLoading) return false;
     isLoading = true;
@@ -118,10 +133,7 @@ class ConquestMultiplayerProvider with ChangeNotifier {
     try {
       final response = await _apiService.joinSession(
         roomCode,
-        JoinConquestSessionRequest(
-          username: username,
-          colorHex: colorToHex(color),
-        ),
+        JoinConquestSessionRequest(username: username, colorHex: ''),
         token: token,
       );
 
@@ -129,8 +141,9 @@ class ConquestMultiplayerProvider with ChangeNotifier {
       this.roomCode = response.roomCode;
       playerId = response.playerId;
       playerName = username;
-      playerColor = color;
       isQuickMatchMode = false;
+
+      await _rememberMatch();
 
       notifyListeners();
       return true;
@@ -146,7 +159,6 @@ class ConquestMultiplayerProvider with ChangeNotifier {
   Future<bool> quickMatch({
     required String token,
     required String username,
-    required Color color,
     required String continentFilter,
   }) async {
     if (isLoading) return false;
@@ -158,7 +170,7 @@ class ConquestMultiplayerProvider with ChangeNotifier {
       final response = await _apiService.quickMatch(
         CreateConquestSessionRequest(
           username: username,
-          colorHex: colorToHex(color),
+          colorHex: '',
           continentFilter: continentFilter,
         ),
         token: token,
@@ -168,8 +180,9 @@ class ConquestMultiplayerProvider with ChangeNotifier {
       roomCode = response.roomCode;
       playerId = response.playerId;
       playerName = username;
-      playerColor = color;
       isQuickMatchMode = true;
+
+      await _rememberMatch();
 
       notifyListeners();
       return true;
@@ -182,7 +195,57 @@ class ConquestMultiplayerProvider with ChangeNotifier {
     }
   }
 
-  Future<void> connectToCurrentSession() => connectToSession();
+  Future<void> connectToCurrentSession(String token) => connectToSession(token);
+
+  Future<bool?> restoreSession(
+    ActiveMatch match, {
+    required String token,
+    required String username,
+  }) async {
+    try {
+      final state = await _apiService.getSessionState(
+        match.sessionId,
+        token: token,
+      );
+      final player = state.players.where((p) => p.playerId == match.playerId);
+      if (state.status?.toUpperCase() == 'FINISHED' || player.isEmpty) {
+        return false;
+      }
+      sessionId = match.sessionId;
+      playerId = match.playerId;
+      roomCode = state.roomCode;
+      playerName = username;
+      playerColor = hexToColor(player.first.colorHex ?? '');
+      isQuickMatchMode = state.quickMatch;
+      sessionState = state;
+      notifyListeners();
+      return true;
+    } on ApiException catch (e) {
+      if (e.statusCode == 404 || e.statusCode == 403) return false;
+      errorMessage = errorMessageFrom(e);
+      return null;
+    } catch (e) {
+      errorMessage = errorMessageFrom(e);
+      return null;
+    }
+  }
+
+  Future<void> _rememberMatch() async {
+    final sid = sessionId;
+    final pid = playerId;
+    if (sid == null || pid == null) return;
+    try {
+      await _activeMatchStore.save(
+        ActiveMatch(
+          kind: ActiveMatchKind.conquest,
+          sessionId: sid,
+          playerId: pid,
+        ),
+      );
+    } catch (_) {
+      errorMessage = 'Maç geri yükleme kaydı oluşturulamadı.';
+    }
+  }
 
   Future<void> startOnlineGame() async {
     if (sessionId == null || playerId == null) {

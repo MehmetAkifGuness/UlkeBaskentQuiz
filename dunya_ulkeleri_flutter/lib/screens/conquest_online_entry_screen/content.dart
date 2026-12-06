@@ -1,4 +1,4 @@
-﻿part of '../conquest_online_entry_screen.dart';
+part of '../conquest_online_entry_screen.dart';
 
 class _ConquestOnlineEntryContent extends StatelessWidget {
   final bool isBusy;
@@ -6,11 +6,6 @@ class _ConquestOnlineEntryContent extends StatelessWidget {
   final List<String> continentFilters;
   final String selectedContinent;
   final ValueChanged<String> onContinentChanged;
-  final List<_ColorOption> playerColors;
-  final Color selectedCreateColor;
-  final ValueChanged<Color> onCreateColorChanged;
-  final Color selectedJoinColor;
-  final ValueChanged<Color> onJoinColorChanged;
   final TextEditingController createUsernameController;
   final TextEditingController joinUsernameController;
   final TextEditingController roomCodeController;
@@ -24,11 +19,6 @@ class _ConquestOnlineEntryContent extends StatelessWidget {
     required this.continentFilters,
     required this.selectedContinent,
     required this.onContinentChanged,
-    required this.playerColors,
-    required this.selectedCreateColor,
-    required this.onCreateColorChanged,
-    required this.selectedJoinColor,
-    required this.onJoinColorChanged,
     required this.createUsernameController,
     required this.joinUsernameController,
     required this.roomCodeController,
@@ -44,14 +34,18 @@ class _ConquestOnlineEntryContent extends StatelessWidget {
       physics: const BouncingScrollPhysics(),
       children: [
         _QuickGameCard(isBusy: isBusy, onPressed: onQuickGame),
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: 10),
+          child: Text(
+            'Oyuncu renkleri eşleşmede otomatik atanır.',
+            style: TextStyle(color: AppColors.textMuted),
+          ),
+        ),
         const SizedBox(height: 14),
         _CreateRoomCard(
           isBusy: isBusy,
           isUsernameLocked: isUsernameLocked,
           usernameController: createUsernameController,
-          playerColors: playerColors,
-          selectedColor: selectedCreateColor,
-          onColorChanged: onCreateColorChanged,
           continentFilters: continentFilters,
           selectedContinent: selectedContinent,
           onContinentChanged: onContinentChanged,
@@ -63,13 +57,9 @@ class _ConquestOnlineEntryContent extends StatelessWidget {
           isUsernameLocked: isUsernameLocked,
           usernameController: joinUsernameController,
           roomCodeController: roomCodeController,
-          playerColors: playerColors,
-          selectedColor: selectedJoinColor,
-          onColorChanged: onJoinColorChanged,
           onJoinRoom: onJoinRoom,
         ),
       ],
     );
   }
 }
-

@@ -1,7 +1,7 @@
 part of '../conquest_multiplayer_provider.dart';
 
 extension ConquestMultiplayerProviderConnection on ConquestMultiplayerProvider {
-  Future<void> connectToSession() async {
+  Future<void> connectToSession(String token) async {
     final currentSessionId = sessionId;
     if (currentSessionId == null || currentSessionId.isEmpty) {
       errorMessage = "sessionId bulunamadı.";
@@ -23,7 +23,10 @@ extension ConquestMultiplayerProviderConnection on ConquestMultiplayerProvider {
       if (_wsService.isConnected) {
         if (pid != null && pid.isNotEmpty) {
           _wsService.requestState(
-            StartConquestGameRequest(sessionId: currentSessionId, playerId: pid),
+            StartConquestGameRequest(
+              sessionId: currentSessionId,
+              playerId: pid,
+            ),
           );
         }
         return;
@@ -42,9 +45,16 @@ extension ConquestMultiplayerProviderConnection on ConquestMultiplayerProvider {
 
     _wsService.connect(
       sessionId: currentSessionId,
+      token: token,
       onState: (state) {
         _connectingSessionId = null;
         sessionState = state;
+        for (final player in state.players) {
+          if (player.playerId == playerId) {
+            playerColor = hexToColor(player.colorHex ?? '');
+            break;
+          }
+        }
         roomCode = state.roomCode ?? roomCode;
         isQuickMatchMode = state.quickMatch;
         isConnected = true;
@@ -63,7 +73,10 @@ extension ConquestMultiplayerProviderConnection on ConquestMultiplayerProvider {
 
         if (pid != null && pid.isNotEmpty) {
           _wsService.requestState(
-            StartConquestGameRequest(sessionId: currentSessionId, playerId: pid),
+            StartConquestGameRequest(
+              sessionId: currentSessionId,
+              playerId: pid,
+            ),
           );
         }
       },

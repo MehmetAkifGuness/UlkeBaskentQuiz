@@ -1,4 +1,5 @@
-﻿part of '../game_screen.dart';
+part of '../game_screen.dart';
+
 extension _GameScreenStateBodyImpl on GameScreenState {
   Widget _buildBodyImpl(
     BuildContext context,
@@ -87,7 +88,9 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                                 vertical: 10,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.surface2.withValues(alpha: 0.65),
+                                color: AppColors.surface2.withValues(
+                                  alpha: 0.65,
+                                ),
                                 borderRadius: BorderRadius.circular(30),
                                 border: Border.all(
                                   color: AppColors.borderLight,
@@ -95,8 +98,8 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AppColors.primaryBlue.withValues(alpha: 
-                                      0.12,
+                                    color: AppColors.primaryBlue.withValues(
+                                      alpha: 0.12,
                                     ),
                                     blurRadius: 14,
                                     offset: const Offset(0, 10),
@@ -132,7 +135,9 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                                   vertical: 12,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.redAccent.withValues(alpha: 0.1),
+                                  color: Colors.redAccent.withValues(
+                                    alpha: 0.1,
+                                  ),
                                   borderRadius: BorderRadius.circular(15),
                                   border: Border.all(
                                     color: Colors.redAccent,
@@ -224,7 +229,9 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                               width: double.infinity,
                               padding: const EdgeInsets.all(24),
                               decoration: BoxDecoration(
-                                color: AppColors.surface2.withValues(alpha: 0.65),
+                                color: AppColors.surface2.withValues(
+                                  alpha: 0.65,
+                                ),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
                                   color: AppColors.borderLight,
@@ -232,8 +239,8 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AppColors.primaryBlue.withValues(alpha: 
-                                      0.10,
+                                    color: AppColors.primaryBlue.withValues(
+                                      alpha: 0.10,
                                     ),
                                     blurRadius: 18,
                                     offset: const Offset(0, 14),
@@ -243,11 +250,18 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(
-                                    Icons.public,
-                                    color: AppColors.primaryBlue,
-                                    size: 44,
-                                  ),
+                                  if (widget.mode == 'FLAG_TO_COUNTRY' ||
+                                      status.questionText ==
+                                          'Bu bayrak hangi ülkeye ait?')
+                                    _FlagQuestion(
+                                      countryName: status.countryName ?? '',
+                                    )
+                                  else
+                                    const Icon(
+                                      Icons.public,
+                                      color: AppColors.primaryBlue,
+                                      size: 44,
+                                    ),
                                   const SizedBox(height: 16),
                                   Text(
                                     status.questionText ??
@@ -285,7 +299,9 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                         border: Border.all(color: AppColors.borderLight),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primaryBlue.withValues(alpha: 0.12),
+                            color: AppColors.primaryBlue.withValues(
+                              alpha: 0.12,
+                            ),
                             blurRadius: 16,
                           ),
                         ],
@@ -298,4 +314,5 @@ extension _GameScreenStateBodyImpl on GameScreenState {
               ],
             ),
     );
-  }}
+  }
+}

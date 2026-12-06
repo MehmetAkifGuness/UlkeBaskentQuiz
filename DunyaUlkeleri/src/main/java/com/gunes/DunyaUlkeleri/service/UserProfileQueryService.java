@@ -18,6 +18,6 @@ public interface UserProfileQueryService {
 
     void removeMistake(String username, Long questionId);
 
-    UserAvatarImageResponse getCustomAvatarImage(String username);
+    UserAvatarImageResponse getCustomAvatarImage(String username, String viewerUsername);
 }
 

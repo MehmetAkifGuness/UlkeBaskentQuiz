@@ -17,6 +17,7 @@ import com.gunes.DunyaUlkeleri.dto.response.CreateDuelSessionResponse;
 import com.gunes.DunyaUlkeleri.dto.response.DuelSessionStateDto;
 import com.gunes.DunyaUlkeleri.dto.response.JoinDuelSessionResponse;
 import com.gunes.DunyaUlkeleri.service.DuelGameService;
+import com.gunes.DunyaUlkeleri.service.impl.SocialAccessService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -27,12 +28,14 @@ public class DuelRestController {
 
     private final DuelGameService duelGameService;
     private final SimpMessagingTemplate messagingTemplate;
+    private final SocialAccessService socialAccess;
 
     @PostMapping("/sessions")
     public ResponseEntity<CreateDuelSessionResponse> createSession(
             @RequestBody CreateDuelSessionRequest request,
             Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         if (request == null) {
             request = new CreateDuelSessionRequest();
         }
@@ -50,6 +53,7 @@ public class DuelRestController {
             @RequestBody JoinDuelSessionRequest request,
             Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         if (request == null) {
             request = new JoinDuelSessionRequest();
         }
@@ -66,6 +70,7 @@ public class DuelRestController {
             @RequestBody CreateDuelSessionRequest request,
             Authentication authentication
     ) {
+        socialAccess.requireAllowed(authentication.getName());
         if (request == null) {
             request = new CreateDuelSessionRequest();
         }
@@ -96,7 +101,9 @@ public class DuelRestController {
     }
 
     @GetMapping("/sessions/{sessionId}")
-    public ResponseEntity<DuelSessionStateDto> getSessionState(@PathVariable String sessionId) {
+    public ResponseEntity<DuelSessionStateDto> getSessionState(
+            @PathVariable String sessionId, Authentication authentication) {
+        socialAccess.requireAllowed(authentication.getName());
         return ResponseEntity.ok(duelGameService.getSessionState(sessionId));
     }
 

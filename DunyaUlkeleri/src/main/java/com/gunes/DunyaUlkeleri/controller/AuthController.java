@@ -9,12 +9,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gunes.DunyaUlkeleri.dto.request.LoginRequest;
+import com.gunes.DunyaUlkeleri.dto.request.GoogleLoginRequest;
 import com.gunes.DunyaUlkeleri.dto.request.NewPasswordRequest;
 import com.gunes.DunyaUlkeleri.dto.request.RegisterRequest;
 import com.gunes.DunyaUlkeleri.dto.request.ResetPasswordRequest;
 import com.gunes.DunyaUlkeleri.dto.request.VerifyCodeRequest;
 import com.gunes.DunyaUlkeleri.dto.response.AuthResponse;
 import com.gunes.DunyaUlkeleri.service.AuthService;
+import com.gunes.DunyaUlkeleri.service.impl.GoogleAuthService;
+import com.gunes.DunyaUlkeleri.util.exception.AppException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,6 +27,7 @@ import lombok.RequiredArgsConstructor;
 public class AuthController {
     
     private final AuthService service;
+    private final GoogleAuthService googleAuthService;
     
     // DİKKAT: @Valid eklendi! Artık şifresi 6 haneden kısa olanlar anında kapı dışarı edilecek.
     @PostMapping("/register")
@@ -38,10 +42,14 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/google")
+    public ResponseEntity<AuthResponse> googleLogin(@Valid @RequestBody GoogleLoginRequest request) {
+        return ResponseEntity.ok(googleAuthService.login(request.idToken()));
+    }
+
     @PostMapping("/guest")
-    public ResponseEntity<AuthResponse> guestLogin(){
-        AuthResponse response = service.guestLogin();
-        return ResponseEntity.ok(response);
+    public ResponseEntity<Void> guestLoginRemoved() {
+        throw AppException.notFound("GUEST_LOGIN_REMOVED", "Misafir girişi kaldırıldı. Hesap açın veya giriş yapın.");
     }
 
     @PostMapping("/verify")

@@ -1,12 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-class _GeoPoint {
-  final double longitude;
-  final double latitude;
-
-  const _GeoPoint(this.longitude, this.latitude);
-}
+import 'geometry_representative_point.dart';
 
 void main(List<String> args) {
   final root = Directory.current.path;
@@ -14,12 +9,8 @@ void main(List<String> args) {
   final dictionary = _readJsonList(
     '$root/assets/dictionary/dictionary_tr.json',
   );
-  final trIso = _readJsonMap(
-    '$root/assets/iso/i18n_iso_countries_tr.json',
-  );
-  final worldMap = _readJsonMap(
-    '$root/assets/maps/world_map_simplified.json',
-  );
+  final trIso = _readJsonMap('$root/assets/iso/i18n_iso_countries_tr.json');
+  final worldMap = _readJsonMap('$root/assets/maps/world_map_simplified.json');
 
   final normalizedNameToAlpha2 = <String, String>{};
   final countries = trIso['countries'];
@@ -62,11 +53,11 @@ void main(List<String> args) {
   };
 
   final locationByAlpha2 = _buildLocations(worldMap);
-  const fallbackLocations = <String, _GeoPoint>{
-    'BY': _GeoPoint(27.9534, 53.7098),
-    'MM': _GeoPoint(95.9560, 21.9162),
-    'FR': _GeoPoint(2.2137, 46.2276),
-    'NO': _GeoPoint(8.4689, 60.4720),
+  const fallbackLocations = <String, GeoPoint>{
+    'BY': GeoPoint(27.9534, 53.7098),
+    'MM': GeoPoint(95.9560, 21.9162),
+    'FR': GeoPoint(2.2137, 46.2276),
+    'NO': GeoPoint(8.4689, 60.4720),
   };
   final output = <Map<String, dynamic>>[];
   final missingAlpha2 = <String>[];
@@ -80,7 +71,8 @@ void main(List<String> args) {
     if (countryName.isEmpty) continue;
 
     final normalized = normalizeName(countryName);
-    final alpha2 = manualAliases[normalized] ??
+    final alpha2 =
+        manualAliases[normalized] ??
         normalizedNameToAlpha2[normalized] ??
         normalizedNameToAlpha2[normalizeName(countryName.replaceAll('-', ' '))];
 
@@ -112,9 +104,7 @@ void main(List<String> args) {
   outFile.createSync(recursive: true);
   outFile.writeAsStringSync(jsonEncode(output), flush: true);
 
-  stdout.writeln(
-    'Generated ${output.length} country rows at ${outFile.path}',
-  );
+  stdout.writeln('Generated ${output.length} country rows at ${outFile.path}');
   if (missingAlpha2.isNotEmpty) {
     stdout.writeln(
       'Missing alpha2 for ${missingAlpha2.length} entries: ${missingAlpha2.join(', ')}',
@@ -143,8 +133,8 @@ Map<String, dynamic> _readJsonMap(String path) {
   throw FormatException('Expected JSON map at $path');
 }
 
-Map<String, _GeoPoint> _buildLocations(Map<String, dynamic> worldMap) {
-  final result = <String, _GeoPoint>{};
+Map<String, GeoPoint> _buildLocations(Map<String, dynamic> worldMap) {
+  final result = <String, GeoPoint>{};
   final features = worldMap['features'];
   if (features is! List) return result;
 
@@ -160,39 +150,13 @@ Map<String, _GeoPoint> _buildLocations(Map<String, dynamic> worldMap) {
         .toUpperCase();
     if (alpha2.length != 2 || alpha2 == '-99') continue;
 
-    final location = _representativePoint(geometry['coordinates']);
+    final location = representativePoint(geometry);
     if (location == null) continue;
 
     result[alpha2] = location;
   }
 
   return result;
-}
-
-_GeoPoint? _representativePoint(dynamic node) {
-  var longitudeTotal = 0.0;
-  var latitudeTotal = 0.0;
-  var pointCount = 0;
-
-  void visit(dynamic current) {
-    if (current is! List) return;
-    if (current.length == 2 && current[0] is num && current[1] is num) {
-      longitudeTotal += (current[0] as num).toDouble();
-      latitudeTotal += (current[1] as num).toDouble();
-      pointCount++;
-      return;
-    }
-    for (final child in current) {
-      visit(child);
-    }
-  }
-
-  visit(node);
-  if (pointCount == 0) return null;
-  return _GeoPoint(
-    longitudeTotal / pointCount,
-    latitudeTotal / pointCount,
-  );
 }
 
 String normalizeName(String value) {

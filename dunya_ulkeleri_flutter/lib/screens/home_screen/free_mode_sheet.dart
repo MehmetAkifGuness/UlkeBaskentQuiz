@@ -1,4 +1,5 @@
-﻿part of '../home_screen.dart';
+part of '../home_screen.dart';
+
 class _FreeModeButton extends StatelessWidget {
   final VoidCallback onPressed;
 
@@ -177,6 +178,14 @@ class _FreeModeSheetState extends State<_FreeModeSheet> {
                         setState(() => _selectedMode = 'MIXED');
                       },
                     ),
+                    _ModeChip(
+                      label: 'Bayraktan Ülke',
+                      selected: _selectedMode == 'FLAG_TO_COUNTRY',
+                      onTap: () {
+                        widget.onHaptic();
+                        setState(() => _selectedMode = 'FLAG_TO_COUNTRY');
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -276,7 +285,9 @@ class _ModeChip extends StatelessWidget {
     final active = accent ?? AppColors.primaryBlue;
     final bg = selected ? active.withValues(alpha: 0.28) : AppColors.surface2;
     final fg = selected ? AppColors.textDark : AppColors.textMuted;
-    final border = selected ? active.withValues(alpha: 0.45) : AppColors.borderLight;
+    final border = selected
+        ? active.withValues(alpha: 0.45)
+        : AppColors.borderLight;
 
     return Material(
       color: Colors.transparent,
@@ -303,5 +314,3 @@ class _ModeChip extends StatelessWidget {
     );
   }
 }
-
-

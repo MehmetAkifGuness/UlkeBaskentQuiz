@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -11,6 +9,7 @@ import '../providers/auth_provider.dart';
 import '../providers/conquest_multiplayer_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/country_match_service.dart';
+import '../services/map_geojson_decoder.dart';
 import '../theme/app_theme.dart';
 import '../utils/color_hex_utils.dart';
 import '../utils/page_trasitions.dart';
@@ -45,13 +44,18 @@ class _ConquestOnlineGameScreenState extends State<ConquestOnlineGameScreen> {
   String? _lastSnackMessage;
   bool _didShowFinishedDialog = false;
   bool _isReturningToLobby = false;
+  int? _lastTappedShapeIndex;
+  int? _lastSubmittedShapeIndex;
+  DateTime? _lastAnswerDispatchAt;
+  Widget? _cachedMapSection;
 
   // Shape -> backend isoCode eşleştirmesini cache'liyoruz.
   List<String?>? _shapePlayableKeys;
   String? _shapePlayableSignature;
   MapShapeSource? _mapSource;
   Object? _mapSourceGeometryKey;
-  Object? _mapSourceVisualKey;
+  MapShapeSource? _conqueredSource;
+  Object? _conqueredSourceVisualKey;
 
   @override
   void initState() {
@@ -61,7 +65,8 @@ class _ConquestOnlineGameScreenState extends State<ConquestOnlineGameScreen> {
       if (!mounted) return;
       final provider = context.read<ConquestMultiplayerProvider>();
       if (!provider.isConnected && provider.sessionId != null) {
-        await provider.connectToCurrentSession();
+        final token = context.read<AuthProvider>().token;
+        if (token != null) await provider.connectToCurrentSession(token);
       }
     });
   }
@@ -85,7 +90,7 @@ class _ConquestOnlineGameScreenState extends State<ConquestOnlineGameScreen> {
     // Kullanıcı dostu hata için: dosyayı önce biz okuyup doğruluyoruz.
     final ByteData data = await rootBundle.load(_assetPath);
     final bytes = data.buffer.asUint8List();
-    final Object decoded = jsonDecode(utf8.decode(bytes));
+    final Object? decoded = await decodeMapGeoJson(bytes);
 
     if (decoded is! Map) {
       throw const FormatException(
@@ -259,7 +264,9 @@ class _ConquestOnlineGameScreenState extends State<ConquestOnlineGameScreen> {
                         ),
                         const SizedBox(width: 8),
                         Expanded(child: Text(p.username ?? 'Oyuncu')),
-                        Text('Fetih: ${p.conqueredCount} • Can: ${p.remainingLives}'),
+                        Text(
+                          'Fetih: ${p.conqueredCount} • Can: ${p.remainingLives}',
+                        ),
                       ],
                     ),
                   ),
@@ -304,11 +311,13 @@ class _ConquestOnlineGameScreenState extends State<ConquestOnlineGameScreen> {
   }
 
   void _retryLoadGeoJson() => setState(() {
-        _loadFuture = _loadGeoJson();
-      });
+    _loadFuture = _loadGeoJson();
+    _cachedMapSection = null;
+    _mapSource = null;
+    _conqueredSource = null;
+    _conqueredSourceVisualKey = null;
+  });
 
   @override
   Widget build(BuildContext context) => _ConquestOnlineGameView(state: this);
-
 }
-

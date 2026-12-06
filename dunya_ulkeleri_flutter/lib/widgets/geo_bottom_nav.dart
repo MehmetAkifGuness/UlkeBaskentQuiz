@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'glass_card.dart';
@@ -24,24 +24,27 @@ class GeoBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-      child: GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        borderRadius: BorderRadius.circular(26),
-        blurSigma: 22,
-        tint: AppColors.surface,
-        child: Row(
-          children: [
-            for (var i = 0; i < items.length; i++)
-              Expanded(
-                child: _GeoNavButton(
-                  item: items[i],
-                  selected: i == currentIndex,
-                  onTap: () => onChanged(i),
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+        child: GlassCard(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+          borderRadius: BorderRadius.circular(26),
+          blurSigma: 22,
+          tint: AppColors.surface,
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: _GeoNavButton(
+                    item: items[i],
+                    selected: i == currentIndex,
+                    onTap: () => onChanged(i),
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -100,4 +103,3 @@ class _GeoNavButton extends StatelessWidget {
     );
   }
 }
-

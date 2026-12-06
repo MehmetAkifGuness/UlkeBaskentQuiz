@@ -1,4 +1,4 @@
-﻿part of '../profile_screen.dart';
+part of '../profile_screen.dart';
 
 class _ProfileContentList extends StatelessWidget {
   final UserProfileModel profile;
@@ -103,19 +103,6 @@ class _ProfileContentList extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _MasteryGrid(items: _buildMasteryCards(scores)),
-        const SizedBox(height: 8),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4),
-          child: Text(
-            'Dünya kartı tüm ülkeleri kapsar. Alt satırlardaki kıta kartları Dünya kategorisi hariç ayrı hesaplanır.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.textMuted,
-              fontWeight: FontWeight.w600,
-              fontSize: 11,
-            ),
-          ),
-        ),
         const SizedBox(height: 18),
         const _SectionHeader(title: 'Genel İstatistikler'),
         const SizedBox(height: 10),
@@ -279,4 +266,3 @@ class _AvatarRing extends StatelessWidget {
     );
   }
 }
-

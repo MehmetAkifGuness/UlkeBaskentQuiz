@@ -1,4 +1,4 @@
-﻿part of '../conquest_online_game_screen.dart';
+part of '../conquest_online_game_screen.dart';
 
 class _ScoreChip extends StatelessWidget {
   final ConquestPlayerState player;
@@ -119,4 +119,3 @@ class _MapErrorCard extends StatelessWidget {
     );
   }
 }
-

@@ -1,0 +1,42 @@
+{
+    auto_https disable_redirects
+    default_sni 89.168.24.228
+}
+
+{$APP_ADDRESS} {
+    encode zstd gzip
+    reverse_proxy backend:8081
+}
+
+{$APP_HTTPS_ADDRESS} {
+    tls {
+        issuer acme {
+            profile shortlived
+        }
+    }
+    encode zstd gzip
+    @legal path /privacy /account-deletion /legal.css /delete.js
+    handle @legal {
+        root * /srv/legal
+        try_files {path} {path}.html
+        header {
+            Content-Security-Policy "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+            Referrer-Policy "no-referrer"
+            X-Content-Type-Options "nosniff"
+        }
+        file_server
+    }
+    @apk path /download/dunya-pusulasi.apk
+    handle @apk {
+        root * /srv/legal
+        header {
+            Content-Disposition "attachment; filename=dunya-pusulasi.apk"
+            Cache-Control "no-store"
+            X-Content-Type-Options "nosniff"
+        }
+        file_server
+    }
+    handle {
+        reverse_proxy backend:8081
+    }
+}

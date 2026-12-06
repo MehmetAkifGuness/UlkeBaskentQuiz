@@ -1,10 +1,13 @@
-﻿part of '../profile_screen.dart';
+part of '../profile_screen.dart';
 
-Future<_ProfileData?> _fetchProfileDataImpl(UserService userService, String token) async {
+Future<_ProfileData?> _fetchProfileDataImpl(
+  UserService userService,
+  String token,
+) async {
   final profileFuture = userService.getUserProfile(token);
-  final scoresFuture = userService.getMyCategoryScores(token).catchError(
-    (_) => <String, int>{},
-  );
+  final scoresFuture = userService
+      .getMyCategoryScores(token)
+      .catchError((_) => <String, int>{});
 
   final profile = await profileFuture;
   if (profile == null) return null;
@@ -13,14 +16,20 @@ Future<_ProfileData?> _fetchProfileDataImpl(UserService userService, String toke
 
   Uint8List? avatarBytes;
   if (profile.hasCustomAvatar) {
-    avatarBytes = await userService.getCustomAvatarBytes(token, profile.username);
+    avatarBytes = await userService.getCustomAvatarBytes(
+      token,
+      profile.username,
+    );
   }
 
   final updatedProfile = profile.copyWith(customAvatarBytes: avatarBytes);
   return _ProfileData(profile: updatedProfile, scores: scores);
 }
 
-Future<void> _pickAndUploadAvatarImpl(_ProfileScreenState state, String token) async {
+Future<void> _pickAndUploadAvatarImpl(
+  _ProfileScreenState state,
+  String token,
+) async {
   try {
     final file = await state._imagePicker.pickImage(
       source: ImageSource.gallery,
@@ -43,10 +52,8 @@ Future<void> _pickAndUploadAvatarImpl(_ProfileScreenState state, String token) a
     if (!ok) return;
     if (!state.mounted) return;
     state._updateLocalProfile(
-      (current) => current.copyWith(
-        hasCustomAvatar: true,
-        customAvatarBytes: bytes,
-      ),
+      (current) =>
+          current.copyWith(hasCustomAvatar: true, customAvatarBytes: bytes),
     );
   } catch (e) {
     if (!state.mounted) return;
@@ -117,12 +124,14 @@ Future<void> _editUsernameImpl(
 
     if (!state.mounted) return;
 
-    await Provider.of<AuthProvider>(state.context, listen: false).updateSession(
-      token: newToken,
-      username: newUsername,
-    );
+    await Provider.of<AuthProvider>(
+      state.context,
+      listen: false,
+    ).updateSession(token: newToken, username: newUsername);
 
-    state._updateLocalProfile((current) => current.copyWith(username: newUsername));
+    state._updateLocalProfile(
+      (current) => current.copyWith(username: newUsername),
+    );
   } catch (e) {
     if (!state.mounted) return;
     ScaffoldMessenger.of(state.context).showSnackBar(
@@ -156,8 +165,6 @@ List<Widget> _buildMasteryCards(Map<String, int> scores) {
     _ContinentInfo('Güney Amerika', 12),
     _ContinentInfo('Okyanusya', 14),
   ];
-  const world = _ContinentInfo('Dünya', 195);
-
   return [
     for (final item in specialModes)
       _MasteryCard.fromSingleScore(
@@ -166,7 +173,6 @@ List<Widget> _buildMasteryCards(Map<String, int> scores) {
         maxScore: item.maxScore,
         scores: scores,
       ),
-    _MasteryCard.fromScores(continent: world, scores: scores),
     for (final continent in continents)
       _MasteryCard.fromScores(continent: continent, scores: scores),
   ];
@@ -189,8 +195,9 @@ String _generateAnalysisText(Map<String, int> scores) {
     final c2c = scores['${item.name}_COUNTRY_TO_CAPITAL'] ?? 0;
     final c2cRev = scores['${item.name}_CAPITAL_TO_COUNTRY'] ?? 0;
     final mixed = scores['${item.name}_MIXED'] ?? 0;
+    final flag = scores['${item.name}_FLAG_TO_COUNTRY'] ?? 0;
 
-    final maxScoreMode = math.max(c2c, math.max(c2cRev, mixed));
+    final maxScoreMode = math.max(flag, math.max(c2c, math.max(c2cRev, mixed)));
     final maxPossible = item.questions * 2000;
     final percentage = maxPossible > 0 ? (maxScoreMode / maxPossible) : 0;
 

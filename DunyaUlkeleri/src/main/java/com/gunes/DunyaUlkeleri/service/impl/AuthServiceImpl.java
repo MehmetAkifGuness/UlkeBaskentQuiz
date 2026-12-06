@@ -56,7 +56,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponse login(LoginRequest request) {
-        User user = userRepository.findByUsername(request.getUsername())
+        User user = userRepository.findByUsernameForUpdate(request.getUsername())
                 .orElseThrow(() -> AppException.unauthorized("INVALID_CREDENTIALS", "Kullanıcı adı veya şifre hatalı."));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
@@ -67,28 +67,13 @@ public class AuthServiceImpl implements AuthService {
             throw AppException.forbidden("EMAIL_NOT_VERIFIED", "Lütfen önce e-postanızı doğrulayın.");
         }
 
-        String token = jwtUtil.generateToken(user.getUsername());
+        user.setActiveTokenId(UUID.randomUUID().toString());
+        String token = jwtUtil.generateToken(user.getUsername(), user.getActiveTokenId());
         return createResponse(token, user.getUsername(), "Giriş Başarılı! Hoş geldin " + user.getUsername());
     }
 
     @Override
-    public AuthResponse guestLogin() {
-        String guestUsername = "Misafir_" + UUID.randomUUID().toString().substring(0, 8);
-        
-        User guestUser = new User();
-        guestUser.setEmail(guestUsername + "@misafir.com");
-        guestUser.setUsername(guestUsername);
-        guestUser.setPassword(passwordEncoder.encode(UUID.randomUUID().toString())); 
-        guestUser.setGuest(true);
-        guestUser.setAvatarId(1);
-        guestUser.setVerified(true);
-        userRepository.save(guestUser);
-
-        String token = jwtUtil.generateToken(guestUser.getUsername());
-        return createResponse(token, guestUser.getUsername(), "Misafir girişi başarılı!");
-    }
-
-    @Override
+    @Transactional(noRollbackFor = AppException.class)
     public AuthResponse verifyEmail(VerifyCodeRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Bu e-posta adresine ait kullanıcı bulunamadı."));
@@ -132,6 +117,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional(noRollbackFor = AppException.class)
     public AuthResponse resetPassword(NewPasswordRequest request) {
         String input = request.getEmail(); 
         
@@ -150,6 +136,7 @@ public class AuthServiceImpl implements AuthService {
 
         if (request.getResetCode() != null && request.getResetCode().equals(user.getResetCode())) {
             user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+            user.setActiveTokenId(null);
             
             // Başarılı olunca temizlik
             userCodeService.clearResetCode(user);

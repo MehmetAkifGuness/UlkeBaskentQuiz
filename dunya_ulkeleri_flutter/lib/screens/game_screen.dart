@@ -1,5 +1,6 @@
-﻿// lib/screens/game_screen.dart
+// lib/screens/game_screen.dart
 import 'package:flutter/material.dart';
+import 'package:flag/flag.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/game_provider.dart';
@@ -7,11 +8,13 @@ import '../providers/profile_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/answer_button.dart';
 import '../providers/settings_provider.dart';
+import '../services/country_catalog_service.dart';
 
 part 'game_screen/score_progress_widget.dart';
 part 'game_screen/body_impl.dart';
 part 'game_screen/answer_list_impl.dart';
 part 'game_screen/game_over_impl.dart';
+part 'game_screen/flag_question.dart';
 
 class GameScreen extends StatefulWidget {
   final String category;
@@ -148,6 +151,7 @@ class GameScreenState extends State<GameScreen> {
       ),
     );
   }
+
   Widget _buildBody(
     BuildContext context,
     GameProvider gameProvider,
@@ -172,13 +176,6 @@ class GameScreenState extends State<GameScreen> {
     String? message,
     bool isDaily,
   ) {
-    return _buildGameOverImpl(
-      context,
-      score,
-      message,
-      isDaily,
-    );
+    return _buildGameOverImpl(context, score, message, isDaily);
   }
-
 }
-

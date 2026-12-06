@@ -5,25 +5,40 @@ import com.gunes.DunyaUlkeleri.entity.User;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.Lock;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.time.LocalDateTime;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
     @Transactional(readOnly = true)
     Optional<User> findByUsername(String username);
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT u FROM User u WHERE u.username = :username")
+    Optional<User> findByUsernameForUpdate(@Param("username") String username);
+
+    @Query("SELECT u.activeTokenId FROM User u WHERE u.username = :username")
+    Optional<String> findActiveTokenIdByUsername(@Param("username") String username);
+
     @Transactional(readOnly = true)
     Optional<User> findByEmail(String email);
+    Optional<User> findByEmailIgnoreCase(String email);
+    Optional<User> findByGoogleSubject(String googleSubject);
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
 
     // 🚨 YENİ EKLENDİ: Scheduler'ın (Temizlikçinin) misafirleri bulabilmesi için
     List<User> findByIsGuestTrue();
+
+    List<User> findByIsGuestTrueAndCreationDateBeforeAndIdGreaterThanOrderByIdAsc(
+            LocalDateTime cutoff, long lastId, Pageable pageable);
 
     @Query("SELECT u.id, u.trophies, u.trophySeason FROM User u WHERE u.isGuest = false")
     List<Object[]> findLeagueStates();

@@ -35,16 +35,12 @@ public class ConquestSessionCreationService {
             boolean quickMatch
     ) {
         final String username = safeTrim(request == null ? null : request.getUsername());
-        final String colorHex = safeTrim(request == null ? null : request.getColorHex());
         final String continentFilter = normalizeContinentFilter(
                 request == null ? null : request.getContinentFilter()
         );
 
         if (username == null || username.isBlank()) {
             throw AppException.badRequest("USERNAME_REQUIRED", "Kullanıcı adı boş olamaz.");
-        }
-        if (colorHex == null || colorHex.isBlank()) {
-            throw AppException.badRequest("COLOR_REQUIRED", "Renk bilgisi (colorHex) boş olamaz.");
         }
         if (continentFilter == null || continentFilter.isBlank()) {
             throw AppException.badRequest("CONTINENT_REQUIRED", "Kıta filtresi boş olamaz.");
@@ -57,7 +53,7 @@ public class ConquestSessionCreationService {
         final ConquestPlayer player = new ConquestPlayer(
                 playerId,
                 username,
-                colorHex,
+                ConquestPlayerColors.randomFirst(),
                 ConquestPlayerType.HUMAN,
                 0,
                 0,

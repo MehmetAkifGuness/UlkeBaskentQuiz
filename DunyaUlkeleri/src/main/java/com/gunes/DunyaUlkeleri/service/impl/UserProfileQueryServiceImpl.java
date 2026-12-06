@@ -65,9 +65,13 @@ public class UserProfileQueryServiceImpl implements UserProfileQueryService {
     }
 
     @Override
-    public UserAvatarImageResponse getCustomAvatarImage(String username) {
+    public UserAvatarImageResponse getCustomAvatarImage(String username, String viewerUsername) {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Kullanıcı bulunamadı."));
+
+        if (PublicPlayerIdentity.isProtected(user) && !user.getUsername().equals(viewerUsername)) {
+            throw AppException.notFound("AVATAR_NOT_FOUND", "Bu kullanıcı için profil fotoğrafı bulunamadı.");
+        }
 
         byte[] image = user.getCustomAvatar();
         if (image == null || image.length == 0) {
