@@ -32,6 +32,28 @@ import com.gunes.DunyaUlkeleri.service.impl.SocialAccessService;
 class StompSessionAuthInterceptorTest {
 
     @Test
+    void authenticatedClientCannotSubscribeToAllRoomsOrForgeBrokerBroadcasts() {
+        JwtUtil jwt = new JwtUtil();
+        ReflectionTestUtils.setField(jwt, "secret", "12345678901234567890123456789012");
+        UserRepository users = mock(UserRepository.class);
+        when(users.findActiveTokenIdByUsername("alice")).thenReturn(Optional.of("active"));
+        User alice = new User(); alice.setVerified(true);
+        when(users.findByUsername("alice")).thenReturn(Optional.of(alice));
+        var interceptor = new StompSessionAuthInterceptor(jwt, users, new SocialAccessService(users),
+                new RoomAccessService(mock(DuelSessionStore.class), mock(ConquestSessionStore.class), mock(org.springframework.jdbc.core.JdbcTemplate.class)),
+                new ObjectMapper());
+        var attributes = new HashMap<String, Object>();
+        attributes.put("activeJwt", jwt.generateToken("alice", "active"));
+        for (var command : java.util.List.of(StompCommand.SUBSCRIBE, StompCommand.SEND)) {
+            var accessor = StompHeaderAccessor.create(command);
+            accessor.setSessionAttributes(attributes);
+            accessor.setDestination(command == StompCommand.SUBSCRIBE ? "/topic/**" : "/topic/conquest/victim");
+            Message<?> message = MessageBuilder.createMessage(new byte[0], accessor.getMessageHeaders());
+            assertThrows(AccessDeniedException.class, () -> interceptor.preSend(message, mock(MessageChannel.class)));
+        }
+    }
+
+    @Test
     void newLoginInvalidatesExistingWebSocketMessages() {
         JwtUtil jwtUtil = new JwtUtil();
         ReflectionTestUtils.setField(jwtUtil, "secret", "12345678901234567890123456789012");
@@ -39,9 +61,11 @@ class StompSessionAuthInterceptorTest {
         UserRepository repository = mock(UserRepository.class);
         when(repository.findActiveTokenIdByUsername("test-user"))
                 .thenReturn(Optional.of("old-session"), Optional.of("new-session"));
-        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(
-                jwtUtil, repository, new SocialAccessService(repository), new LegacyClientSupport("2999-01-01T00:00:00Z"),
-                mock(ConquestSessionStore.class), mock(DuelSessionStore.class), new ObjectMapper());
+        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(jwtUtil,
+                repository,
+                new SocialAccessService(repository),
+                new RoomAccessService(mock(DuelSessionStore.class), mock(ConquestSessionStore.class), mock(org.springframework.jdbc.core.JdbcTemplate.class)),
+                new ObjectMapper());
         MessageChannel channel = mock(MessageChannel.class);
         var attributes = new HashMap<String, Object>();
 
@@ -58,29 +82,33 @@ class StompSessionAuthInterceptorTest {
     }
 
     @Test
-    void oldClientWithoutAuthorizationCanSendDuringGracePeriod() {
-        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(
-                mock(JwtUtil.class), mock(UserRepository.class), new SocialAccessService(mock(UserRepository.class)),
-                new LegacyClientSupport("2999-01-01T00:00:00Z"),
-                mock(ConquestSessionStore.class), mock(DuelSessionStore.class), new ObjectMapper());
+    void unauthenticatedConnectAndLegacySessionMessagesAreRejected() {
+        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(mock(JwtUtil.class),
+                mock(UserRepository.class),
+                new SocialAccessService(mock(UserRepository.class)),
+                new RoomAccessService(mock(DuelSessionStore.class), mock(ConquestSessionStore.class), mock(org.springframework.jdbc.core.JdbcTemplate.class)),
+                new ObjectMapper());
         MessageChannel channel = mock(MessageChannel.class);
         var attributes = new HashMap<String, Object>();
         StompHeaderAccessor connect = StompHeaderAccessor.create(StompCommand.CONNECT);
         connect.setSessionAttributes(attributes);
         Message<?> connectMessage = MessageBuilder.createMessage(new byte[0], connect.getMessageHeaders());
-        interceptor.preSend(connectMessage, channel);
+        assertThrows(AccessDeniedException.class, () -> interceptor.preSend(connectMessage, channel));
+        attributes.put("legacyClient", true);
 
         StompHeaderAccessor send = StompHeaderAccessor.create(StompCommand.SEND);
         send.setSessionAttributes(attributes);
         Message<?> sendMessage = MessageBuilder.createMessage(new byte[0], send.getMessageHeaders());
-        interceptor.preSend(sendMessage, channel);
+        assertThrows(AccessDeniedException.class, () -> interceptor.preSend(sendMessage, channel));
     }
 
     @Test
     void oldClientWithoutAuthorizationIsRejectedAfterGracePeriod() {
-        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(
-                mock(JwtUtil.class), mock(UserRepository.class), new SocialAccessService(mock(UserRepository.class)), new LegacyClientSupport(""),
-                mock(ConquestSessionStore.class), mock(DuelSessionStore.class), new ObjectMapper());
+        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(mock(JwtUtil.class),
+                mock(UserRepository.class),
+                new SocialAccessService(mock(UserRepository.class)),
+                new RoomAccessService(mock(DuelSessionStore.class), mock(ConquestSessionStore.class), mock(org.springframework.jdbc.core.JdbcTemplate.class)),
+                new ObjectMapper());
         StompHeaderAccessor connect = StompHeaderAccessor.create(StompCommand.CONNECT);
         connect.setSessionAttributes(new HashMap<>());
         Message<?> message = MessageBuilder.createMessage(new byte[0], connect.getMessageHeaders());
@@ -105,9 +133,11 @@ class StompSessionAuthInterceptorTest {
         room.addPlayer(new ConquestPlayer("bob-id", "bob", "#000000",
                 ConquestPlayerType.HUMAN, 0, 0, 3, true, false));
         when(sessions.requireById("room-id")).thenReturn(room);
-        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(
-                jwtUtil, users, new SocialAccessService(users), new LegacyClientSupport("2999-01-01T00:00:00Z"),
-                sessions, mock(DuelSessionStore.class), new ObjectMapper());
+        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(jwtUtil,
+                users,
+                new SocialAccessService(users),
+                new RoomAccessService(mock(DuelSessionStore.class), sessions, mock(org.springframework.jdbc.core.JdbcTemplate.class)),
+                new ObjectMapper());
         MessageChannel channel = mock(MessageChannel.class);
         var attributes = new HashMap<String, Object>();
         StompHeaderAccessor connect = StompHeaderAccessor.create(StompCommand.CONNECT);
@@ -149,9 +179,11 @@ class StompSessionAuthInterceptorTest {
         DuelGameSession duelRoom = new DuelGameSession();
         duelRoom.addPlayer(new DuelPlayer("duel-alice", "alice", 0, true));
         when(duel.requireById("duel-room")).thenReturn(duelRoom);
-        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(
-                jwtUtil, users, new SocialAccessService(users), new LegacyClientSupport("2999-01-01T00:00:00Z"),
-                conquest, duel, new ObjectMapper());
+        StompSessionAuthInterceptor interceptor = new StompSessionAuthInterceptor(jwtUtil,
+                users,
+                new SocialAccessService(users),
+                new RoomAccessService(duel, conquest, mock(org.springframework.jdbc.core.JdbcTemplate.class)),
+                new ObjectMapper());
         MessageChannel channel = mock(MessageChannel.class);
         var attributes = new HashMap<String, Object>();
         StompHeaderAccessor connect = StompHeaderAccessor.create(StompCommand.CONNECT);

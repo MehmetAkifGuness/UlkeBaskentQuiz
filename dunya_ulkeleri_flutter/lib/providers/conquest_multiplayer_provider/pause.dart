@@ -11,10 +11,18 @@ extension ConquestMultiplayerProviderPause on ConquestMultiplayerProvider {
     required String? token,
     required bool resume,
   }) async {
+    if (!isHost) {
+      errorMessage = 'Bu işlem için oda sahibi olmalısınız.';
+      _emit();
+      return false;
+    }
     final sid = sessionId;
     final pid = playerId;
     final effectiveToken = token?.trim();
-    if (sid == null || pid == null || effectiveToken == null || effectiveToken.isEmpty) {
+    if (sid == null ||
+        pid == null ||
+        effectiveToken == null ||
+        effectiveToken.isEmpty) {
       errorMessage = 'Oyun durumu için oturum bilgileri gerekli.';
       _emit();
       return false;

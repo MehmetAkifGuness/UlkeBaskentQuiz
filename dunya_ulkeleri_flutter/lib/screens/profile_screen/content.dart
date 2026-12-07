@@ -148,6 +148,14 @@ class _ProfileContentList extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         OutlinedButton.icon(
+          onPressed: () => Navigator.of(
+            context,
+          ).push(FadePageRoute(page: const MultiplayerHistoryScreen())),
+          icon: const Icon(Icons.history),
+          label: const Text('Çevrim İçi Maçlarım'),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
           onPressed: onLogout,
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.errorRed,

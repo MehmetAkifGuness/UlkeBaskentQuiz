@@ -10,6 +10,20 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: multiplayer_ci
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_only_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d multiplayer_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,6 +36,13 @@ jobs:
       - name: Test backend
         working-directory: DunyaUlkeleri
         run: bash ./mvnw -q test
+      - name: Test PostgreSQL migrations and multiplayer authorization
+        working-directory: DunyaUlkeleri
+        env:
+          CODEX_TEST_DB_URL: jdbc:postgresql://localhost:5432/multiplayer_ci
+          CODEX_TEST_DB_USER: ci_user
+          CODEX_TEST_DB_PASSWORD: ci_only_password
+        run: bash ./mvnw -q -Dtest=MultiplayerApplicationIntegrationTest test
 
   flutter:
     runs-on: ubuntu-latest

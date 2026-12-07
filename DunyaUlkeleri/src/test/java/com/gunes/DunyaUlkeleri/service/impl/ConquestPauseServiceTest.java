@@ -22,6 +22,7 @@ class ConquestPauseServiceTest {
         ConquestRoundScheduler scheduler = mock(ConquestRoundScheduler.class);
         ConquestGameSession session = new ConquestGameSession();
         session.setSessionId("session-1");
+        session.setHostPlayerId("player-1");
         session.setStatus(ConquestGameStatus.STARTED);
         session.setPauseUsed(true);
         ConquestPlayer player = new ConquestPlayer();

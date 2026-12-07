@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart'; // 🚨 YENİ ŞİFRELİ DEPO PAKETİ EKLENDİ
 import '../models/auth_model.dart';
 import '../services/auth_service.dart';
+import '../services/google_sign_in_session.dart';
 import '../utils/error_message_utils.dart';
 
 class AuthProvider with ChangeNotifier {
@@ -83,6 +84,7 @@ class AuthProvider with ChangeNotifier {
 
   // --- 🚨 YENİ EKLENEN ÇIKIŞ YAP (LOGOUT) FONKSİYONU ---
   Future<void> logout() async {
+    final previousToken = _token;
     _token = null;
     _username = null;
 
@@ -91,6 +93,18 @@ class AuthProvider with ChangeNotifier {
     await _secureStorage.delete(key: 'username');
 
     notifyListeners();
+    if (previousToken != null) {
+      try {
+        await _authService.logout(previousToken);
+      } catch (_) {
+        // Local logout must remain possible when the backend is unreachable.
+      }
+    }
+    try {
+      await GoogleSignInSession.signOut();
+    } catch (_) {
+      // Local logout must remain possible when Google services are unavailable.
+    }
   }
 
   // Şifre sıfırlama e-postası gönder

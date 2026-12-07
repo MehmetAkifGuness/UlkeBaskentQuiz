@@ -105,8 +105,13 @@ public class LeagueServiceImpl implements LeagueService {
         if (w == null || l == null || w.isBlank() || l.isBlank()) return;
         if (w.equalsIgnoreCase(l)) return;
 
-        Optional<User> winnerOpt = userRepository.findByUsername(w);
-        Optional<User> loserOpt = userRepository.findByUsername(l);
+        // Stable lock order also protects simultaneous results from different rooms.
+        String first = w.compareTo(l) < 0 ? w : l;
+        String second = w.compareTo(l) < 0 ? l : w;
+        Optional<User> firstUser = userRepository.findByUsernameForUpdate(first);
+        Optional<User> secondUser = userRepository.findByUsernameForUpdate(second);
+        Optional<User> winnerOpt = first.equals(w) ? firstUser : secondUser;
+        Optional<User> loserOpt = first.equals(l) ? firstUser : secondUser;
         if (winnerOpt.isEmpty() || loserOpt.isEmpty()) return;
 
         User winner = winnerOpt.get();

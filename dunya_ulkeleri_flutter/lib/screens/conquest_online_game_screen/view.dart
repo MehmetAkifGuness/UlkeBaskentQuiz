@@ -42,7 +42,7 @@ extension _ConquestOnlineGameNavigation on _ConquestOnlineGameScreenState {
     _isReturningToLobby = true;
 
     final provider = context.read<ConquestMultiplayerProvider>();
-    final shouldPause = provider.isGameStarted;
+    final shouldPause = provider.isGameStarted && provider.isHost;
     final paused =
         !shouldPause ||
         await provider.pauseGame(token: context.read<AuthProvider>().token);

@@ -38,7 +38,7 @@ public class GameSession {
     private int currentScore;
 
     @Column(nullable = false)
-    private int remainingLives;
+    private int remainingLives = 3;
 
     @Column(nullable = false)
     private boolean isFinished;
@@ -65,7 +65,6 @@ public class GameSession {
         this.createdAt = LocalDateTime.now();
         this.updateAt = LocalDateTime.now();
         this.currentScore = 0;
-        this.remainingLives = 3;
         this.isFinished = false;
         this.lastQuestionTime = LocalDateTime.now(); // İlk soru zamanı
     }

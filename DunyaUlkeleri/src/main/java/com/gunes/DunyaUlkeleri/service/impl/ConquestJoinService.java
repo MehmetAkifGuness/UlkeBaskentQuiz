@@ -85,6 +85,7 @@ public class ConquestJoinService {
                     : ConquestPlayerColors.opponentOf(session.getPlayers().get(0).getColorHex()));
             session.addPlayer(player);
             session.touch();
+            sessionStore.save(session);
         }
 
         log.info(

@@ -2,10 +2,6 @@ package com.gunes.DunyaUlkeleri.security;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.gunes.DunyaUlkeleri.entity.ConquestPlayer;
-import com.gunes.DunyaUlkeleri.entity.DuelPlayer;
-import com.gunes.DunyaUlkeleri.repository.ConquestSessionStore;
-import com.gunes.DunyaUlkeleri.repository.DuelSessionStore;
 import com.gunes.DunyaUlkeleri.repository.UserRepository;
 import com.gunes.DunyaUlkeleri.service.impl.SocialAccessService;
 import lombok.RequiredArgsConstructor;
@@ -27,16 +23,13 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class StompSessionAuthInterceptor implements ChannelInterceptor {
     private static final String SESSION_TOKEN_KEY = "activeJwt";
-    private static final String LEGACY_SESSION_KEY = "legacyClient";
     private static final Pattern ROOM_TOPIC = Pattern.compile(
-            "^/topic/(conquest|duel)/([^/]+)(?:/errors)?$");
+            "^/topic/(conquest|duel)/([A-Za-z0-9_-]+)(?:/errors)?$");
 
     private final JwtUtil jwtUtil;
     private final UserRepository userRepository;
     private final SocialAccessService socialAccessService;
-    private final LegacyClientSupport legacyClientSupport;
-    private final ConquestSessionStore conquestSessionStore;
-    private final DuelSessionStore duelSessionStore;
+    private final RoomAccessService roomAccess;
     private final ObjectMapper objectMapper;
 
     @Override
@@ -51,17 +44,8 @@ public class StompSessionAuthInterceptor implements ChannelInterceptor {
         String token;
         if (command == StompCommand.CONNECT) {
             String header = accessor.getFirstNativeHeader("Authorization");
-            if (header == null && legacyClientSupport.isActive()) {
-                attributes.put(LEGACY_SESSION_KEY, true);
-                return message;
-            }
-            attributes.remove(LEGACY_SESSION_KEY);
             token = header != null && header.startsWith("Bearer ") ? header.substring(7) : null;
         } else {
-            if (Boolean.TRUE.equals(attributes.get(LEGACY_SESSION_KEY))
-                    && legacyClientSupport.isActive()) {
-                return message;
-            }
             token = (String) attributes.get(SESSION_TOKEN_KEY);
         }
 
@@ -101,20 +85,33 @@ public class StompSessionAuthInterceptor implements ChannelInterceptor {
         if (destination == null) return;
         if (command == StompCommand.SUBSCRIBE) {
             Matcher topic = ROOM_TOPIC.matcher(destination);
-            if (topic.matches()) {
-                requireRoomPlayer(topic.group(1), topic.group(2), null, username);
+            if (!topic.matches()) {
+                throw new AccessDeniedException("Bu yayın kanalına abonelik izni yok.");
             }
+            requireRoomPlayer(topic.group(1), topic.group(2), null, username);
             return;
         }
         if (command != StompCommand.SEND) return;
         String game = destination.startsWith("/app/conquest.") ? "conquest"
                 : destination.startsWith("/app/duel.") ? "duel" : null;
-        if (game == null) return;
+        if (game == null) throw new AccessDeniedException("Yalnızca oyun işlemleri gönderilebilir.");
         try {
             JsonNode request = objectMapper.readTree((byte[]) payload);
             if (request == null) throw new AccessDeniedException("Oyun isteği boş olamaz.");
             requireRoomPlayer(game, request.path("sessionId").asText(null),
                     request.path("playerId").asText(null), username);
+            RoomPermission permission = switch (destination.substring(destination.lastIndexOf('.') + 1)) {
+                case "start" -> RoomPermission.START;
+                case "answer" -> RoomPermission.ANSWER;
+                case "ready" -> RoomPermission.READY;
+                case "leave" -> RoomPermission.LEAVE;
+                case "state" -> RoomPermission.READ_STATE;
+                default -> throw new AccessDeniedException("Bilinmeyen oyun işlemi.");
+            };
+            if (permission != RoomPermission.READ_STATE) {
+                roomAccess.requirePermission(game, request.path("sessionId").asText(null),
+                        request.path("playerId").asText(null), username, permission);
+            }
         } catch (AccessDeniedException e) {
             throw e;
         } catch (Exception e) {
@@ -127,32 +124,6 @@ public class StompSessionAuthInterceptor implements ChannelInterceptor {
         if (sessionId == null || sessionId.isBlank()) {
             throw new AccessDeniedException("Oyun oturumu bulunamadı.");
         }
-        try {
-            boolean allowed;
-            if ("conquest".equals(game)) {
-                var session = conquestSessionStore.requireById(sessionId);
-                if (playerId == null) {
-                    allowed = session.getPlayers().stream().anyMatch(player ->
-                            player != null && username.equalsIgnoreCase(player.getUsername()));
-                } else {
-                    ConquestPlayer player = session.getPlayer(playerId);
-                    allowed = player != null && username.equalsIgnoreCase(player.getUsername());
-                }
-            } else {
-                var session = duelSessionStore.requireById(sessionId);
-                if (playerId == null) {
-                    allowed = session.getPlayers().stream().anyMatch(player ->
-                            player != null && username.equalsIgnoreCase(player.getUsername()));
-                } else {
-                    DuelPlayer player = session.getPlayer(playerId);
-                    allowed = player != null && username.equalsIgnoreCase(player.getUsername());
-                }
-            }
-            if (!allowed) throw new AccessDeniedException("Bu oyun odasına erişim izni yok.");
-        } catch (AccessDeniedException e) {
-            throw e;
-        } catch (RuntimeException e) {
-            throw new AccessDeniedException("Oyun oturumu bulunamadı.", e);
-        }
+        roomAccess.require(game, sessionId, playerId, username);
     }
 }

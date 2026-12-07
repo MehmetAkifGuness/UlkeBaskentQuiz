@@ -29,6 +29,7 @@ public class DuelRestController {
     private final DuelGameService duelGameService;
     private final SimpMessagingTemplate messagingTemplate;
     private final SocialAccessService socialAccess;
+    private final com.gunes.DunyaUlkeleri.security.RoomAccessService roomAccess;
 
     @PostMapping("/sessions")
     public ResponseEntity<CreateDuelSessionResponse> createSession(
@@ -85,14 +86,13 @@ public class DuelRestController {
     @PostMapping("/sessions/{sessionId}/leave")
     public ResponseEntity<Void> leaveSession(
             @PathVariable String sessionId,
-            @RequestBody LeaveDuelSessionRequest request
+            @RequestBody LeaveDuelSessionRequest request, Authentication authentication
     ) {
         if (request == null) {
             request = new LeaveDuelSessionRequest();
         }
-        if (request.getSessionId() == null || request.getSessionId().isBlank()) {
-            request.setSessionId(sessionId);
-        }
+        request.setSessionId(sessionId);
+        roomAccess.requirePlayer("duel", sessionId, request.getPlayerId(), authentication.getName());
         final DuelSessionStateDto state = duelGameService.leaveSession(request);
         if (state != null && state.getSessionId() != null) {
             messagingTemplate.convertAndSend("/topic/duel/" + state.getSessionId(), state);
@@ -104,7 +104,15 @@ public class DuelRestController {
     public ResponseEntity<DuelSessionStateDto> getSessionState(
             @PathVariable String sessionId, Authentication authentication) {
         socialAccess.requireAllowed(authentication.getName());
+        roomAccess.require("duel", sessionId, null, authentication.getName());
         return ResponseEntity.ok(duelGameService.getSessionState(sessionId));
+    }
+
+    @GetMapping("/sessions/{sessionId}/access")
+    public com.gunes.DunyaUlkeleri.security.RoomAccessService.Access getAccess(
+            @PathVariable String sessionId, Authentication authentication) {
+        socialAccess.requireAllowed(authentication.getName());
+        return roomAccess.access("duel", sessionId, authentication.getName());
     }
 
     private void publishState(String sessionId) {

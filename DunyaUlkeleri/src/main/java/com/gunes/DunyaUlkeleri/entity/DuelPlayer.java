@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
+@lombok.NoArgsConstructor
 public class DuelPlayer {
     private String playerId;
     private String username;

@@ -188,6 +188,7 @@ public class ConquestQuickMatchService {
 
             roundService.pickNextTargetCountry(waiting, null);
             waiting.touch();
+            sessionStore.save(waiting);
         }
 
         quickMatchQueue.removeWaitingSessionId(matchmakingKey, waitingSessionId);

@@ -15,10 +15,13 @@ import com.gunes.DunyaUlkeleri.entity.ConquestPlayer;
  */
 @Service
 public class ConquestLeagueAwarder {
+    @org.springframework.beans.factory.annotation.Value("${app.multiplayer.persistence.enabled:true}")
+    private boolean persistentResults;
 
     public record MatchResult(String winnerUsername, String loserUsername) {}
 
     public Optional<MatchResult> tryMarkFinishedGame(ConquestGameSession session) {
+        if (persistentResults) return Optional.empty();
         if (session == null) return Optional.empty();
         synchronized (session) {
             if (session.isTrophiesApplied()) return Optional.empty();
@@ -60,6 +63,7 @@ public class ConquestLeagueAwarder {
     }
 
     public Optional<MatchResult> tryMarkLeave(ConquestGameSession session, String leavingPlayerId) {
+        if (persistentResults) return Optional.empty();
         if (session == null) return Optional.empty();
         final String leavingId = safeTrim(leavingPlayerId);
         if (leavingId == null || leavingId.isBlank()) return Optional.empty();

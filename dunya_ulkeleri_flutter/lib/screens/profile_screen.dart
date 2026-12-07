@@ -20,6 +20,7 @@ import '../widgets/glass_card.dart';
 import 'dictionary_screen.dart';
 import 'login_screen.dart';
 import 'mistake_screen.dart';
+import 'multiplayer_history_screen.dart';
 import 'setup_screen.dart';
 
 part 'profile_screen/logic.dart';

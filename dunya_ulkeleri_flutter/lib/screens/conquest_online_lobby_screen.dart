@@ -216,7 +216,19 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
                 onToggleReady: () => provider.setReady(!amIReady),
               ),
               const SizedBox(height: 14),
-              if (status == 'PAUSED')
+              Text(provider.isHost ? 'Rolün: Oda sahibi' : 'Rolün: Katılımcı'),
+              const SizedBox(height: 8),
+              if (status == 'STARTED')
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).pushReplacement(
+                    FadePageRoute(page: const ConquestOnlineGameScreen()),
+                  ),
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: const Text('Oyuna Dön'),
+                )
+              else if (status == 'PAUSED' && !provider.isHost)
+                const Text('Oda sahibinin oyunu devam ettirmesi bekleniyor.'),
+              if (status == 'PAUSED' && provider.isHost)
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
@@ -227,7 +239,9 @@ class _ConquestOnlineLobbyScreenState extends State<ConquestOnlineLobbyScreen> {
                     label: const Text('Oyuna Dön'),
                   ),
                 )
-              else if (!isQuickMatch)
+              else if (status != 'PAUSED' &&
+                  status != 'STARTED' &&
+                  !isQuickMatch)
                 SizedBox(
                   width: double.infinity,
                   child:

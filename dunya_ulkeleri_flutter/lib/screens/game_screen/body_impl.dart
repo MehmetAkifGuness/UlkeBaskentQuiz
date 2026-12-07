@@ -225,55 +225,57 @@ extension _GameScreenStateBodyImpl on GameScreenState {
                         ),
                         Expanded(
                           child: Center(
-                            child: Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(24),
-                              decoration: BoxDecoration(
-                                color: AppColors.surface2.withValues(
-                                  alpha: 0.65,
-                                ),
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: AppColors.borderLight,
-                                  width: 1.5,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.primaryBlue.withValues(
-                                      alpha: 0.10,
-                                    ),
-                                    blurRadius: 18,
-                                    offset: const Offset(0, 14),
+                            child: SingleChildScrollView(
+                              child: Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(24),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface2.withValues(
+                                    alpha: 0.65,
                                   ),
-                                ],
-                              ),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  if (widget.mode == 'FLAG_TO_COUNTRY' ||
-                                      status.questionText ==
-                                          'Bu bayrak hangi ülkeye ait?')
-                                    _FlagQuestion(
-                                      countryName: status.countryName ?? '',
-                                    )
-                                  else
-                                    const Icon(
-                                      Icons.public,
-                                      color: AppColors.primaryBlue,
-                                      size: 44,
-                                    ),
-                                  const SizedBox(height: 16),
-                                  Text(
-                                    status.questionText ??
-                                        "${status.countryName} ülkesinin başkenti neresidir?",
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      fontSize: 22,
-                                      color: AppColors.textDark,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(
+                                    color: AppColors.borderLight,
+                                    width: 1.5,
                                   ),
-                                ],
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.primaryBlue.withValues(
+                                        alpha: 0.10,
+                                      ),
+                                      blurRadius: 18,
+                                      offset: const Offset(0, 14),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    if (widget.mode == 'FLAG_TO_COUNTRY' ||
+                                        status.questionText ==
+                                            'Bu bayrak hangi ülkeye ait?')
+                                      _FlagQuestion(
+                                        countryName: status.countryName ?? '',
+                                      )
+                                    else
+                                      const Icon(
+                                        Icons.public,
+                                        color: AppColors.primaryBlue,
+                                        size: 44,
+                                      ),
+                                    const SizedBox(height: 16),
+                                    Text(
+                                      status.questionText ??
+                                          "${status.countryName} ülkesinin başkenti neresidir?",
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontSize: 22,
+                                        color: AppColors.textDark,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

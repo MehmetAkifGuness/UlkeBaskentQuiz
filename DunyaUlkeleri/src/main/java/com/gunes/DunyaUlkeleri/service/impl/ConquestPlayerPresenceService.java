@@ -51,6 +51,7 @@ public class ConquestPlayerPresenceService {
             }
             player.setReady(ready);
             session.touch();
+            sessionStore.save(session);
             return toStateDto(session, ready ? "Hazırım." : "Bekliyorum.", null, false);
         }
     }
@@ -124,6 +125,7 @@ public class ConquestPlayerPresenceService {
                     .forEach(p -> p.setReady(false));
 
             session.touch();
+            sessionStore.save(session);
             stateDto = toStateDto(session, "Oyuncu ayrıldı.", null, false);
         }
 
@@ -140,6 +142,7 @@ public class ConquestPlayerPresenceService {
                 if (player != null) {
                     player.setConnected(false);
                     session.touch();
+                    sessionStore.save(session);
                     log.info(
                             "Player disconnected: sessionId={}, playerId={}",
                             session.getSessionId(),

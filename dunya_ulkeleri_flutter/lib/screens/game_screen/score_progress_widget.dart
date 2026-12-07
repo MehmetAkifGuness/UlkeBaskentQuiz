@@ -1,4 +1,4 @@
-﻿part of '../game_screen.dart';
+part of '../game_screen.dart';
 
 class ScoreProgressWidget extends StatelessWidget {
   final String ghostName;
@@ -123,20 +123,30 @@ class ScoreProgressWidget extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              "Sen ($currentScore Puan)",
-              style: const TextStyle(
-                color: AppColors.primaryBlueHover,
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
+            Flexible(
+              child: Text(
+                "Sen ($currentScore Puan)",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: AppColors.primaryBlueHover,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                ),
               ),
             ),
-            Text(
-              "👑 $ghostName ($ghostScore Puan)",
-              style: const TextStyle(
-                color: AppColors.brown,
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                "👑 $ghostName ($ghostScore Puan)",
+                textAlign: TextAlign.right,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: AppColors.brown,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                ),
               ),
             ),
           ],

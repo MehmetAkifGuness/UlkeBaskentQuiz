@@ -11,6 +11,18 @@ import 'api_exception.dart';
 class AuthService {
   final String baseUrl = "${dotenv.env['API_BASE_URL']}/auth";
 
+  Future<void> logout(String token) async {
+    final response = await http
+        .post(
+          Uri.parse('$baseUrl/logout'),
+          headers: {'Authorization': 'Bearer ${token.trim()}'},
+        )
+        .timeout(const Duration(seconds: 5));
+    if (response.statusCode != 204 && response.statusCode != 401) {
+      throw ApiException.fromResponse(response);
+    }
+  }
+
   Future<bool> isSessionValid(String token) async {
     final response = await http
         .get(

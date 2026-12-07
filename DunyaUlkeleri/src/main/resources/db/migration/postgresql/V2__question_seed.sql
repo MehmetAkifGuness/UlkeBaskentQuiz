@@ -1,6 +1,5 @@
 -- NOTE: Postgres'ta eski surumlerden kalan DB'lerde `users.custom_avatar` bazen OID (large object) olabilir.
--- Spring Boot `data.sql` calistirirken ScriptUtils icerdeki `;` karakterlerine gore parcala yapar.
--- Bu nedenle `DO $$ ... $$` gibi PL/pgSQL bloklari burada guvenli degil (startup'ta Unterminated dollar quote hatasi verir).
+-- Sorular surumlu gecisle bir kez eklenir; ON CONFLICT eski kayitlari korur.
 -- OID -> bytea donusumu, uygulama baslangicinda Java tarafinda otomatik yapilir (bkz: config/PostgresCustomAvatarMigration.java).
 
 -- A

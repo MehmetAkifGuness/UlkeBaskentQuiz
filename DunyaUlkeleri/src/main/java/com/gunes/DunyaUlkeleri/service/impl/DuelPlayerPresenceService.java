@@ -107,6 +107,7 @@ public class DuelPlayerPresenceService {
                 if (player != null) {
                     player.setConnected(false);
                     session.touch();
+                    sessionStore.save(session);
                     log.info("Duel player disconnected: sessionId={}, playerId={}", session.getSessionId(), playerId);
                 }
             }

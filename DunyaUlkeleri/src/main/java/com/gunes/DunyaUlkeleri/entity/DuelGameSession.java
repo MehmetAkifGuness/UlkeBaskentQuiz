@@ -10,6 +10,8 @@ import lombok.Data;
 
 @Data
 public class DuelGameSession {
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private long persistenceVersion = -1;
     private String sessionId;
     private String roomCode;
     private DuelGameStatus status;

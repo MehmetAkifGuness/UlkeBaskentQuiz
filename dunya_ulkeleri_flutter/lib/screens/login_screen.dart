@@ -4,11 +4,11 @@ import 'dart:async';
 import 'package:dunya_ulkeleri_flutter/utils/page_trasitions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/settings_provider.dart';
+import '../services/google_sign_in_session.dart';
 import '../utils/legal_links.dart';
 import 'register_screen.dart';
 import 'forgot_password_dialog.dart';
@@ -28,6 +28,7 @@ class LoginScreenState extends State<LoginScreen> {
   StreamSubscription<GoogleSignInAuthenticationEvent>? _googleEvents;
   bool _googleReady = false;
   bool _handlingGoogle = false;
+  bool _googleErrorShown = false;
 
   @override
   void initState() {
@@ -36,16 +37,8 @@ class LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _initializeGoogleSignIn() async {
-    const configuredId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
-    final clientId = configuredId.isNotEmpty
-        ? configuredId
-        : (dotenv.env['GOOGLE_WEB_CLIENT_ID'] ?? '').trim();
-    if (clientId.isEmpty) return;
     try {
-      await GoogleSignIn.instance.initialize(
-        clientId: kIsWeb ? clientId : null,
-        serverClientId: kIsWeb ? null : clientId,
-      );
+      await GoogleSignInSession.initialize();
       if (!mounted) return;
       _googleEvents = GoogleSignIn.instance.authenticationEvents.listen((
         event,
@@ -53,11 +46,23 @@ class LoginScreenState extends State<LoginScreen> {
         if (event is GoogleSignInAuthenticationEventSignIn) {
           _finishGoogleSignIn(event.user.authentication.idToken);
         }
-      });
+      }, onError: _reportGoogleError);
       setState(() => _googleReady = true);
     } catch (error) {
-      debugPrint('Google ile giriş başlatılamadı: $error');
+      _reportGoogleError(error);
     }
+  }
+
+  void _reportGoogleError(Object error) {
+    debugPrint('Google ile giriş başlatılamadı: $error');
+    if (!mounted || _googleErrorShown) return;
+    if (error is GoogleSignInException &&
+        error.code == GoogleSignInExceptionCode.canceled &&
+        !error.toString().contains('Account reauth failed')) {
+      return;
+    }
+    _googleErrorShown = true;
+    _showGoogleError('Google ile giriş tamamlanamadı. Tekrar deneyin.');
   }
 
   Future<void> _finishGoogleSignIn(String? idToken) async {
@@ -213,17 +218,11 @@ class LoginScreenState extends State<LoginScreen> {
                             if (GoogleSignIn.instance.supportsAuthenticate())
                               OutlinedButton.icon(
                                 onPressed: () async {
+                                  _googleErrorShown = false;
                                   try {
                                     await GoogleSignIn.instance.authenticate();
                                   } on GoogleSignInException catch (error) {
-                                    if (error.code !=
-                                            GoogleSignInExceptionCode
-                                                .canceled &&
-                                        context.mounted) {
-                                      _showGoogleError(
-                                        'Google ile giriş başlatılamadı.',
-                                      );
-                                    }
+                                    _reportGoogleError(error);
                                   }
                                 },
                                 icon: const Icon(Icons.login),

@@ -45,7 +45,7 @@ class CountryCatalogLocationsTest(unittest.TestCase):
         dictionary = json.loads(
             (BACKEND_RESOURCES / "iso/dictionary_tr.json").read_text(encoding="utf-8")
         )
-        sql = (BACKEND_RESOURCES / "data.sql").read_text(encoding="utf-8")
+        sql = (BACKEND_RESOURCES / "db/migration/postgresql/V2__question_seed.sql").read_text(encoding="utf-8")
         rows = re.findall(
             r"INSERT INTO question \(country_name, capital_name, continent\) VALUES "
             r"\('((?:[^']|'')*)', '((?:[^']|'')*)', '((?:[^']|'')*)'\)",

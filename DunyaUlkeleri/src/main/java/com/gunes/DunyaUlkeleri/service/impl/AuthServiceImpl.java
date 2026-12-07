@@ -73,6 +73,18 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    public void logout(String token) {
+        String username = jwtUtil.extractUsername(token);
+        String tokenId = jwtUtil.extractTokenId(token);
+        User user = userRepository.findByUsernameForUpdate(username)
+                .orElseThrow(() -> AppException.unauthorized("SESSION_EXPIRED", "Oturum geçersiz."));
+        // A delayed logout must not invalidate a more recent login.
+        if (java.util.Objects.equals(tokenId, user.getActiveTokenId())) {
+            user.setActiveTokenId(UUID.randomUUID().toString());
+        }
+    }
+
+    @Override
     @Transactional(noRollbackFor = AppException.class)
     public AuthResponse verifyEmail(VerifyCodeRequest request) {
         User user = userRepository.findByEmail(request.getEmail())

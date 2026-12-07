@@ -83,6 +83,7 @@ public class ConquestStartGameService {
 
                 roundService.pickNextTargetCountry(session, null);
                 session.touch();
+                sessionStore.save(session);
                 log.info("Game started: sessionId={}, roomCode={}", session.getSessionId(), session.getRoomCode());
             }
 

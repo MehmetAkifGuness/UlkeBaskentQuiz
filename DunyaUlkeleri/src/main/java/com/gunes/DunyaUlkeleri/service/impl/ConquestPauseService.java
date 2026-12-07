@@ -70,5 +70,8 @@ public class ConquestPauseService {
         if (session.getPlayer(playerId) == null) {
             throw AppException.notFound("PLAYER_NOT_FOUND", "Oyuncu bulunamadı.");
         }
+        if (!playerId.equals(session.getHostPlayerId())) {
+            throw AppException.forbidden("HOST_ONLY", "Sadece oda sahibi oyunu duraklatabilir veya devam ettirebilir.");
+        }
     }
 }
