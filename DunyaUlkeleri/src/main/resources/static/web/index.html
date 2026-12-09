@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dünya Pusulası</title>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><a href="index.html" class="brand">Dünya Pusulası</a><span>Ülkeler · Başkentler · Keşif</span></header>
+  <main>
+    <div id="notice" role="status" aria-live="polite" data-testid="notice"></div>
+    <section id="login-panel" aria-labelledby="login-title">
+      <p class="eyebrow">DÜNYAYI TANI</p>
+      <h1 id="login-title">Yeni bir soruyla<br>yola devam et.</h1>
+      <p>Mevcut Dünya Pusulası hesabınla giriş yap.</p>
+      <form id="login-form">
+        <fieldset id="login-controls">
+          <label for="username">Kullanıcı adı</label>
+          <input id="username" name="username" autocomplete="username" required maxlength="255" data-testid="username">
+          <label for="password">Şifre</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required data-testid="password">
+          <button type="submit" class="primary" data-testid="login">Giriş Yap</button>
+        </fieldset>
+      </form>
+    </section>
+    <fieldset id="session-controls" hidden>
+      <legend class="sr-only">Hesap ve oyun</legend>
+      <nav aria-label="Ana menü">
+        <button data-page="dictionary" data-testid="nav-dictionary">Öğren &amp; Keşfet</button>
+        <button data-page="game" data-testid="nav-game">Oyun</button>
+        <button data-page="profile" data-testid="nav-profile">Profil</button>
+        <button id="logout" data-testid="logout">Çıkış Yap</button>
+      </nav>
+      <section id="dictionary-page" hidden aria-labelledby="dictionary-title">
+        <p class="eyebrow">ÜLKE SÖZLÜĞÜ</p><h1 id="dictionary-title">Öğren &amp; Keşfet</h1>
+        <label for="search">Ülke, başkent veya kıta ara</label>
+        <input id="search" type="search" data-testid="search">
+        <p id="country-count" data-testid="country-count"></p>
+        <div id="countries" class="country-list" data-testid="countries"></div>
+        <article id="country-detail" hidden data-testid="country-detail" tabindex="-1">
+          <h2 id="country-title"></h2><p id="country-capital"></p><p id="country-continent"></p>
+        </article>
+      </section>
+      <section id="game-page" hidden aria-labelledby="game-title">
+        <p class="eyebrow">BİLGİNİ DENE</p><h1 id="game-title">Oyun</h1>
+        <form id="game-form" class="game-setup">
+          <div><label for="category">Bölge</label><select id="category" data-testid="category">
+            <option>Dünya</option><option>Avrupa</option><option>Asya</option><option>Afrika</option>
+            <option>Kuzey Amerika</option><option>Güney Amerika</option><option>Okyanusya</option>
+          </select></div>
+          <div><label for="mode">Soru modu</label><select id="mode" data-testid="mode">
+            <option value="COUNTRY_TO_CAPITAL">Ülke → Başkent</option>
+            <option value="CAPITAL_TO_COUNTRY">Başkent → Ülke</option><option value="MIXED">Karışık</option>
+          </select></div>
+          <button type="submit" class="primary" data-testid="start">Oyunu Başlat</button>
+        </form>
+        <button id="resume" data-testid="resume">Kaldığım Yerden Devam Et</button>
+        <article id="quiz" hidden data-testid="quiz">
+          <p id="game-stats" data-testid="game-stats"></p><h2 id="question" data-testid="question"></h2>
+          <div id="answers" class="answers" data-testid="answers"></div>
+          <p id="answer-feedback" role="status" data-testid="answer-feedback"></p>
+        </article>
+      </section>
+      <section id="profile-page" hidden aria-labelledby="profile-title">
+        <p class="eyebrow">YOLCULUĞUN</p><h1 id="profile-title">Profil</h1>
+        <dl id="profile" data-testid="profile"></dl>
+      </section>
+    </fieldset>
+    <button id="retry" hidden>Tekrar Dene</button>
+  </main>
+  <footer>Dünya Pusulası</footer>
+</body>
+</html>

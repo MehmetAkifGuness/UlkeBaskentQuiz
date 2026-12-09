@@ -8,19 +8,51 @@ permissions:
   contents: read
 
 jobs:
-  backend:
+  unit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Validate CI gates and AI agent safeguards
+        run: |
+          python -m pip install -r tools/ci/requirements.txt
+          python -m unittest discover -s tools/ci -p 'test_*.py'
+          python -m unittest discover -s tools/ai-test-agent -p 'test_*.py'
+      - name: Unit tests
+        working-directory: DunyaUlkeleri
+        run: bash ./mvnw -q -Punit -Dci.injectFailure=${{ startsWith(github.ref, 'refs/heads/ci-proof/failing-test') }} test
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: unit-reports
+          path: DunyaUlkeleri/target/unit-reports/
+          retention-days: 14
+
+  integration:
+    needs: [unit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: multiplayer_ci
+          POSTGRES_DB: codex_integration
           POSTGRES_USER: ci_user
           POSTGRES_PASSWORD: ci_only_password
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U ci_user -d multiplayer_ci"
+          --health-cmd "pg_isready -U ci_user -d codex_integration"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 12
@@ -33,16 +65,141 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Test backend
+      - name: Integration tests
         working-directory: DunyaUlkeleri
-        run: bash ./mvnw -q test
+        run: bash ./mvnw -q -Pintegration test
       - name: Test PostgreSQL migrations and multiplayer authorization
         working-directory: DunyaUlkeleri
         env:
-          CODEX_TEST_DB_URL: jdbc:postgresql://localhost:5432/multiplayer_ci
+          CODEX_TEST_DB_URL: jdbc:postgresql://localhost:5432/codex_integration
           CODEX_TEST_DB_USER: ci_user
           CODEX_TEST_DB_PASSWORD: ci_only_password
         run: bash ./mvnw -q -Dtest=MultiplayerApplicationIntegrationTest test
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: integration-reports
+          path: |
+            DunyaUlkeleri/target/integration-reports/
+            DunyaUlkeleri/target/surefire-reports/
+          retention-days: 14
+
+  e2e:
+    needs: [integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: codex_e2e
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_only_password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d codex_e2e"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      CODEX_TEST_DB_URL: jdbc:postgresql://localhost:5432/codex_e2e
+      CODEX_TEST_DB_USER: ci_user
+      CODEX_TEST_DB_PASSWORD: ci_only_password
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Selenium real-browser tests
+        working-directory: DunyaUlkeleri
+        run: bash ./mvnw -q -Pe2e verify > selenium-backend.log 2>&1
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: selenium-evidence
+          path: |
+            DunyaUlkeleri/target/failsafe-reports/
+            DunyaUlkeleri/target/e2e-artifacts/
+            DunyaUlkeleri/selenium-backend.log
+          retention-days: 14
+
+  ai_agent:
+    needs: [e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: codex_agent
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_only_password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d codex_agent"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      CODEX_TEST_DB_URL: jdbc:postgresql://localhost:5432/codex_agent
+      CODEX_TEST_DB_USER: ci_user
+      CODEX_TEST_DB_PASSWORD: ci_only_password
+      LLM_BASE_URL: http://127.0.0.1:11434
+      LLM_MODEL: qwen2.5:0.5b
+      LLM_MODEL_DIGEST: a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67
+      OLLAMA_HOST: 127.0.0.1:11434
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Start pinned local model runtime
+        run: |
+          export OLLAMA_MODELS="$RUNNER_TEMP/ollama-models"
+          runtime="$RUNNER_TEMP/ollama-runtime"
+          mkdir -p "$runtime"
+          curl --fail --location --retry 2 \
+            https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64.tar.zst \
+            --output "$RUNNER_TEMP/ollama.tar.zst"
+          printf '%s  %s\n' cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b \
+            "$RUNNER_TEMP/ollama.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/ollama.tar.zst" -C "$runtime" \
+            --exclude='lib/ollama/cuda*' --exclude='lib/ollama/rocm*' --exclude='lib/ollama/vulkan*'
+          "$runtime/bin/ollama" serve > "$RUNNER_TEMP/ollama-server.log" 2>&1 &
+          for attempt in {1..30}; do
+            if "$runtime/bin/ollama" list > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          "$runtime/bin/ollama" pull "$LLM_MODEL"
+          python - <<'PY'
+          import json, os, urllib.request
+          with urllib.request.urlopen('http://127.0.0.1:11434/api/tags', timeout=10) as response:
+              models = json.load(response)['models']
+          if not any(model['name'] == os.environ['LLM_MODEL'] and
+                     model['digest'] == os.environ['LLM_MODEL_DIGEST'] for model in models):
+              raise SystemExit('Model digest mismatch')
+          PY
+      - name: Real LLM agent and intentional-fault verification
+        working-directory: DunyaUlkeleri
+        run: bash ./mvnw -q -Pe2e -Dit.test=AiAgentE2ETest verify > ai-backend.log 2>&1
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ai-agent-evidence
+          path: |
+            DunyaUlkeleri/target/failsafe-reports/
+            DunyaUlkeleri/target/ai-agent-report/
+            DunyaUlkeleri/target/ai-agent-negative-report/
+            DunyaUlkeleri/ai-backend.log
+            ${{ runner.temp }}/ollama-server.log
+          retention-days: 14
 
   flutter:
     runs-on: ubuntu-latest
@@ -57,13 +214,15 @@ jobs:
           cache: true
       - name: Get Flutter dependencies
         working-directory: dunya_ulkeleri_flutter
-        run: flutter pub get
+        run: |
+          printf 'API_BASE_URL=http://localhost:8080/api\n' > .env
+          flutter pub get
       - name: Analyze Flutter code
         working-directory: dunya_ulkeleri_flutter
         run: flutter analyze
       - name: Test Flutter code
         working-directory: dunya_ulkeleri_flutter
-        run: flutter test
+        run: flutter test --machine > flutter-test-results.jsonl
       - name: Test map data
         working-directory: dunya_ulkeleri_flutter
         run: python -m unittest discover -s tools -p 'test_*.py'
@@ -72,10 +231,23 @@ jobs:
         run: |
           dart run tools/generate_country_catalog.dart
           git diff --exit-code -- assets/countries/country_catalog.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: flutter-evidence
+          path: dunya_ulkeleri_flutter/flutter-test-results.jsonl
+          retention-days: 14
+
+  release_gate:
+    needs: [unit, integration, e2e, ai_agent, flutter]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Admit tested commit to deployment
+        run: echo "All test gates passed for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [backend, flutter]
+    needs: [release_gate]
     runs-on: ubuntu-latest
     environment: production
     concurrency:

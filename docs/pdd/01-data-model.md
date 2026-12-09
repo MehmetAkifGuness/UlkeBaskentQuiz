@@ -1,6 +1,6 @@
 # Dünya Pusulası veri modeli
 
-Durum: yerel uygulama, 6 Aralık 2026. Üretime dağıtılmadı. Kapsam: 15 uygulama tablosu; Flyway geçmiş tablosu bu sayıya dahil değildir.
+Durum: yerel kod modeli, güncelleme 9 Aralık 2026. Kapsam: 15 uygulama tablosu; Flyway geçmiş tablosu bu sayıya dahil değildir. Canlı sunucunun bugünkü şeması bu belgede doğrulanmış sayılmaz. 6 Aralık dağıtım ifadeleri tarihsel kayıttır.
 
 ## Mevcut 6 tablo
 

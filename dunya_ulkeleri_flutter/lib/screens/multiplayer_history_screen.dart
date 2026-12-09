@@ -6,12 +6,14 @@ import '../providers/auth_provider.dart';
 import '../providers/conquest_multiplayer_provider.dart';
 import '../providers/duel_provider.dart';
 import '../services/active_match_store.dart';
+import '../services/api_exception.dart';
 import '../services/multiplayer_history_service.dart';
 import '../utils/error_message_utils.dart';
 import '../utils/page_trasitions.dart';
 import 'conquest_online_game_screen.dart';
 import 'conquest_online_lobby_screen.dart';
 import 'duel_game_screen.dart';
+import 'login_screen.dart';
 
 class MultiplayerHistoryScreen extends StatefulWidget {
   final Future<List<MultiplayerMatch>> Function()? loadMatches;
@@ -35,10 +37,30 @@ class _MultiplayerHistoryScreenState extends State<MultiplayerHistoryScreen> {
   }
 
   Future<List<MultiplayerMatch>> _load() async {
-    if (widget.loadMatches != null) return widget.loadMatches!();
-    final token = context.read<AuthProvider>().token;
-    if (token == null) throw Exception('Maç geçmişi için giriş yapın.');
-    return MultiplayerHistoryService().list(token);
+    final requestedToken = widget.loadMatches == null
+        ? context.read<AuthProvider>().token
+        : null;
+    try {
+      if (widget.loadMatches != null) return await widget.loadMatches!();
+      if (requestedToken == null) {
+        throw Exception('Maç geçmişi için giriş yapın.');
+      }
+      return await MultiplayerHistoryService().list(requestedToken);
+    } on ApiException catch (error) {
+      if (error.statusCode == 401 && mounted) {
+        final auth = context.read<AuthProvider>();
+        if (requestedToken == null || auth.token == requestedToken) {
+          await auth.logout();
+          if (mounted) {
+            Navigator.of(context).pushAndRemoveUntil(
+              FadePageRoute(page: const LoginScreen()),
+              (_) => false,
+            );
+          }
+        }
+      }
+      rethrow;
+    }
   }
 
   Future<void> _refresh() async {

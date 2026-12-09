@@ -1,0 +1,7 @@
+M-06: The remote backend serves a nonempty country dictionary with countryName and capitalName fields.
+M-07: A verified test account can log in with the correct password and receive a JWT.
+M-07: Wrong credentials must be rejected with HTTP 401.
+M-07: Protected profile data requires a token. An anonymous request must receive HTTP 401.
+M-07: A user's profile belongs to that authenticated username.
+M-07: After logout the old token must be rejected with HTTP 401.
+C-06: Generate and execute scenarios derived from these requirements and analyze actual results.

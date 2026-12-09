@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -21,6 +22,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gunes.DunyaUlkeleri.entity.User;
 import com.gunes.DunyaUlkeleri.repository.UserRepository;
 
+@Tag("integration")
 @SpringBootTest(properties = {
     "spring.flyway.enabled=true", "spring.flyway.target=3",
     "spring.jpa.hibernate.ddl-auto=update", "app.multiplayer.persistence.enabled=true",

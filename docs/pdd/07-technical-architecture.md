@@ -29,6 +29,10 @@ Flyway ortak şema geçişlerini `db/migration/common`, PostgreSQL soru verileri
 
 Mevcut `ddl-auto=update` eski altı tablo için korunmuştur; tüm eski şema sürümlü geçişe taşınmadan `validate` yapılmaz. Yeni geçişler eklemelidir; eski kullanıcı verisi/sütunları silinmez. Dağıtım betiği zaten DB yedeği ve backend sağlık kontrolü yapar. Uygulama geri dönüşü, yeni oyun tablolarını otomatik silmez; üretim yedeği bağımsız saklanır.
 
-CI backend işi bütün testlerden sonra izole PostgreSQL 16 servisiyle migration/rol/üyelik/logout/kupa entegrasyon testlerini de çalıştıracak şekilde güncellendi. Bu yeni workflow henüz GitHub'a gönderilmedi.
+9 Aralık yerel CI tanımı: backend işi bütün testlerden sonra izole PostgreSQL 16 servisiyle migration/rol/üyelik/logout/kupa entegrasyon testlerini çalıştırır. GitHub'daki son çalışma sonucu bu yerel YAML incelemesiyle doğrulanmış değildir.
+
+## Onaylanan iki ödev genişlemesi
+
+Mevcut mobil istemci ve API korunarak aynı Spring Boot uygulamasına `/web/` statik istemcisi eklendi. Selenium gerçek Chrome/Java backend/izole PostgreSQL akışında sekiz testi geçti. Yerel LLM ajanı sınırlı JSON senaryolar üretti; doğrulanmış runner altı gerçek API kontrolünü ve kasıtlı hata sunucusunu çalıştırdı. Yeni CI needs zinciri kaynakta Unit→Integration→E2E→AI→Deploy ve ek Flutter kapısıyla tanımlı; GitHub ve canlı kabulü henüz yapılmadı. Ayrıntılar [test stratejisinde](11-test-strategy.md) ve [ajan sözleşmesinde](12-ai-agent-contract.md).
 
 Bu sürüm tek backend örneği içindir. Çoklu örneğe geçilirse yalnızca CAS yeterli değildir; oda ve zamanlayıcı sahipliği ayrıca koordine edilmelidir. Üretime push yapılmadan PostgreSQL geçişi, testler ve gerçek cihaz akışı gözden geçirilmelidir.

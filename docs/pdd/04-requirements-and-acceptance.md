@@ -1,6 +1,6 @@
 # Gereksinimler ve kabul ölçütleri
 
-Kaynak: kullanıcının paylaştığı Flutter/PDD proje duyurusu. Durum 6 Aralık 2026; yerel doğrulama ile üretim/gerçek cihaz kanıtları ayrı değerlendirilir.
+Kaynak: kullanıcının paylaştığı Flutter/PDD proje duyurusu. Mobil gereksinim temeli 6 Aralık; iki ödev eşlemesi 9 Aralık 2026. Yerel doğrulama ile üretim/gerçek cihaz kanıtları ayrı değerlendirilir. Güncel birleşik kabul matrisi [iki ödev analizi](10-dual-assignment-audit.md) içindedir.
 
 | Kimlik | Gereksinim ve iş kuralı | Kod/belge bağı | Kabul kanıtı |
 | --- | --- | --- | --- |
@@ -16,6 +16,20 @@ Kaynak: kullanıcının paylaştığı Flutter/PDD proje duyurusu. Durum 6 Aral�
 | PDD-01 | Analiz, veri modeli, mimari, UI, iş kuralı, modül prompt ve test izi | Bu klasör ve `prompts/` | Her değişiklik için amaç, API/veri sözleşmesi ve test senaryosu kayıtlıdır. |
 
 ## İşlevsel senaryolar
+
+### İki ödev kimlik eşlemesi
+
+| Mevcut kimlik | Birleşik kriter | Kanıt / kalan iş |
+| --- | --- | --- |
+| DB-01, DATA-01, CRUD-01 | M-02, M-03, M-06 | Veri modeli ve [CRUD izi](14-table-crud-traceability.md); PostgreSQL kabulü |
+| AUTH-01, ROLE-01, SEC-01 | M-07, M-08 | JWT ve merkezi oda izin testleri; mobil rol demosu |
+| UI-01, UX-01, MOBILE-01 | M-01, M-04, M-05 | 23 sınıf/22 içerik ekranı, Android kabul matrisi |
+| PDD-01 | M-09 | Prompt ve [uygulama kaydı](13-execution-log.md) |
+| Yeni CI kriterleri | C-01..C-08 | Web, Selenium, LLM ve aşama kapıları onaylanan planın Görev 3..7'sinde uygulanacak |
+
+Yeni kabul sonuçları `08-validation-record.md` içinde tarih ve ortamla kaydedilir. Test dosyasının varlığı, testin o gün geçtiği anlamına gelmez.
+
+### Mobil senaryolar
 
 1. Kullanıcı kayıt olur, kodunu doğrular ve giriş yapar. Google girişi mevcut ilerlemeyle birleştirilir.
 2. Tek kişilik oyunu başlatır/cevaplar/devam eder; yanlışlarını ve profil istatistiklerini görür.

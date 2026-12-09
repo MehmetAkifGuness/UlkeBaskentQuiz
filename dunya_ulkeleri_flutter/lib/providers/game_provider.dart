@@ -9,11 +9,13 @@ import 'package:audioplayers/audioplayers.dart'; // 🚨 Ses için eklendi
 import 'package:vibration/vibration.dart'; // 🚨 YENİ EKLENDİ (Gerçek titreşim motoru için)
 import '../app/navigation.dart'; // 🚨 YENİ: navigatorKey için eklendi
 import '../utils/error_message_utils.dart';
+import '../services/api_exception.dart';
 
 class GameProvider with ChangeNotifier {
-  final GameService _gameService = GameService();
+  final GameService _gameService;
   GameStatusModel? _status;
   bool _isLoading = false;
+  String? _uncertainQuestion;
 
   bool _showResult = false;
   String? _selectedAnswer;
@@ -29,15 +31,27 @@ class GameProvider with ChangeNotifier {
   GameStatusModel? get status => _status;
   bool get isLoading => _isLoading;
   bool get showResult => _showResult;
+  bool get needsRecovery =>
+      _uncertainQuestion != null && !_showResult && !_isLoading;
+  String _questionKey(GameStatusModel? value) => jsonEncode([
+    value?.sessionId,
+    value?.countryName,
+    value?.questionText,
+    value?.currentScore,
+    value?.remainingLives,
+    value?.remainingQuestions,
+  ]);
   String? get selectedAnswer => _selectedAnswer;
   String? get correctAnswer => _correctAnswer;
 
-  GameProvider() {
+  GameProvider({GameService? gameService})
+    : _gameService = gameService ?? GameService() {
     _loadSavedGame();
   }
 
   Future<void> _loadSavedGame() async {
     final prefs = await SharedPreferences.getInstance();
+    _uncertainQuestion = prefs.getString('uncertain_game_question');
     final savedGame = prefs.getString('saved_game_status');
     if (savedGame != null) {
       try {
@@ -46,11 +60,18 @@ class GameProvider with ChangeNotifier {
       } catch (e) {
         debugPrint("Kayıtlı oyun yüklenirken hata: $e");
       }
+    } else if (_uncertainQuestion != null) {
+      notifyListeners();
     }
   }
 
   Future<void> _saveGameLocally() async {
     final prefs = await SharedPreferences.getInstance();
+    if (_uncertainQuestion == null) {
+      await prefs.remove('uncertain_game_question');
+    } else {
+      await prefs.setString('uncertain_game_question', _uncertainQuestion!);
+    }
     if (_status == null || _status?.finished == true) {
       await prefs.remove('saved_game_status');
     } else {
@@ -58,8 +79,8 @@ class GameProvider with ChangeNotifier {
     }
   }
 
-  void _startStopwatch() {
-    _stopwatch.reset();
+  void _startStopwatch({bool reset = true}) {
+    if (reset) _stopwatch.reset();
     _stopwatch.start();
     _uiTimer?.cancel();
 
@@ -84,11 +105,18 @@ class GameProvider with ChangeNotifier {
     _showResult = false;
     notifyListeners();
     try {
+      _uncertainQuestion = _questionKey(_status);
+      await _saveGameLocally();
       _status = await _gameService.startGame(token, category, mode);
+      _uncertainQuestion = null;
       await _saveGameLocally();
       _startStopwatch();
     } catch (e) {
       debugPrint("Oyun başlatma hatası: $e");
+      if (e is ApiException && [400, 403, 404, 422].contains(e.statusCode)) {
+        _uncertainQuestion = null;
+        await _saveGameLocally();
+      }
       final message = errorMessageFrom(e);
       if (navigatorKey.currentContext != null) {
         ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
@@ -111,7 +139,12 @@ class GameProvider with ChangeNotifier {
     bool playSound = true,
     bool vibrate = true,
   }) async {
-    if (_status?.sessionId == null || _showResult) return;
+    if (_status?.sessionId == null ||
+        _showResult ||
+        _isLoading ||
+        _uncertainQuestion != null) {
+      return;
+    }
 
     _stopStopwatch();
     double timeTakenInSeconds = _stopwatch.elapsedMilliseconds / 1000.0;
@@ -121,6 +154,8 @@ class GameProvider with ChangeNotifier {
     notifyListeners();
 
     try {
+      _uncertainQuestion = _questionKey(_status);
+      await _saveGameLocally();
       var nextStatus = await _gameService.makeGuess(
         token,
         _status!.sessionId!,
@@ -156,6 +191,7 @@ class GameProvider with ChangeNotifier {
       await Future.delayed(Duration(milliseconds: 1500));
 
       _status = nextStatus;
+      _uncertainQuestion = null;
       _showResult = false;
       _selectedAnswer = null;
       _correctAnswer = null;
@@ -169,6 +205,11 @@ class GameProvider with ChangeNotifier {
       notifyListeners();
     } catch (e) {
       debugPrint("💥 FLUTTER HATASI (sendGuess): $e");
+      if (e is ApiException && [400, 403, 404, 422].contains(e.statusCode)) {
+        _uncertainQuestion = null;
+        if (_status?.finished == false) _startStopwatch(reset: false);
+      }
+      await _saveGameLocally();
 
       // 🚨 ÇÖZÜM 1: İnternet koptuğunda SARI BEKLEME BUTONUNU SIFIRLA
       _showResult = false;
@@ -188,24 +229,12 @@ class GameProvider with ChangeNotifier {
         );
       }
 
-      // 🚨 ÇÖZÜM 3: KRONOMETREYİ KALDIĞI YERDEN (SIFIRLAMADAN) DEVAM ETTİR
-      if (_status?.finished == false) {
-        _stopwatch.start(); // Sadece devam et komutu ver
-        _uiTimer = Timer.periodic(Duration(milliseconds: 30), (timer) {
-          final elapsed = _stopwatch.elapsedMilliseconds;
-          int seconds = (elapsed / 1000).truncate();
-          int ms = (elapsed % 1000 ~/ 10);
-          _formattedTime =
-              '${seconds.toString().padLeft(2, '0')}.${ms.toString().padLeft(2, '0')}';
-          notifyListeners();
-        });
-      }
-
       notifyListeners();
     }
   }
 
   void resetGame() {
+    _uncertainQuestion = null;
     _status = null;
     _isLoading = false;
     _stopStopwatch();
@@ -226,15 +255,21 @@ class GameProvider with ChangeNotifier {
       final activeGame = await _gameService.checkActiveGame(token);
 
       if (activeGame != null) {
+        final wasRecovering = _uncertainQuestion != null;
+        if (_uncertainQuestion != _questionKey(activeGame)) {
+          _uncertainQuestion = null;
+        }
         // Backend'de yarım kalan oyun varsa, hemen ekrana yükle!
         _status = activeGame;
         await _saveGameLocally();
+        if (wasRecovering && _uncertainQuestion == null) _startStopwatch();
       } else {
+        _uncertainQuestion = null;
         // Backend'de oyun yoksa (bitmiş veya temizlenmişse), ve telefonda "Kaldığın yerden devam et" görünüyorsa onu SİL!
         if (_status != null) {
           _status = null;
-          await _saveGameLocally();
         }
+        await _saveGameLocally();
       }
       notifyListeners();
     } catch (e) {

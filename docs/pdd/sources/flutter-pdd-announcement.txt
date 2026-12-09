@@ -1,0 +1,246 @@
+📱 Proje Duyurusu: Flutter ile Mobil Uygulama Geliştirme – Prompt Driven Development (PDD)
+
+Arkadaşlar merhaba,
+
+Dönem projesi kapsamında, modern mobil uygulama geliştirme süreçlerini deneyimleyebileceğimiz, Flutter teknolojisini kullanarak gerçek bir mobil uygulama geliştireceğimiz bir çalışma gerçekleştireceğiz.
+
+Ancak bu projenin en önemli özelliği, uygulamayı yalnızca geleneksel yazılım geliştirme yöntemleriyle değil, PDD (Prompt Driven Development) yaklaşımıyla geliştirecek olmamızdır.PDD yaklaşımında temel amaç, yazılım geliştirme sürecini yapay zekâya verilen rastgele komutlarla yürütmek yerine, önceden tanımlanmış, dokümante edilmiş ve belirli standartlara bağlanmış gereksinimler üzerinden yönetmektir.
+
+Bu doğrultuda projenin analiz, tasarım, veri modeli, ekranlar, iş kuralları ve teknik gereksinimleri detaylı bir şekilde dokümante edilecek; oluşturulan bu dokümanlar yapay zekâya verilecek prompt'ların temelini oluşturacaktır.
+Amacımız yalnızca çalışan bir mobil uygulama geliştirmek değil, aynı zamanda deneyimlemektir.
+
+1. Projenin Teknolojik Altyapısı
+Proje kapsamında aşağıdaki teknolojiler ve mimari bileşenlerin kullanılması beklenmektedir:
+
+    Flutter
+    Dart
+    Android veya iOS (isteğe bağlı olarak her ikisi)
+    Firebase veya uzaktan erişilebilir (Remote) bir backend servisi
+    Firebase Firestore, ilişkisel veritabanı veya uygun bir remote veri kaynağı
+    Kullanıcı kimlik doğrulama mekanizması
+    Yetkilendirme mekanizması
+    PDD (Prompt Driven Development)
+    Markdown (.md) veya Text (.txt)
+
+Kullanılacak backend ve veritabanı teknolojisi proje ihtiyaçlarına göre belirlenebilir. Ancak uygulamanın yalnızca yerel cihaz üzerinde çalışan bir yapı olmaması, online olarak bir backend veya bulut servisiyle haberleşmesi gerekmektedir.
+
+2. Proje Gereksinimleri
+Geliştirilecek mobil uygulamanın aşağıdaki temel kriterleri karşılaması beklenmektedir.
+
+1. Veri Modeli ve Veritabanı Tasarımı
+Projede en az bulunmalıdır.
+Bu gereksinim, uygulamanın basit bir veri giriş-çıkış uygulaması olmaktan çıkarılarak gerçek bir iş senaryosuna dayanan, kapsamlı bir veri modeline sahip olmasını hedeflemektedir.
+Beklentiler:
+
+    En az 15 tablo veya koleksiyon tasarlanması
+    Veri modellerinin ve alanlarının tanımlanması
+    Tablolar veya koleksiyonlar arasındaki ilişkilerin belirlenmesi
+    Veri bütünlüğünün ve tutarlılığının gözetilmesi
+    Uygulamanın ihtiyaçlarına uygun CRUD işlemlerinin geliştirilmesi
+    Veri modelinin PDD dokümanlarında tanımlanması
+
+Firebase gibi ilişkisel olmayan veritabanları tercih edildiğinde, tablo kavramı yerine koleksiyon ve doküman yapıları kullanılabilir.
+Burada önemli olan yalnızca 15 adet tablo oluşturmak değil, bu veri yapılarının uygulamanın işlevsel gereksinimleriyle anlamlı bir ilişki içerisinde olmasıdır.
+
+2. Mobil Ekranlar ve Kullanıcı Arayüzü
+Geliştirilecek uygulamada en az bulunmalıdır.
+Ekranların uygulamanın iş süreçlerini karşılayacak şekilde tasarlanması ve kullanıcı deneyiminin gözetilmesi beklenmektedir.
+Örnek ekran türleri:
+
+    Login ve Register ekranları
+    Ana sayfa (Dashboard)
+    Kullanıcı profil ekranı
+    Kullanıcı ve rol yönetimi ekranları
+    Listeleme ve detay ekranları
+    Veri oluşturma ve güncelleme ekranları
+    Arama ve filtreleme ekranları
+    Bildirim ekranı
+    Ayarlar ekranı
+    Raporlama veya istatistik ekranları
+
+Beklentiler:
+
+    En az 15 farklı ekran geliştirilmesi
+    Ekranlar arasında anlamlı navigasyon akışının oluşturulması
+    API veya backend entegrasyonlarının gerçekleştirilmesi
+    Loading, Error ve Empty State durumlarının ele alınması
+    Farklı ekran boyutlarına uygun responsive tasarım yaklaşımının benimsenmesi
+    Kullanıcı deneyimine (UX) ve görsel tasarıma önem verilmesi
+
+3. Online Çalışma ve Backend Entegrasyonu
+Geliştirilecek mobil uygulama online olarak çalışmalıdır.
+Uygulama verilerinin merkezi bir backend veya bulut servisi üzerinden yönetilmesi beklenmektedir.
+Bu kapsamda:
+
+    Firebase veya Remote Backend kullanılabilir.
+    Kullanıcı işlemleri backend ile haberleşmelidir.
+    Veri oluşturma, okuma, güncelleme ve silme işlemleri online olarak gerçekleştirilmelidir.
+    Kullanıcıya ait veriler merkezi bir veri kaynağında tutulmalıdır.
+    Backend ile mobil uygulama arasındaki iletişim uygun güvenlik standartlarına göre gerçekleştirilmelidir.
+
+Önemli olan, uygulamanın yalnızca mock data veya statik verilerle çalışmaması ve gerçek bir backend entegrasyonuna sahip olmasıdır.
+
+4. Authentication ve Authorization
+Projede kullanıcı kimlik doğrulama ve yetkilendirme mekanizmalarının bulunması zorunludur.
+
+    Kullanıcı kayıt işlemleri
+    Kullanıcı giriş ve çıkış işlemleri
+    Oturum yönetimi
+    Kullanıcı kimlik bilgilerinin güvenli şekilde yönetilmesi
+    Yetkisiz kullanıcıların uygulama içerisindeki korumalı alanlara erişiminin engellenmesi
+    Kullanıcıların rollerine göre erişim haklarının belirlenmesi
+    Ekran ve modül bazında erişim kontrolü
+    İşlem bazında yetkilendirme (Create, Read, Update, Delete)
+    Yetkisiz işlemlerin engellenmesi
+    Yetkilendirme kurallarının backend tarafında da uygulanması
+
+Burada özellikle dikkat edilmesi gereken nokta, yalnızca mobil uygulamada buton veya ekran gizleyerek yetkilendirme yapılmamasıdır. Güvenlik kontrollerinin backend veya ilgili bulut servisinin güvenlik kuralları üzerinde de uygulanması gerekmektedir.
+
+5. Çoklu Rol Mekanizması (Multi-Role Management)
+Uygulamada birden fazla kullanıcı rolü bulunmalıdır.
+Örneğin:
+
+    Sistemin genel yönetiminden sorumlu kullanıcı.
+    Belirli modülleri veya operasyonları yönetebilen kullanıcı.
+    Kendisine tanımlanan standart işlemleri gerçekleştirebilen kullanıcı.
+    Sistemdeki belirli verileri yalnızca görüntüleyebilen kullanıcı.
+
+Bu roller örnek olarak verilmiştir. Geliştirilecek projenin iş senaryosuna göre farklı roller tanımlanabilir.
+Beklentiler:
+
+    Birden fazla kullanıcı rolünün tanımlanması
+    Her rol için farklı erişim yetkilerinin belirlenmesi
+    Kullanıcıların rollerine göre farklı ekran veya menüler görmesi
+    İşlem bazında yetkilendirme yapılması
+    Rol ve yetki yönetiminin merkezi bir yapı üzerinden gerçekleştirilmesi
+
+6. Android veya iOS Platform Desteği
+Geliştirilen uygulamanın en az bir mobil platformda çalışır durumda olması beklenmektedir.
+
+    Android veya iOS platformlarından en az biri hedeflenmelidir.
+    Uygulama gerçek cihazda veya uygun bir emülatörde çalıştırılabilmelidir.
+    Mobil cihazların ekran boyutları ve kullanım alışkanlıkları dikkate alınmalıdır.
+    Uygulamanın temel fonksiyonları hedef platformda sorunsuz çalışmalıdır.
+
+Her iki platformu desteklemek zorunlu değildir. Ancak Flutter'ın çoklu platform geliştirme avantajından yararlanılarak her iki platformun da desteklenmesi teşvik edilmektedir.
+
+3. En Önemli Gereksinim: PDD (Prompt Driven Development)
+Bu projenin en önemli ve diğer gereksinimlerden ayrılan noktası PDD yaklaşımının uygulanmasıdır.
+
+Yapay zekâ destekli yazılım geliştirme araçlarının yaygınlaşmasıyla birlikte kod üretmek artık çok daha kolay hâle gelmiştir. Ancak yalnızca yapay zekâya komutlar vererek geliştirilen projelerde zaman içerisinde gereksinimlerin unutulması, mimari tutarsızlıklar, farklı modüllerin birbiriyle uyumsuz çalışması ve beklenmeyen kod değişiklikleri gibi problemler ortaya çıkabilmektedir.
+PDD yaklaşımında bu problemlerin önüne geçebilmek için yapay zekâya verilecek komutların belirli bir dokümantasyon ve gereksinim yönetimi sürecine dayanması hedeflenmektedir.
+
+PDD kapsamında oluşturulması beklenen dokümanlar
+
+Proje içerisinde yapay zekâya verilecek prompt'ları içeren, düzenli ve sürdürülebilir bir dokümantasyon yapısı oluşturulmalıdır.
+Bu dokümanlar Markdown (.md) veya Text (.txt) formatında hazırlanabilir.
+
+Örnek dokümantasyon yapısı:
+
+project/
+│
+├── docs/
+│   ├── 01-project-overview.md
+│   ├── 02-functional-requirements.md
+│   ├── 03-technical-architecture.md
+│   ├── 04-database-design.md
+│   ├── 05-ui-ux-guidelines.md
+│   ├── 06-authentication-authorization.md
+│   │
+│   ├── modules/
+│   │   ├── user-management.md
+│   │   ├── role-management.md
+│   │   ├── dashboard.md
+│   │   ├── notification.md
+│   │   └── reporting.md
+│   │
+│   └── prompts/
+│       ├── project-setup.md
+│       ├── database-implementation.md
+│       ├── authentication.md
+│       ├── user-management.md
+│       └── testing.md
+│
+├── lib/
+│   ├── core/
+│   ├── models/
+│   ├── services/
+│   ├── repositories/
+│   ├── providers/
+│   ├── screens/
+│   └── widgets/
+│
+└── ...
+
+Bu yapı örnek olarak verilmiştir. Projenin büyüklüğüne ve mimarisine göre farklı bir dokümantasyon organizasyonu tercih edilebilir.Prompt dokümanlarında neler bulunmalı?
+Hazırlanacak prompt dokümanlarının yalnızca "Bana bir login ekranı oluştur" gibi basit komutlardan oluşması beklenmemektedir.
+Her modül veya özellik için mümkün olduğunca detaylı gereksinimler tanımlanmalıdır.
+Örneğin bir kullanıcı yönetimi modülü için:
+
+    Modülün amacı ve kapsamı
+    Kullanılacak veri modelleri
+    Veritabanı tabloları veya koleksiyonları
+    Ekranların tasarım ve davranışları
+    Kullanıcı işlemleri ve iş kuralları
+    API veya backend iletişim detayları
+    Authentication ve Authorization gereksinimleri
+    Hata yönetimi ve validasyon kuralları
+    Diğer modüllerle ilişkiler
+    Beklenen test senaryoları
+    Kodlama standartları ve mimari kurallar
+
+Yapay zekâya bu bilgiler sağlanarak geliştirme yapılması hedeflenmektedir.PDD yaklaşımının temel hedefleri
+Bu dokümantasyon çalışmasının birkaç önemli amacı bulunmaktadır: Yapay zekâya hangi aşamada, hangi komutların verildiğinin kayıt altına alınması. Projenin fonksiyonel ve teknik gereksinimlerinin açık şekilde tanımlanması. Farklı modüllerin aynı mimari ve kodlama standartlarına göre geliştirilmesinin sağlanması. Aynı dokümanlar kullanılarak benzer geliştirme çıktılarının elde edilebilmesi. Yapay zekânın belirsiz yorumlar yapmasını azaltarak daha öngörülebilir ve kontrollü çıktılar üretmesinin sağlanması. Projeye yeni özellikler eklendiğinde mevcut mimarinin ve gereksinimlerin korunabilmesi. Gereksinimlerden prompt'lara, prompt'lardan kodlara ve testlere kadar geliştirme sürecinin takip edilebilmesi.
+
+Burada önemli bir nokta: PDD, yapay zekânın her zaman aynı veya hatasız kodu üreteceği anlamına gelmez. Amacımız belirsizliği azaltmak, çıktıları kontrol edilebilir hâle getirmek ve geliştirme sürecini dokümantasyon üzerinden yönetmektir.
+
+4. Proje Geliştirme Yaklaşımı
+Projenin geliştirilmesi sırasında aşağıdaki adımların izlenmesi önerilmektedir: Geliştirilecek mobil uygulamanın konusunun ve temel iş ihtiyaçlarının belirlenmesi. Fonksiyonel ve teknik gereksinimlerin hazırlanması. En az 15 tablo veya koleksiyonun ve ilişkilerinin tanımlanması. En az 15 ekranın ve kullanıcı akışlarının tasarlanması. Modül ve özellik bazında AI prompt dokümanlarının oluşturulması. Hazırlanan dokümanlar referans alınarak Flutter uygulamasının geliştirilmesi. Backend, Authentication, Authorization ve çoklu rol mekanizmalarının tamamlanması. Geliştirilen ekranların, iş kurallarının ve kullanıcı senaryolarının test edilmesi. Uygulamanın Android veya iOS platformunda çalışır hâle getirilmesi.
+
+5. Projenin Nihai Hedefi
+Proje tamamlandığında aşağıdaki kriterleri karşılayan, gerçek bir mobil uygulama ortaya çıkarılması hedeflenmektedir:
+
+    Flutter ile geliştirilmiş çalışan bir mobil uygulama
+    En az 15 tablo veya veri koleksiyonu
+    En az 15 farklı mobil ekran
+    Online çalışan bir backend entegrasyonu
+    Authentication ve Authorization altyapısı
+    Birden fazla kullanıcı rolünü destekleyen yetkilendirme mekanizması
+    Android veya iOS platformunda çalışan uygulama
+    Projenin analiz, mimari ve modül gereksinimlerini içeren kapsamlı PDD dokümantasyonu
+    Yapay zekâya verilen prompt'ların takip edilebildiği düzenli bir doküman yapısı
+
+6. Proje Kapsamında Kazanılması Hedeflenen Yetkinlikler
+Bu çalışma sayesinde:
+
+    Flutter ve Dart ile mobil uygulama geliştirme,
+    Mobil uygulama mimarisi tasarlama,
+    Veritabanı modelleme ve veri yönetimi,
+    Backend ve bulut servisleriyle entegrasyon,
+    Authentication ve Authorization mekanizmaları,
+    Çoklu rol ve yetki yönetimi,
+    Mobil UI/UX tasarımı,
+    Yapay zekâ destekli yazılım geliştirme,
+    Prompt Engineering ve PDD yaklaşımı,
+    Gereksinim analizi ve teknik dokümantasyon,
+    Yapay zekâ çıktılarının doğrulanması ve yönetilmesi
+
+gibi güncel yazılım geliştirme yetkinliklerinin kazanılması hedeflenmektedir.7. Beklentiler ve Çalışma Yaklaşımı
+Bu projede en önemli beklentimiz, yalnızca yapay zekâya komut vererek bir uygulama ortaya çıkarmak değil,
+Bu nedenle PDD dokümanları projenin tamamlayıcı bir unsuru değil, doğrudan geliştirme sürecinin temel parçalarından biri olarak değerlendirilmelidir.
+Geliştirme sürecinde:
+
+    Önce gereksinimler netleştirilmeli, sonra kod üretimine geçilmelidir.
+    Her modülün prompt dokümanı ilgili modülün kapsamını açıkça tanımlamalıdır.
+    Yapay zekâ tarafından üretilen kodlar mutlaka incelenmeli ve test edilmelidir.
+    Mevcut mimariyi etkileyen değişikliklerde ilgili dokümanlar güncellenmelidir.
+    Prompt dokümanları ile uygulamanın gerçek durumu arasında tutarlılık korunmalıdır.
+    Proje boyunca kullanılan prompt'lar ve bunların geliştirme sürecindeki etkileri takip edilebilir olmalıdır.
+
+HER BİR ÖĞRENCİNİN PROJESİNİ 10 ARALIK PERŞEMBE 23:59'A KADAR BELİRLEMESİ VE İLGİLİ BİLGİLERİNİ EKTE YER ALAN EXCEL'E GİRMESİ GEREKMEKTEDİR. BU BİLGİLER PROJENİZİN ADI, PROJENİZİN AÇIKLAMASI VE PROJENİZ İÇİN AÇTIĞINIZ GITHUB REPOSUNUN LİNKİNİ İÇERMEKTEDİR.
+
+Bu projede hedefimiz, sadece Flutter ile bir mobil uygulama geliştirmek değil; PDD yaklaşımını benimseyerek yapay zekâ destekli yazılım geliştirme süreçlerinde yeni bir deneyim kazanmaktır.
+
+Hep birlikte ortaya güzel, kapsamlı ve gerçek hayatta kullanılabilecek mobil projeler çıkarmak dileğiyle.
+
+Herkese şimdiden başarılar! 🚀

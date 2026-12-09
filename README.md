@@ -3,6 +3,12 @@
 Ülkeler ve başkentler için Flutter istemcisi ve Java 21 / Spring Boot API'si.
 Uygulamada alıştırma, düello ve çevrim içi dünya fethi modları bulunur.
 
+İki dersin kapsamı: [kriter analizi](docs/pdd/10-dual-assignment-audit.md),
+[uygulama ilerlemesi](docs/pdd/13-execution-log.md). Aynı Java backend'in
+`/web/` adresinde giriş, ülke arama/detay, oyun ve profil için tarayıcı istemcisi
+bulunur. Mevcut doğrulanmış hesapla giriş yapılır; token yalnız sayfanın
+belleğinde tutulur. Sayfa yenilendiğinde tekrar giriş gerekir.
+
 ## Yerel doğrulama
 
 Backend testleri H2 test profiliyle çalışır:
@@ -47,6 +53,15 @@ backend imajını yeniden oluşturur ve API sağlık kontrolü başarısız olur
 imaja döner. Sunucudaki `/home/ubuntu/dunya-ulkeleri-release/deploy/.env` Git
 dışında tutulur. Gerekli GitHub sırrı `DEPLOY_SSH_KEY` olarak tanımlıdır.
 Mobil uygulama sürümü bu dağıtımdan etkilenmez; APK/AAB ayrıca yayımlanır.
+
+Yeni iki ödev çalışma dalında CI sırası Unit → Integration → Selenium E2E →
+gerçek yerel LLM Agent → Deploy olarak tanımlıdır; Flutter kontrolleri ek
+zorunlu kapıdır. Bu yeni zincirin canlı GitHub kabulü henüz yapılmadı.
+Yeni sürüm sağlık kontrolü API'nin 401 ve web istemcisinin 200 dönmesini ister;
+eski API sürümüne rollback kontrolü web arayüzünü şart koşmaz.
+Komutlar, test DB ortam değişkenleri ve raporlar:
+[test stratejisi](docs/pdd/11-test-strategy.md),
+[LLM ajanı](docs/pdd/12-ai-agent-contract.md).
 
 ## Mobil sürüm
 

@@ -17,6 +17,11 @@
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <test.sourceDirectory>src/test/java</test.sourceDirectory>
+        <test.outputDirectory>${project.build.directory}/test-classes</test.outputDirectory>
+        <test.reportDirectory>${project.build.directory}/surefire-reports</test.reportDirectory>
+        <test.groups></test.groups>
+        <test.excludedGroups></test.excludedGroups>
     </properties>
 
     <dependencies>
@@ -103,11 +108,74 @@
     </dependencies>
 
     <build>
+        <testSourceDirectory>${test.sourceDirectory}</testSourceDirectory>
+        <testOutputDirectory>${test.outputDirectory}</testOutputDirectory>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+                <configuration>
+                    <groups>${test.groups}</groups>
+                    <excludedGroups>${test.excludedGroups}</excludedGroups>
+                    <failIfNoTests>true</failIfNoTests>
+                    <reportsDirectory>${test.reportDirectory}</reportsDirectory>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>unit</id>
+            <properties>
+                <test.excludedGroups>integration</test.excludedGroups>
+                <test.reportDirectory>${project.build.directory}/unit-reports</test.reportDirectory>
+            </properties>
+        </profile>
+        <profile>
+            <id>integration</id>
+            <properties>
+                <test.groups>integration</test.groups>
+                <test.reportDirectory>${project.build.directory}/integration-reports</test.reportDirectory>
+            </properties>
+        </profile>
+        <profile>
+            <id>e2e</id>
+            <properties>
+                <test.sourceDirectory>src/e2e/java</test.sourceDirectory>
+                <test.outputDirectory>${project.build.directory}/e2e-classes</test.outputDirectory>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>org.seleniumhq.selenium</groupId>
+                    <artifactId>selenium-java</artifactId>
+                    <version>4.54.0</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+            <build><plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration><skipTests>true</skipTests></configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>3.1.2</version>
+                    <configuration>
+                        <includes><include>**/GeographyWebE2ETest.java</include></includes>
+                        <failIfNoTests>true</failIfNoTests>
+                    </configuration>
+                    <executions><execution><goals>
+                        <goal>integration-test</goal><goal>verify</goal>
+                    </goals></execution></executions>
+                </plugin>
+            </plugins></build>
+        </profile>
+    </profiles>
 </project>

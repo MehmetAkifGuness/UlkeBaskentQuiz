@@ -4,8 +4,54 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dunya_ulkeleri_flutter/models/multiplayer_match.dart';
 import 'package:dunya_ulkeleri_flutter/screens/multiplayer_history_screen.dart';
+import 'package:dunya_ulkeleri_flutter/providers/auth_provider.dart';
+import 'package:dunya_ulkeleri_flutter/providers/settings_provider.dart';
+import 'package:dunya_ulkeleri_flutter/services/api_exception.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _ExpiredAuth extends AuthProvider {
+  bool loggedOut = false;
+  @override
+  String? get token => loggedOut ? null : 'expired-token';
+  @override
+  Future<void> logout() async {
+    loggedOut = true;
+    notifyListeners();
+  }
+}
 
 void main() {
+  testWidgets(
+    'unauthorized history closes the expired session instead of offering retry',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      dotenv.testLoad(fileInput: 'API_BASE_URL=http://localhost/api');
+      final auth = _ExpiredAuth();
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<AuthProvider>.value(value: auth),
+            ChangeNotifierProvider(create: (_) => SettingsProvider()),
+          ],
+          child: MaterialApp(
+            home: MultiplayerHistoryScreen(
+              loadMatches: () async {
+                throw const ApiException(
+                  statusCode: 401,
+                  message: 'Oturum bitti',
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(auth.loggedOut, isTrue);
+      expect(find.byType(MultiplayerHistoryScreen), findsNothing);
+    },
+  );
   testWidgets('loading then empty history is visible on a small screen', (
     tester,
   ) async {

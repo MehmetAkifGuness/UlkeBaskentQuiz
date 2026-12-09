@@ -1,6 +1,6 @@
 # Uygulama yol haritası ve iş bölümü
 
-Durum: plan, 6 Aralık 2026. Proje tek kişiliktir; aşağıdaki iş bölümü öğrenci ile AI geliştirme yardımcısı arasındadır. [Veri modeli](01-data-model.md) teknik kapsamın kaynağıdır. Tamamlandı işareti yalnızca kanıtlanan işler için kullanılır.
+Durum: 6 Aralık kalıcılık planı; 9 Aralık'ta tarihsel kapsamı netleştirildi. Güncel, kullanıcı tarafından onaylanan iki ödev planı [buradadır](../superpowers/plans/2026-12-09-dual-assignment-compliance.md). Proje tek kişiliktir; aşağıdaki iş bölümü öğrenci ile AI geliştirme yardımcısı arasındadır. [Veri modeli](01-data-model.md) teknik kapsamın kaynağıdır. Tamamlandı işareti yalnızca kanıtlanan işler için kullanılır.
 
 ## Ölçülebilir hedefler
 
@@ -12,11 +12,13 @@ Durum: plan, 6 Aralık 2026. Proje tek kişiliktir; aşağıdaki iş bölümü �
 | UI-01 | Kullanıcı deneyimi | 23 mevcut ekran; profil üzerinden çevrim içi maç geçmişi ve devam akışı, lobi rol bilgisi ve rol bazlı işlemler. |
 | PDD-01 | İzlenebilir geliştirme | Her faz için gereksinim → prompt → kod → test bağlantısı belgeye işlenir. |
 
-Mevcut durum: 6 canlı tablo, en az 15 ekran, çalışan Flutter/Android ve uzak Spring Boot API/JWT; yeni çok oyunculu kalıcılık ve oda yetkisi yerelde geliştirildi; üretim dağıtımı bekliyor. Canlı sürümde `users` tablosunun kodda olmayan eski çocuk hesabı sütunları bulunduğundan şema geçişi veri kaybına yol açmamalıdır.
+6 Aralık tarihsel durum kaydı: o tarihte 6 canlı tablo ve bekleyen kalıcılık dağıtımı bildirildi. Bu ifade 9 Aralık canlı sunucu sorgusu değildir. Yerel kod modeli 15 uygulama tablosudur. Eski `users` ek sütunlarını koruma gereği, sentetik eski şema kabul testiyle ayrıca doğrulanır.
 
-Yerel ilerleme (6 Aralık 2026): 9 oyun tablosu eklendi; toplam 15 uygulama tablosu PostgreSQL ve H2 entegrasyonlarında doğrulandı. Kullanıcı HOST/PARTICIPANT oda rollerini onayladı; sunucu yetkileri ve Flutter rol menüleri eklendi. Oyun geçmişi ve devam akışı hazır. Global yönetici/moderatör ve misafir girişi yok. Üretime henüz gönderilmedi; canlı tablo sayısı bu çalışmada değiştirilmedi.
+Yerel ilerleme (6 Aralık 2026): 9 oyun tablosu eklendi; toplam 15 uygulama tablosu PostgreSQL ve H2 entegrasyonlarında doğrulandı. Kullanıcı HOST/PARTICIPANT oda rollerini onayladı; sunucu yetkileri ve Flutter rol menüleri eklendi. Oyun geçmişi ve devam akışı hazır. Global yönetici/moderatör ve misafir girişi yok. O tarihteki üretim durumu bugünkü dağıtım kanıtı yerine geçmez.
 
 ## Fazlar ve çıkış kapıları
+
+Aşağıdaki 6→11→15 sayıları geçmişteki uygulama sırasını anlatır. Güncel iki ödev çalışması yeniden altı tabloya dönmez; 15 tabloluk mevcut modeli korur.
 
 | Sıra | İş paketi | Benim işim | Senin işin | Bitti sayılması için |
 | --- | --- | --- | --- | --- |

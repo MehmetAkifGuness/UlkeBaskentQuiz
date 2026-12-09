@@ -9,6 +9,32 @@ extension _GameScreenStateBodyImpl on GameScreenState {
     bool isDaily,
     bool isEndless,
   ) {
+    if (gameProvider.needsRecovery) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Oyun durumu')),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'Yanıt alınamadı. Cevabı yeniden göndermeden önce güncel soru sunucudan doğrulanmalı.',
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () async {
+                  final token = authProvider.token;
+                  if (token != null) {
+                    await gameProvider.checkAndLoadActiveGame(token);
+                  }
+                },
+                child: const Text('Oyun durumunu yenile'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (gameProvider.isLoading && status == null) {
       return const Scaffold(
         body: Center(

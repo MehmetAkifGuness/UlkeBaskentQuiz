@@ -55,23 +55,17 @@ class _LobbyRoomCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            spacing: 16,
+            runSpacing: 6,
             children: [
-              const Text(
-                'Durum: ',
-                style: TextStyle(
-                  color: AppColors.textMuted,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
               Text(
-                status,
+                'Durum: $status',
                 style: const TextStyle(
                   color: AppColors.textDark,
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              const Spacer(),
               Text(
                 isConnected ? 'Bağlandı' : 'Bağlanıyor...',
                 style: TextStyle(
@@ -226,4 +220,3 @@ class _PlayerRow extends StatelessWidget {
     );
   }
 }
-

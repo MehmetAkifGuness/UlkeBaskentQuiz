@@ -51,11 +51,14 @@ compose=(docker compose -p dunya-ulkeleri --env-file .env -f compose.yaml -f com
 "${compose[@]}" build backend
 
 health_ok() {
-  local status
+  local status web_status
+  local require_web=${1:-true}
   for _ in {1..30}; do
     status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
       --max-time 5 https://89.168.24.228/api/user/session || true)
-    if [[ "$status" == 401 ]]; then
+    web_status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+      --max-time 5 https://89.168.24.228/web/index.html || true)
+    if [[ "$status" == 401 && ( "$require_web" == false || "$web_status" == 200 ) ]]; then
       return 0
     fi
     sleep 2
@@ -68,7 +71,7 @@ if ! "${compose[@]}" up -d --no-deps --no-build backend || ! health_ok; then
   docker image tag "$previous_image" dunya-ulkeleri-backend:latest
   "${compose[@]}" up -d --no-deps --no-build --force-recreate backend
   git -C "$repo" checkout --quiet --detach "$previous_sha"
-  health_ok || echo "Rollback health check failed." >&2
+  health_ok false || echo "Rollback health check failed." >&2
   exit 1
 fi
 
