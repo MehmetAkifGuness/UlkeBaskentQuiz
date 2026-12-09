@@ -28,10 +28,10 @@ Proje: Flutter ile ülke, başkent, bayrak ve harita bilgisi öğrenme/yarışma
 
 `prompts/01-role-foundation.md` önceki tasarımın değişim kaydıdır. Güncel kullanıcı kararı: misafir girişsiz, global yönetici/moderatörsüz; oda kapsamında HOST/PARTICIPANT rolleri. Güncel gereksinim belgeleri eski tasarımın önüne geçer.
 
-9 Aralık kapsamı: ikinci ödevin web/Selenium şartı kullanıcı tarafından doğrulandı. Aynı Java backend'e bağlı web arayüzü, Selenium ve yerel LLM test ajanı ayrı worktree'de uygulandı ve yerelde denendi. CI aşamaları kaynakta bağlandı; yeni workflow henüz GitHub'a gönderilmedi. Eski belgelerdeki canlı sunucu/push durumu ilgili belgenin tarihindeki kayıttır; güncel dağıtım kanıtı olarak kullanılmaz.
+9 Aralık kapsamı: ikinci ödevin web/Selenium şartı kullanıcı tarafından doğrulandı. Aynı Java backend'e bağlı web arayüzü, Selenium ve yerel LLM test ajanı ayrı worktree'de uygulandı. [CI #4](https://github.com/MehmetAkifGuness/UlkeBaskentQuiz/actions/runs/48333245579) bütün test kapılarından geçti; [CI #5](https://github.com/MehmetAkifGuness/UlkeBaskentQuiz/actions/runs/48333253721) gerçek JUnit hatasının yayın kapısını ve dağıtımı engellediğini gösterir. Güncel işlem ve dağıtım kanıtı `13-execution-log.md` dosyasındadır.
 
 ## Süreç
 
 - [Oda rolleri: teknik kanıt ve akademik kabul sorusu](16-role-acceptance.md)
 
-Gereksinim → veri/API/iş kuralı → prompt → kod → test → kabul kanıtı. Geçmişe dönük sahte prompt veya test kanıtı üretilmez. Yerel test/derleme ve üretim/gerçek cihaz onayı ayrı kaydedilir. Bu çalışmada üretime push yapılmamıştır.
+Gereksinim → veri/API/iş kuralı → prompt → kod → test → kabul kanıtı. Geçmişe dönük sahte prompt veya test kanıtı üretilmez. Yerel test/derleme ve üretim/gerçek cihaz onayı ayrı kaydedilir. Kullanıcı canlı CI ve dağıtımı açıkça yetkilendirmiştir; fiziksel/iki cihaz demosu ve hocanın rol kapsamına onayı ayrı kabul maddeleridir.
