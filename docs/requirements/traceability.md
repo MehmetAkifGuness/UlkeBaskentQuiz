@@ -24,7 +24,7 @@ Bu dizin geliştirme promptu değildir. PDD yalnız Flutter/backend üretimini a
 
 ## M-01 — Flutter/Dart ve Android
 
-Durum: previous_mobile_record_current_smoke_pending.
+Durum: core_mobile_smoke_passed_full_screen_matrix_not_claimed.
 
 Kabul M-01-A1:
 
@@ -60,7 +60,7 @@ Kabul M-03-A1:
 
 ## M-04 — 15 farklı ekran ve navigasyon
 
-Durum: previous_mobile_record_current_smoke_pending.
+Durum: core_mobile_smoke_passed_full_screen_matrix_not_claimed.
 
 Kabul M-04-A1:
 
@@ -98,7 +98,7 @@ Kabul M-06-A1:
 
 ## M-07 — Kimlik ve oturum güvenliği
 
-Durum: backend_checked_google_deferred_current_mobile_pending.
+Durum: backend_verified_core_mobile_smoke_passed_google_deferred.
 
 Kabul M-07-A1:
 
@@ -149,7 +149,7 @@ Kabul C-01-A1:
 
 ## C-02 — Commit/push ile CI tetikleme
 
-Durum: local_checked_fresh_push_pending.
+Durum: verified_for_pinned_application_revision.
 
 Kabul C-02-A1:
 
@@ -200,7 +200,7 @@ Kabul C-05-A1:
 
 ## C-06 — Gerçek LLM test ajanı
 
-Durum: previous_real_model_record_fresh_pipeline_pending.
+Durum: verified_for_pinned_application_revision.
 
 Kabul C-06-A1:
 
@@ -223,7 +223,7 @@ Kabul C-07-A1:
 
 ## C-08 — Build, dağıtım ve sağlık doğrulaması
 
-Durum: fresh_deploy_pending.
+Durum: verified_for_pinned_application_revision.
 
 Kabul C-08-A1:
 
@@ -231,3 +231,5 @@ Kabul C-08-A1:
 - İşlem: Aynı SHA derlenip yayına alınır.
 - Beklenen: Web/korumalı API sağlık kontrolü geçer ve dağıtılan revizyon kaydedilir.
 - Kontrol: [test_deploy_health.py](../../DunyaUlkeleri/src/test/python/ci/test_deploy_health.py)
+
+Uygulama revizyonuna sabitlenmiş [CI/canlı/mobil teslim kanıtı](../testing/delivery-2026-12-21.json) güncel sonuçları içerir. Sonraki yalnız-belge değişiklikleri bu uygulama kanıtının kapsamını değiştirmez.

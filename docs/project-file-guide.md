@@ -1,6 +1,6 @@
 # Proje dosya rehberi
 
-21 Aralık 2026 çalışma alanı envanteri. **927 dosya** tek tek listelenmiştir. Klasör başlığı ve dosya adı birlikte tam göreli yolu verir. Yerel/gizli ayarların değerleri bu belgeye alınmadı. İşlem örnekleri kaynak bildirimlerinden çıkarıldı; her davranışın çalıştığına ilişkin ek bir test iddiası değildir.
+21 Aralık 2026 çalışma alanı envanteri. **928 dosya** tek tek listelenmiştir. Klasör başlığı ve dosya adı birlikte tam göreli yolu verir. Yerel/gizli ayarların değerleri bu belgeye alınmadı. İşlem örnekleri kaynak bildirimlerinden çıkarıldı; her davranışın çalıştığına ilişkin ek bir test iddiası değildir.
 
 Bağımlılık, derleme ve araç önbelleklerinin iç dosyaları tek tek listelenmez; görevleri toplu açıklanır. .git geçmişi ve boş .agents dizini uygulama kaynak listesine dahil değildir.
 
@@ -12,7 +12,7 @@ Bağımlılık, derleme ve araç önbelleklerinin iç dosyaları tek tek listele
 | `dunya_ulkeleri_flutter` | Native mobil uygulama ve platform yapılandırmaları | 286 |
 | `dunya_ulkeleri_web` | HTML/CSS/TypeScript tarayıcı istemcisi | 269 |
 | `deploy` | Sunucu, proxy/HTTPS ve legal sayfalar | 10 |
-| `docs` | Mimari/PDD/ödev metinleri/kabul ve dosya rehberleri | 88 |
+| `docs` | Mimari/PDD/ödev metinleri/kabul ve dosya rehberleri | 89 |
 | `.github` | CI workflow ve geliştirme eklentisi hook dosyaları | 12 |
 | `.vscode` | VS Code çalıştırma/çalışma alanı ayarları | 2 |
 | `.serena` | Semantik kod aracı proje ayarları | 3 |
@@ -908,6 +908,7 @@ Dosyaları ortak sorumluluklarına göre bir araya getirir.
 | [19-account-acceptance-and-session-fix.md](testing/19-account-acceptance-and-session-fix.md) | Belge/girdi | Belge: Hesap akışları, rol kapsamı ve çalışma alanı sonucu. |
 | [21-ydg-web-acceptance.md](testing/21-ydg-web-acceptance.md) | Belge/girdi | Belge: YDG web uygulaması ve test kabulü. |
 | [README.md](testing/README.md) | Belge/girdi | Belge: Backend ve web testleri. |
+| [delivery-2026-12-21.json](testing/delivery-2026-12-21.json) | Belge/girdi | Proje yardımcı/yapılandırma dosyası (`delivery-2026-12-21.json`); ayrıntılı davranışı bu envanterde ayrıca yorumlanmadı. |
 
 ### `dunya_ulkeleri_flutter/`
 

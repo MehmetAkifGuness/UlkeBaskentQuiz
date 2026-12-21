@@ -1,0 +1,82 @@
+{
+  "application_revision": "f15707aff37958fcb53766b18e5482d993d8441e",
+  "ci_url": "https://github.com/MehmetAkifGuness/UlkeBaskentQuiz/actions/runs/50846709471",
+  "ci_result": "success",
+  "jobs": {
+    "unit": "success",
+    "integration": "success",
+    "e2e": "success",
+    "ai_agent": "success",
+    "release_gate": "success",
+    "deploy": "success"
+  },
+  "live_server_revision": "f15707aff37958fcb53766b18e5482d993d8441e",
+  "live_database": {
+    "flyway_version": "4",
+    "migration_success": true,
+    "new_reset_columns": 2,
+    "application_tables": 15
+  },
+  "https": [
+    {
+      "path": "/web/index.html",
+      "status": 200
+    },
+    {
+      "path": "/web/assets/icon/app_icon.png",
+      "status": 200
+    },
+    {
+      "path": "/web/assets/index-DmtYlw3G.js",
+      "status": 200
+    },
+    {
+      "path": "/web/assets/index-DpFDiil3.css",
+      "status": 200
+    },
+    {
+      "path": "/api/user/session",
+      "status": 401
+    }
+  ],
+  "tls_verification": true,
+  "local_automated_checks": {
+    "java": 89,
+    "selenium": 25,
+    "node": 22,
+    "ci_and_agent_guards": 20,
+    "real_model_junit": 1,
+    "total": 157
+  },
+  "mobile": {
+    "platform": "Android emulator",
+    "package": "com.gunes.dunyapusulasi.debug",
+    "checks": [
+      "normal_login",
+      "profile",
+      "ranking_empty_state",
+      "world_map",
+      "question_display",
+      "correct_answer_200_points",
+      "pause_and_save",
+      "session_survives_server_update",
+      "progress_survives_app_restart",
+      "online_match_history",
+      "logout"
+    ],
+    "all_listed_checks": "PASS",
+    "coverage": "Sampled core flows, not every screen/size combination",
+    "private_artifacts": "C:/Users/gunes/codex-worktrees/evidence/submission-20261221"
+  },
+  "deferred": {
+    "positive_google_login": "User deferred",
+    "independent_ai_rebuild": "Not run; package/link checks only"
+  },
+  "side_effects": {
+    "existing_free_quiz_progress": "one correct answer, score 200, one question completed",
+    "daily_attempt_consumed": false,
+    "account_deleted": false,
+    "signed_out_at_end": true
+  },
+  "evidence_scope": "Application sources at the pinned revision; later documentation-only commits do not change this application evidence."
+}

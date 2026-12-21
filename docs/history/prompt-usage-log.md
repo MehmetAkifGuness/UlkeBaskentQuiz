@@ -13,3 +13,7 @@ Uygulama: iki reset alanı ve V4 migration; doğrulama/reset süre ve sayaçlar�
 Regresyon kanıtı: UserCodeLifecycleTest ilk iki testinde eski kodla iki başarısızlık gözlendi (birinde zaman null oldu, diğerinde yenilendi). Düzeltme ve ilgili sayaç beklentilerinin güncellenmesi sonrası tam normal Java koşusu 89 test, 0 hata/başarısızlık/skip ile geçti. İleri doğrulamalar ve yayın revizyonu teslim kaydına yazılacaktır.
 
 Belge etkisi: 17 PDD modülü M-01..M-09 ile bağlandı; ayrı teslim matrisinde C-01..C-08 dahil 17 gereksinim kaynak ve kabul kontrollerine bağlandı. Bu matris yeni geliştirme promptu değildir. Yeni çalışmalarda gerçek istek, değişen kaynaklar, doğrulama ve commit/CI kanıtı bu günlüğe eklenir.
+
+### Uygulama teslimi tamamlandı
+
+Uygulama revizyonu f15707aff37958fcb53766b18e5482d993d8441e; [gerçek CI ve dağıtım](https://github.com/MehmetAkifGuness/UlkeBaskentQuiz/actions/runs/50846709471) altı aşamada başarılı. Canlı sunucu Git revizyonu aynı; V4 başarılı, iki reset alanı ve 15 tablo doğrulandı. TLS doğrulamasıyla web/index, derlenmiş JS/CSS/ikon 200; anonim session API 401. Android debug APK derlendi, 360dp emülatörde temel akışlar ve sunucu güncellemesi sonrası oturum/ilerleme sınandı; sonunda çıkış yapıldı. [Sabit teslim kaydı](../testing/delivery-2026-12-21.json) kapsam ve ertelenen kontrolleri açıklar. Bu kapanış kaydı uygulama kaynaklarını değiştirmez.

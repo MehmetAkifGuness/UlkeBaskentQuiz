@@ -36,3 +36,5 @@ Gereksinim ve kabul bağları [teslim matrisindedir](../requirements/traceabilit
 ## 21 Aralık — kod yaşam döngüsü düzeltmesi
 
 Doğrulama/reset durumları ayrıldı; V4 iki reset alanını ekliyor. Eksik oluşturulma zamanı reddediliyor. Yerel tam normal Java: 89 başarılı; PostgreSQL üzerinden Selenium: 25; Node: 22; CI/sağlık: 12; ajan koruma: 8; gerçek LLM: 1 JUnit başarılı (sağlıklı API kabul, kasıtlı hatalı API ret). Toplam 157. Dart analizi hata vermedi. PDD ve teslim bağları ayrıca doğrulandı; bu kontroller bağımsız AI yeniden üretimi değildir. Google pozitif giriş kullanıcı kararıyla beklemededir. Güncel CI/canlı/mobil sonuçları teslim revizyonu üzerinden ayrıca kontrol edilir.
+
+Son uygulama teslimi: [revizyona sabit CI/canlı/mobil sonuçları](delivery-2026-12-21.json). Altı GitHub aşaması başarılı; canlı sunucu aynı SHA, Flyway V4 ve 15 tablo doğrulandı. Mobil temel kabul geçti; bütün ekran/boyut birleşimleri veya Google pozitif giriş doğrulandı iddiası yoktur.
