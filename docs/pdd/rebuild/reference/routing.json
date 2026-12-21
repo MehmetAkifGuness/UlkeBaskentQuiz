@@ -1,0 +1,45 @@
+{
+  "WebSocketConfig": [
+    "registry.addEndpoint(\"/ws/conquest\")",
+    ".setAllowedOriginPatterns(CorsOriginPatterns.devAllowedOriginPatternsArray())",
+    ".withSockJS();",
+    "",
+    "registry.addEndpoint(\"/ws/duel\")",
+    "}",
+    "registry.setApplicationDestinationPrefixes(\"/app\");",
+    "// Server -> Client: /topic/...",
+    "registry.enableSimpleBroker(\"/topic\");",
+    "// Gerekirse kullanıcı bazlı mesajlar için.",
+    "// Gerekirse kullanıcı bazlı mesajlar için (/user/queue/...).",
+    "registry.setUserDestinationPrefix(\"/user\");"
+  ],
+  "RateLimitingFilter": [
+    "private static final Rule LOGIN_RULE = new Rule(",
+    "\"login\", 10, 10, Duration.ofMinutes(5)",
+    ");",
+    "private static final Rule REGISTER_RULE = new Rule(",
+    "\"register\", 10, 10, Duration.ofMinutes(10)",
+    "private static final Rule AVATAR_UPLOAD_RULE = new Rule(",
+    "\"avatar_upload\",",
+    "5,",
+    "Duration.ofMinutes(1)",
+    "private static final Rule FORGOT_PASSWORD_RULE = new Rule(",
+    "\"forgot_password\",",
+    "3,",
+    "Duration.ofMinutes(10)",
+    "private static final Rule RESEND_VERIFICATION_RULE = new Rule(",
+    "\"resend_verification\","
+  ],
+  "JwtUtil": [
+    ".setExpiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 30))",
+    ".signWith(getSigningKey(), SignatureAlgorithm.HS256)",
+    ".compact();",
+    "}",
+    ""
+  ],
+  "topics": [
+    "/api/user/multiplayer-history",
+    "/topic/conquest/",
+    "/topic/duel/"
+  ]
+}

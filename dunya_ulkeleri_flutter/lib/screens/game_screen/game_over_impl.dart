@@ -1,4 +1,6 @@
-﻿part of '../game_screen.dart';
+﻿// PDD mapping (retrospective). See docs/pdd/20-prompt-code-test-traceability.md.
+// PDD-12
+part of '../game_screen.dart';
 extension _GameScreenStateGameOverImpl on GameScreenState {
   Widget _buildGameOverImpl(
     BuildContext context,
@@ -6,10 +8,13 @@ extension _GameScreenStateGameOverImpl on GameScreenState {
     String? message,
     bool isDaily,
   ) {
-    bool isVictory =
-        message != null &&
-        (message.contains("TEBRİKLER") || message.contains("Tamamlandı"));
     bool isEndless = widget.mode == "ENDLESS";
+    final status = context.read<GameProvider>().status;
+    final isVictory = !isEndless &&
+        status?.finished == true &&
+        status?.remainingQuestions == 0 &&
+        (status?.totalQuestions ?? 0) > 0 &&
+        (isDaily || (status?.remainingLives ?? 0) > 0);
     String titleText;
     if (isVictory) {
       titleText = isDaily ? "GÖREV TAMAMLANDI!" : "MUHTEŞEM ZAFER!";

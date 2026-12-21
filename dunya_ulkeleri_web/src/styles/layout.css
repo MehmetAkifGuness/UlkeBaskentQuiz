@@ -1,0 +1,92 @@
+.workspace { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100dvh; }
+.sidebar {
+  position: sticky; top: 0; display: flex; flex-direction: column; height: 100dvh;
+  padding: 32px 20px 20px; background: var(--background-deep); border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+.sidebar > * { flex-shrink: 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 18px; font-weight: 750; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; }
+.primary-nav { display: grid; gap: 6px; margin-top: 42px; }
+.primary-nav a { display: flex; align-items: center; gap: 14px; min-height: 50px; padding: 10px 14px; border-radius: 10px; color: var(--muted); }
+.primary-nav a > span:first-child { font-size: 23px; width: 26px; text-align: center; }
+.primary-nav a:hover { color: var(--text); background: var(--surface); text-decoration: none; }
+.primary-nav a[aria-current] { color: var(--accent); background: #142b3d; }
+.secondary-nav { display: grid; gap: 2px; padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--line); }
+.secondary-nav a { display: flex; align-items: center; min-height: 42px; padding: 8px 14px; color: var(--muted); font-size: 14px; }
+.sidebar-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 24px; font-size: 13px; }
+.sidebar-footer #shell-username { max-width: 140px; overflow-wrap: anywhere; }
+.sidebar-footer button { margin-top: 8px; width: 100%; justify-content: flex-start; }
+.user-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.workspace-body { min-width: 0; padding: 30px clamp(20px, 4vw, 64px) 64px; }
+#page-content, .status-area { max-width: 1240px; margin: 0 auto; min-width: 0; }
+#page-content { outline: none; }
+#retry { margin-top: 20px; }
+.mobile-header { display: none; }
+.page-heading { margin: 12px 0 30px; }
+.page-heading p { margin-bottom: 0; }
+.panel { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 24px; min-width: 0; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 32px; margin-bottom: 38px; }
+.dashboard-lead { border-radius: var(--radius); background: #142a3b; padding: clamp(24px, 4vw, 44px); }
+.dashboard-lead h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.15; margin-bottom: 20px; }
+.journey-summary { padding: 14px 0; }
+.daily-inline { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #345066; color: var(--muted); }
+.daily-inline strong { color: var(--gold); }
+.daily-inline a { flex-basis: 100%; font-size: 14px; }
+.mode-section, .recent-section { margin-top: 38px; }
+.mode-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mode-links > a { display: flex; align-items: center; gap: 16px; padding: 24px 18px; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
+.mode-links > a:hover { background: var(--surface); text-decoration: none; }
+.mode-links > a > span:last-child { margin-left: auto; color: var(--accent); }
+.mode-links p { font-size: 14px; margin: 0; }
+.mode-symbol { color: var(--accent); font-size: 28px; }
+.section-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.section-title h2 { margin: 0; }
+.game-center-grid, .profile-grid, .room-entry-grid, .country-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.game-center-grid > .panel, .profile-grid > .panel { margin-bottom: 0; }
+.game-modes { display: grid; align-content: start; gap: 12px; }
+.actions, .filter-row, .inline-form { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.filter-row > div, .inline-form > div { flex: 1; min-width: min(220px, 100%); }
+.filter-row > input { flex: 2; min-width: min(260px, 100%); }
+.filter-row > label { width: 100%; }
+.country-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 12px; }
+.quiz-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.map-surface { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #091b2b; min-width: 0; }
+.map-surface canvas { display: block; touch-action: none; }
+.map-surface[data-error]::after { content: attr(data-error); padding: 16px; display: block; }
+.map-toolbar { display: flex; justify-content: flex-end; gap: 8px; margin: 12px 0; }
+.map-toolbar button { font-size: 22px; padding: 6px 15px; }
+.map-selection { margin-top: 20px; }
+.map-selection > .country-list { max-height: 280px; overflow: auto; margin-top: 12px; padding: 4px; }
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: 210px minmax(0, 1fr); }
+  .sidebar { padding-inline: 16px; }
+  .brand { font-size: 16px; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .journey-summary { border-top: 1px solid var(--line); padding-top: 24px; }
+  .mode-links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mode-links > a { padding: 18px; }
+}
+@media (max-width: 760px) {
+  .workspace { display: block; }
+  .workspace-body { padding: 0 20px 104px; }
+  .sidebar { position: static; height: 0; padding: 0; border: 0; overflow: visible; }
+  .sidebar > .brand, .secondary-nav, .user-dot, #shell-username { display: none; }
+  .primary-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: fixed; z-index: 10; bottom: 0; left: 0; right: 0; margin: 0; padding: 6px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #0d1727; }
+  .primary-nav a { display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 4px 1px; min-height: 60px; font-size: 11px; }
+  .primary-nav a > span:first-child { font-size: 24px; }
+  .sidebar-footer { position: absolute; z-index: 5; top: 19px; right: 18px; padding: 0; margin: 0; }
+  .sidebar-footer button { margin: 0; font-size: 12px; min-height: 38px; padding: 7px 10px; }
+  .mobile-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 24px 84px 24px 0; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+  .mobile-header .brand { font-size: 15px; }
+  .mobile-tools { font-size: 12px; position: relative; }
+  .mobile-tools summary { min-height: 38px; }
+  .mobile-tools nav { position: absolute; z-index: 9; right: 0; min-width: 190px; display: grid; background: var(--surface-raised); padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+  .mobile-tools nav a { padding: 10px; min-height: 44px; font-size: 14px; }
+  .game-center-grid, .profile-grid, .room-entry-grid, .country-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .panel { padding: 20px; }
+  .page-heading { margin-top: 8px; margin-bottom: 24px; }
+  .dashboard-lead { padding: 26px 22px; }
+  .dashboard-lead h2 { font-size: 34px; }
+}

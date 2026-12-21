@@ -1,8 +1,23 @@
 .git
 DunyaUlkeleri/target
 dunya_ulkeleri_flutter
+dunya_ulkeleri_web/node_modules
+dunya_ulkeleri_web/dist
+dunya_ulkeleri_web/test-results.xml
 .m2
 .m2repo
 m2repo
 _mvn_home
 _mvn_repo
+docs
+DunyaUlkeleri/tools
+.agents
+.serena
+.vscode
+%SystemDrive%
+NVIDIA Corporation
+*.zip
+_mvn_*.out
+_mvn_*.err
+**/.env
+**/.env.*

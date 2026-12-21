@@ -15,10 +15,10 @@
 
     <properties>
         <java.version>21</java.version>
+        <npm.executable>npm</npm.executable>
+        <web.skipBuild>false</web.skipBuild>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <test.sourceDirectory>src/test/java</test.sourceDirectory>
-        <test.outputDirectory>${project.build.directory}/test-classes</test.outputDirectory>
         <test.reportDirectory>${project.build.directory}/surefire-reports</test.reportDirectory>
         <test.groups></test.groups>
         <test.excludedGroups></test.excludedGroups>
@@ -105,12 +105,53 @@
             <artifactId>h2</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.54.0</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
-        <testSourceDirectory>${test.sourceDirectory}</testSourceDirectory>
-        <testOutputDirectory>${test.outputDirectory}</testOutputDirectory>
+        <resources>
+            <resource><directory>src/main/resources</directory></resource>
+            <resource>
+                <directory>${project.basedir}/../dunya_ulkeleri_web/dist</directory>
+                <targetPath>static/web</targetPath>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <executable>${npm.executable}</executable>
+                    <workingDirectory>${project.basedir}/../dunya_ulkeleri_web</workingDirectory>
+                    <skip>${web.skipBuild}</skip>
+                    <timeout>180000</timeout>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>install-web-dependencies</id>
+                        <phase>generate-resources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration><arguments>
+                            <argument>ci</argument><argument>--no-audit</argument><argument>--no-fund</argument>
+                        </arguments></configuration>
+                    </execution>
+                    <execution>
+                        <id>build-typescript-web</id>
+                        <phase>generate-resources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration><arguments><argument>run</argument><argument>build</argument></arguments></configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -118,6 +159,10 @@
                 <configuration>
                     <groups>${test.groups}</groups>
                     <excludedGroups>${test.excludedGroups}</excludedGroups>
+                    <excludes>
+                        <exclude>**/*$*</exclude>
+                        <exclude>**/e2e/**</exclude>
+                    </excludes>
                     <failIfNoTests>true</failIfNoTests>
                     <reportsDirectory>${test.reportDirectory}</reportsDirectory>
                 </configuration>
@@ -129,6 +174,11 @@
         </plugins>
     </build>
     <profiles>
+        <profile>
+            <id>windows-npm</id>
+            <activation><os><family>Windows</family></os></activation>
+            <properties><npm.executable>npm.cmd</npm.executable></properties>
+        </profile>
         <profile>
             <id>unit</id>
             <properties>
@@ -145,18 +195,6 @@
         </profile>
         <profile>
             <id>e2e</id>
-            <properties>
-                <test.sourceDirectory>src/e2e/java</test.sourceDirectory>
-                <test.outputDirectory>${project.build.directory}/e2e-classes</test.outputDirectory>
-            </properties>
-            <dependencies>
-                <dependency>
-                    <groupId>org.seleniumhq.selenium</groupId>
-                    <artifactId>selenium-java</artifactId>
-                    <version>4.54.0</version>
-                    <scope>test</scope>
-                </dependency>
-            </dependencies>
             <build><plugins>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -168,7 +206,7 @@
                     <artifactId>maven-failsafe-plugin</artifactId>
                     <version>3.1.2</version>
                     <configuration>
-                        <includes><include>**/GeographyWebE2ETest.java</include></includes>
+                        <includes><include>**/*WebE2ETest.java</include></includes>
                         <failIfNoTests>true</failIfNoTests>
                     </configuration>
                     <executions><execution><goals>

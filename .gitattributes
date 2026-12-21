@@ -1,0 +1,3 @@
+/docs/pdd/rebuild/** text eol=lf
+/docs/pdd/rebuild/**/*.zip binary
+/docs/pdd/*.zip binary

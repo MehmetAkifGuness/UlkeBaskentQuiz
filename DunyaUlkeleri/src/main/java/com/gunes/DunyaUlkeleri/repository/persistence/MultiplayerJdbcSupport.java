@@ -1,3 +1,6 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-02
+// PDD-06
 package com.gunes.DunyaUlkeleri.repository.persistence;
 
 import java.util.Arrays;

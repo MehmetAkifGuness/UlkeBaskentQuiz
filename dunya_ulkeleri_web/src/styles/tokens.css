@@ -1,0 +1,18 @@
+:root {
+  color-scheme: dark;
+  --background: #0b1220;
+  --background-deep: #080e19;
+  --surface: #111b2d;
+  --surface-raised: #17263a;
+  --surface-hover: #1d3048;
+  --text: #e6f1ff;
+  --muted: #a3b4c8;
+  --line: #2b3c50;
+  --accent: #64c9ef;
+  --accent-strong: #38bdf8;
+  --green: #68d5ad;
+  --gold: #e3b56a;
+  --red: #ff9a94;
+  --radius: 14px;
+  font: 16px/1.6 "Segoe UI", Inter, Arial, sans-serif;
+}

@@ -1,3 +1,5 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-12
 // lib/providers/game_provider.dart
 import 'dart:async';
 import 'dart:convert'; // 🚨 JSON işlemleri için

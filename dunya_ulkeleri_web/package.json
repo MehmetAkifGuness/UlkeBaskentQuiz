@@ -1,0 +1,25 @@
+{
+  "name": "dunya_ulkeleri_web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dunya Pusulasi HTML/CSS/TypeScript web client",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "start": "mvn -f ../DunyaUlkeleri/pom.xml spring-boot:run"
+  },
+  "dependencies": {
+    "@stomp/stompjs": "7.5.0",
+    "sockjs-client": "1.6.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "@types/sockjs-client": "1.5.4",
+    "@types/node": "24.10.1"
+  }
+}

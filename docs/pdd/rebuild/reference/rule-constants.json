@@ -1,0 +1,131 @@
+{
+  "CorsOriginPatterns": [
+    "public static final List<String> DEV_ALLOWED_ORIGIN_PATTERNS = List.of("
+  ],
+  "LeagueProperties": [
+    "private int winTrophies = 30;",
+    "private int lossTrophies = 20;",
+    "private int resetTrophies = 0;",
+    "private int minTrophies = 0;",
+    "private double monthlyDecayRate = 0.20;"
+  ],
+  "ConquestPlayer": [
+    "private int score;",
+    "private int conqueredCount;",
+    "private int remainingLives;"
+  ],
+  "ConquestRound": [
+    "private int roundNumber;"
+  ],
+  "DuelGameSession": [
+    "private int maxRounds = 5;"
+  ],
+  "DuelPlayer": [
+    "private int score;"
+  ],
+  "DuelRound": [
+    "private int roundNumber;"
+  ],
+  "GameSession": [
+    "private int currentScore;",
+    "private int remainingLives = 3;"
+  ],
+  "User": [
+    "private int totalGamesPlayed = 0;",
+    "private int trophies = 0;",
+    "private int trophySeason = 0;",
+    "private int maxWinStreak;",
+    "private int failedAttemptCount = 0;"
+  ],
+  "ConquestJoinService": [
+    "private static final int INITIAL_LIVES = 3;"
+  ],
+  "ConquestPlayerColors": [
+    "private static final List<String> PALETTE = List.of("
+  ],
+  "ConquestQuickMatchService": [
+    "private static final int INITIAL_LIVES = 3;"
+  ],
+  "ConquestRoundScheduler": [
+    "private static final Duration ROUND_ADVANCE_DELAY = Duration.ofMillis(900);"
+  ],
+  "ConquestRoundServiceImpl": [
+    "private static final int INITIAL_LIVES = 3;"
+  ],
+  "ConquestSessionCreationService": [
+    "private static final int INITIAL_LIVES = 3;"
+  ],
+  "ConquestStartGameService": [
+    "private static final int INITIAL_LIVES = 3;"
+  ],
+  "DailyChallengeService": [
+    "public static final String DAILY_CATEGORY = \"DailyChallenge\";",
+    "private static final int DAILY_QUESTION_COUNT = 10;"
+  ],
+  "DictionaryQueryServiceImpl": [
+    "private static final Duration CACHE_TTL = Duration.ofMinutes(10);",
+    "private static final class DictionaryCache {"
+  ],
+  "DuelBotAnswerGenerator": [
+    "private record BotProfile(double correctProbability, long minTimeMs, long maxTimeMs) {}",
+    "if (\"EASY\".equals(key) || \"KOLAY\".equals(key)) return new BotProfile(0.45, 2400, 8200);",
+    "if (\"HARD\".equals(key) || \"ZOR\".equals(key)) return new BotProfile(0.90, 650, 2200);",
+    "return new BotProfile(0.65, 1200, 5500);"
+  ],
+  "DuelRoundScheduler": [
+    "private static final Duration ROUND_ADVANCE_DELAY = Duration.ofMillis(900);"
+  ],
+  "DuelRoundService": [
+    "private static final Duration ROUND_TIMEOUT = Duration.ofSeconds(20);"
+  ],
+  "DuelSessionCreationService": [
+    "private int resolveMaxRounds(String category) {"
+  ],
+  "DuelVsBotSessionService": [
+    "private static final String BOT_USERNAME = \"__BOT__\";"
+  ],
+  "GameAnswerService": [
+    "private static final double MAX_ALLOWED_CLIENT_SERVER_TIME_DRIFT_SECONDS = 3.0;"
+  ],
+  "GuestAccountCleanupService": [
+    "private static final int RETENTION_DAYS = 45;",
+    "private static final int BATCH_SIZE = 50;"
+  ],
+  "LeagueServiceImpl": [
+    "private static final TrophyDeltaCalculator TROPHY_DELTA = new TrophyDeltaCalculator();",
+    "private int decayedTrophies(int trophies, int previousSeason, int currentSeason) {"
+  ],
+  "TimeBasedAnswerScoreCalculator": [
+    "private static final int MAX_SCORE = 2000;",
+    "private static final int MIN_SCORE = 200;",
+    "private static final double MIN_TIME_SECONDS = 0.1;"
+  ],
+  "UserCodeServiceImpl": [
+    "private static final int MAX_ATTEMPTS = 5;",
+    "private static final int EXPIRY_MINUTES = 10;",
+    "private static final SecureRandom secureRandom = new SecureRandom();"
+  ],
+  "bot_difficulty": [
+    "minAnswerDelayMs: 4200,",
+    "maxAnswerDelayMs: 6200,",
+    "minRetryDelayMs: 5200,",
+    "maxRetryDelayMs: 8200,",
+    "correctAnswerChance: 0.30,",
+    "minAnswerDelayMs: 2400,",
+    "maxAnswerDelayMs: 3900,",
+    "minRetryDelayMs: 2700,",
+    "maxRetryDelayMs: 4300,",
+    "correctAnswerChance: 0.55,",
+    "minAnswerDelayMs: 1000,",
+    "maxAnswerDelayMs: 2100,",
+    "minRetryDelayMs: 900,",
+    "maxRetryDelayMs: 1700,",
+    "correctAnswerChance: 0.75,"
+  ],
+  "conquest_player": [
+    "static const int initialLives = 3;"
+  ],
+  "user_profile_model": [
+    "static const Object _noValue = Object();"
+  ]
+}

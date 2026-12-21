@@ -14,9 +14,13 @@ public interface UserCodeService {
 
     String issueResetCode(User user);
 
-    void validateActiveCode(User user);
+    void validateVerificationCode(User user);
 
-    void recordFailedAttempt(User user);
+    void validateResetCode(User user);
+
+    void recordVerificationFailure(User user);
+
+    void recordResetFailure(User user);
 
     void clearVerificationCode(User user);
 

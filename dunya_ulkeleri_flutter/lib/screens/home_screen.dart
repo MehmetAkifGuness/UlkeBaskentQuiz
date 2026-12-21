@@ -1,4 +1,6 @@
-﻿// lib/screens/home_screen.dart
+﻿// PDD mapping (retrospective). See docs/pdd/20-prompt-code-test-traceability.md.
+// PDD-11
+// lib/screens/home_screen.dart
 import 'dart:ui';
 
 import 'package:flutter/material.dart';

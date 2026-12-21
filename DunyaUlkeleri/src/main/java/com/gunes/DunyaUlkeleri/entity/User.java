@@ -1,3 +1,5 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-02
 package com.gunes.DunyaUlkeleri.entity;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -74,12 +76,18 @@ public class User {
 
     private String resetCode;
 
-    // 🚨 GÜVENLİK YAMASI: RAM yerine DB'de tutulacak
+    // Verification-code lifecycle; password reset has independent state below.
     private LocalDateTime codeGenerationTime;
 
     // 🚨 GÜVENLİK YAMASI: Hatalı deneme sayacı
     @Column(columnDefinition = "integer default 0")
     private int failedAttemptCount = 0;
+
+    @Column(name = "reset_code_generation_time")
+    private LocalDateTime resetCodeGenerationTime;
+
+    @Column(name = "reset_failed_attempt_count", nullable = false, columnDefinition = "integer default 0")
+    private int resetFailedAttemptCount = 0;
 
     @Column(columnDefinition = "integer default 1")
     private Integer avatarId = 1;

@@ -1,0 +1,1331 @@
+{
+  "git_base": "263d69d6efad7379eba34f7559a23669510dd40b",
+  "includes_local_uncommitted_fixes": true,
+  "source_fingerprints": [
+    {
+      "path": "dunya_ulkeleri_flutter/lib/app/navigation.dart",
+      "sha256": "a9a65764533436599eafa27b8547a7f472a87f7412f76786ba94b9c49d96ff1c"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/main.dart",
+      "sha256": "995e95f385a7b94bdec4666f335f56f2160d9e71d11f998161b2f399a8c9f8d9"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/auth_model.dart",
+      "sha256": "159e4a67c6b040b0f63112ece41b472576a025f345737cb363bbb7f6e9ebbe9f"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/bot_difficulty.dart",
+      "sha256": "011ac588ac6fd3a18f682ba9d24a4185395ce2da2e6475076e33b3df707fd0a0"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/conquest_game_mode.dart",
+      "sha256": "a69e2485b1614265825fe3098dde07015e64bf0bea4d1255fb2a5aa97cff3aa2"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/conquest_player.dart",
+      "sha256": "434557fc0087a1a0c6f1e34e2ce1b3b95762ce792f61a6d192472ff80556898a"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/conquest_session_dto/session_state.dart",
+      "sha256": "ad349ff16742b071997d9c1633bd70605b94e56957a9459666962a6dd8254676"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/conquest_session_dto.dart",
+      "sha256": "4cb6294680c1143d22a6aed4731d4d99af7a45eb9344c75d9dd42f28cd490005"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/conquest_session_models.dart",
+      "sha256": "4d2677d849c8e28af830c2b7ec1e167593a46a54acd7236c4482154ca9d8a255"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/dictionary_model.dart",
+      "sha256": "eb578275f3d12f9d77e91c71d18b50cf8eeeee6ee827fb3f014848efb0e41e9b"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/duel_session_dto/session_state.dart",
+      "sha256": "39784e056d2ee68adbc67bf225500b5e7e0163f05c423db0f35303690d0a5caa"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/duel_session_dto.dart",
+      "sha256": "b064e0e6de52d33440420d28ae4fe4300e5ad862706f85b89c4e020c2e90b4d6"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/game_status_model.dart",
+      "sha256": "94ba91f9012435faf5b669df1266be40dc7049a9907709cdeb53da802aada8d7"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/league_leaderboard_model.dart",
+      "sha256": "a4cfcebef47838564dbf379c68be4adf6ea64356e34c396dc23fcf92f8e75352"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/map_country_model.dart",
+      "sha256": "a2980e695dfc3c727c6faa3d8966f4330f36f1b7b5578ba0b669d216bcbbe3d3"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/multiplayer_match.dart",
+      "sha256": "afc8de83f3ea79a9167640772046baa8e777c2955a79e2ad06215ddd0acd5ba2"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/recent_session_model.dart",
+      "sha256": "9273dec31ea4daabdbd248d47d06db75592fb37cf7e370f3788984b901987fe4"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/models/user_profile_model.dart",
+      "sha256": "ea8b75da6492ff32740c7244de92a0fa22248ae01953fb1c8fd9c302a76c466a"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/auth_provider.dart",
+      "sha256": "09735ea6c023e9b186cb7840c5bf766031170c0d85e883d884fc3e25124b1a1f"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_multiplayer_provider/answer_mapping.dart",
+      "sha256": "819868d765d7ef575d5f59fe0e695f0eca75230e1ba41057737697f5ba57f6ef"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_multiplayer_provider/connection.dart",
+      "sha256": "4a5100bb4816049182507e29f9a07f703e691e8b3aee70392edf9b7c8278e291"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_multiplayer_provider/exit.dart",
+      "sha256": "326a8ebe2274a22b3a5e9ae781bc3a7b017e81a3abbd319f7601b803bc684e81"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_multiplayer_provider/pause.dart",
+      "sha256": "ff5b6f5a17e4517c87b6c2a0a1de9b59ac5fd6229b31ebd2a748d471bdb09160"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_multiplayer_provider/target.dart",
+      "sha256": "b8be316bdcb9affe4d17e00c3f732fcf10753b1c52772d1a9f611b71dfd20fd5"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_multiplayer_provider.dart",
+      "sha256": "dfb088c75d0804106a81cbc5d1581583a3699e136c0ea84dd41078e7fee52901"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_provider/core.dart",
+      "sha256": "91e8a07f926711912c2c792b73d3760dafd578ffccecbcece987bc8ff65c2b65"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_provider/practice.dart",
+      "sha256": "35a3e186f2e403895aebed474d07adb06f1d49c45d56ba1ac0b31c7250add7bc"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_provider/vs_bot.dart",
+      "sha256": "4b94099a9f46dda1d8287b0d695e2666ecf612289a10618ab443cbb63e69674d"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/conquest_provider.dart",
+      "sha256": "17cc4d7e1832e4d4023759447d0de1e2ce96ecf532d69c5ead99aa2f7890c1b9"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/duel_provider/connection.dart",
+      "sha256": "c223f5323d5274109e857cb6645aa6d6990f6135f4421b88b3776f79562fdd25"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/duel_provider/exit.dart",
+      "sha256": "4a4918b3b7b139735cf18f1baa829e3a7a797abaef6f801fe0b213346a5d8c93"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/duel_provider.dart",
+      "sha256": "c5d0550383354d4a92c44a3e37f163043328c44ee25396d028b40aefb02384d4"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/game_provider.dart",
+      "sha256": "a2b050447b6f9c4fb1d3e5dfeeb506e056c7bccc5d9d6f25696bac92c9684edc"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/profile_provider.dart",
+      "sha256": "e2f60d3bfc985075f9b16910a0821f580027d325feb72cf789f662f439c33579"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/settings_provider.dart",
+      "sha256": "cca154c8e5412afecf2364de07d0c57b98d7242a860bcc34ceb01d3712eba645"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/world_map_provider/helpers.dart",
+      "sha256": "4f867cb463dbbf6dc83e78f578568ed676c679ea958bc6692733b505ff6351ae"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/providers/world_map_provider.dart",
+      "sha256": "13b5359a9ca1c998cc22e4a266cd7e5f022ff9382a1978cc41bee6f2881bc850"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_bot_screen/map_section.dart",
+      "sha256": "8008a1d1a720f1f08785ad0ff1527febd2125d4ab2a5652388221a8fee819222"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_bot_screen/view.dart",
+      "sha256": "26b1696684f389095e10dbdf13819f590c8f2bdf3e90d49429a10dc81fc0a427"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_bot_screen/widgets.dart",
+      "sha256": "b92514cdc96da21c312b52cdb2c298398d8af0b0af800d34788e6819a5ac8f3a"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_bot_screen.dart",
+      "sha256": "4db6f04924fc31da07344e414642e54ab1833199a2edc556759f146b7d326f6b"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen/actions.dart",
+      "sha256": "756ea7191639bb7c4418e489e82fa481f9e582b78d45e10dfaa09bb7fc8a429f"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen/content.dart",
+      "sha256": "9e7e84598a3262d50701cb455c2ab4039fba5e6e40b7d544809138121d9b37b4"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen/create_room_card.dart",
+      "sha256": "8f12754451f138d043097b2e3f1fbfd5085dda096166a02d2dee341dc5639c66"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen/join_room_card.dart",
+      "sha256": "13f1423d6de084673f18a75cb8ef6f742202c3d5b2eec5c87d64480815b5be28"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen/pickers.dart",
+      "sha256": "fb7209022a5325c334b5aaa2d7ccfc05eb6b8a4a95187273c846e27ab24138c0"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen/quick_game_card.dart",
+      "sha256": "4c6d3fec9d017227281571cdf3772d983d976c325d016575809d125d170c761c"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen.dart",
+      "sha256": "5ad8ca71fe7c092536dcf0d49276838ed4ef9973c7036b45a4b2f7d34eb8a6cb"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_game_screen/map_section.dart",
+      "sha256": "e3c8699334f00c126220f1984ddf5de19227d1dcd0d52f9139d1b16a9c206f83"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_game_screen/view.dart",
+      "sha256": "7d4091d63cad2045a02750517f5e45cd5a81ff701c49250d8ea7ba9c5858db35"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_game_screen/widgets.dart",
+      "sha256": "738939f29dd8347f8ca5ca145c9eedd4995bf81d4523ddea2dc636743384725a"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_game_screen.dart",
+      "sha256": "d2f975766a428e0fb4c7fc172f4c1d8b40b46fafa9f28b091e46f925417068cf"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_lobby_screen/widgets.dart",
+      "sha256": "fa3aeb9d7e7dc899e34435e2cf450a127d9550637433347b1f8e0352a77bed44"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_online_lobby_screen.dart",
+      "sha256": "118558f7c2ca36070e3fa20fa07cc4a0cb4a1a9609fafc5b87fa0a414c160526"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_practice_screen/geojson.dart",
+      "sha256": "87a61d0394278c48df8dece5324415e98ff0033766ac4f9c9dcaace592937f6e"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_practice_screen/map_section.dart",
+      "sha256": "c54e83f07bab2c80314cd573b84b16553c57023df75146c71e139685cf8272ff"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_practice_screen/view.dart",
+      "sha256": "232eec913c1fc2b13f9d17d844b7784c02be7a2692ec6e84e14c9cb7d8ad1729"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_practice_screen/widgets.dart",
+      "sha256": "c520ae265a24a7d196d7e15fdcf623b2c878deda3ef6b4b9edc65f405c78ee1f"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/conquest_practice_screen.dart",
+      "sha256": "92718bbb120887ec8b6045484e444d8db32ca97afd25576a48aa0a75e9059420"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen/detail_card_impl.dart",
+      "sha256": "545adaf4ab154fbc7489fc0e12c045129fc7a066a25325c961e485732a45aa14"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen/flag_card_impl.dart",
+      "sha256": "3f0596864e8ddd98e97b5ac98723db330886f8bbaab023baf12123c2664ab69c"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen/location_card_impl.dart",
+      "sha256": "46e47d01e7ee60041c883e3df09fac1f3025b12fa2d115815730d62650c03202"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen/section_card.dart",
+      "sha256": "2f2eeaad565602899623c11b3629db5f10196c9fb1bb957feaa0b59520a82322"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen/view.dart",
+      "sha256": "b7f5a133fa47cf1b63e09054b8f926df47138e7185728101ee0f1de2a1fd415c"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen.dart",
+      "sha256": "4073d8fc3b29d4a5bb8925e6d955aca81881d9f1968f8997924bb3711319eb65"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/dashboard_screen/hero_nav_cards.dart",
+      "sha256": "1762da5c5f6922a64ee05b900279e30099a20db28fa028938954082e15771863"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/dashboard_screen/models.dart",
+      "sha256": "e5504197483328b6b5589d7190ba0100041bd85de06c94fdaaa2effc9f25b698"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/dashboard_screen/streak_recent_cards.dart",
+      "sha256": "ae22ce715d4446b93792c7575cdaac8f9651d89ec3d0cf49ebac98cede35cb7e"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/dashboard_screen.dart",
+      "sha256": "c9c9c96c5b583164b339d010e9e7f732f13d5e4be207cf67edb50db5d1e5c097"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/dictionary_screen/scrollable.dart",
+      "sha256": "4595d52bd2226eb60f3cfb50c732ce3de2a56a5a3d0f8153455899fae1340240"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/dictionary_screen/view.dart",
+      "sha256": "1ea223b6d6dbbe88f1a0b115c002cad27eaaab1452adc81a8b9f1169d42adf81"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/dictionary_screen.dart",
+      "sha256": "5a00ef02020c14ce9709d6a59c1b95cc4731795b4d2ab4193810eed959db4ca9"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_entry_screen/actions.dart",
+      "sha256": "c22814e0aa317157f42b0dce701497e8d679f37b92efbcbf63ea4d4db20c3927"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_entry_screen/content.dart",
+      "sha256": "03cd597ac1f00bb2b50c4468fa1e3195679bc740a223d2503cdd868631cb78eb"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_entry_screen/pickers.dart",
+      "sha256": "ce9bf3ff05c4fb8abb657b8c2cd24475c448ec06bd4425c5e182f48eecf33245"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_entry_screen.dart",
+      "sha256": "975531b929da0371a142bfc3e068c7c8975f8ead7276af2bf9538e5ae2502990"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_game_screen/header_card.dart",
+      "sha256": "78c2931ad8049bc872ce8b975aa4499c09d1bcc48217a598554fdf8456b1e4fc"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_game_screen/info_card.dart",
+      "sha256": "ca166781bfe5d3d875118ab6cbae55833278cdbb729211cb467b824524afe4a4"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_game_screen/question_card.dart",
+      "sha256": "77ec9e450b914576b6a3a753ac5caaa5c0a8d4a7d077bcd02cf9f16440b105fb"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_game_screen/scoreboard_card.dart",
+      "sha256": "e2780b7f791538e2c193c4b4d4853f1330b0ddd7662721d2a9754130f3c91971"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_game_screen.dart",
+      "sha256": "8bd6493e23752cc3ad18367b45b81f29a79640f808c01e3c490e889225565bc3"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/duel_result_screen.dart",
+      "sha256": "e46ae1c6e872c6e48597b8fea355469c58eb09a65d40d86f709615e996578bd9"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/forgot_password_dialog.dart",
+      "sha256": "7bd31efd28753c33ed75b9ce0502c3f9b4e52294729b8326af769d703206e9ce"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/game_screen/answer_list_impl.dart",
+      "sha256": "224f1db82ccd2f5a0d66d5f8770975d5845a7612582d1874e510cac5fcac2bd4"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/game_screen/body_impl.dart",
+      "sha256": "dee8677133b48b57cc0fc1e932e6692d7e3125a66b0eabcc0970d62d1bfbeb10"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/game_screen/flag_question.dart",
+      "sha256": "f8481481177505f381bcbae77e81aa393090baf632f9ea2d4c9b8fc1165a7e8d"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/game_screen/game_over_impl.dart",
+      "sha256": "d8282b015ea2bc9b2811c20d00e7cf33815c24b0713fd481d57cd9c8746d293d"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/game_screen/score_progress_widget.dart",
+      "sha256": "dae7ca81a08b12ccf34a7c01bf41948cf84a8f2cb8fb581c3c092b2ceaee994c"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/game_screen.dart",
+      "sha256": "2735ffb68a83a6c8443d5fc7f4df4f59d49c0c23eb7e2f3623ddf32a5defd1d5"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/home_screen/cards.dart",
+      "sha256": "98d9ccc4e0232be8893fe4ee023f138f5206c587d0fd0f790c30e5c38ddc2ea1"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/home_screen/cards_modes.dart",
+      "sha256": "f717a5c4c9ff811ee93791b63ab2859bce231676023c8850df6d737244e194fe"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/home_screen/category_tile.dart",
+      "sha256": "9f6758dd166e44be338833135a5d9fccd3e9d4ce1b0aca2ab04715519a6b33da"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/home_screen/free_mode_sheet.dart",
+      "sha256": "2116d11f5262c8b63d43e0862d6607a2cb58b2bb0b7c73370afe040d9c335eff"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/home_screen.dart",
+      "sha256": "392471cdd7f4cbb30d8ed609ceb5d1dfa811d1d57af1bc6c4808a75820f5cea0"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/leaderboard_screen/league_widgets.dart",
+      "sha256": "5489dd7727638a6c79d536e0120579ac9db9960443020d0e06ab77166cd84c3a"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/leaderboard_screen/podium_widgets.dart",
+      "sha256": "2297d54d36e89ee2f1a99251f4bca53d67fef44b8c396c276d1b07f9a62ceae2"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/leaderboard_screen/rank_widgets.dart",
+      "sha256": "96f632e799cfb3fad9e73ef0e10c6af060d79485fdf71531385d0bcc4683f2f9"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/leaderboard_screen.dart",
+      "sha256": "11ebd7116a0ec5f580f33182437dcd7d4d53a1881e0f8c994d9a2dbcb5feec39"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/login_screen.dart",
+      "sha256": "a2d932c52611ca778d88add6e42a564ad823da6301275c0be5343131efd1281a"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/main_screen.dart",
+      "sha256": "4f6ef70aac86c88b427095dd33b45013d7d54edc8396b625b8d672b86e39042a"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/mistake_screen/progress_widgets.dart",
+      "sha256": "1790d66a19646bb873dbd6b4c3cc0d7d19bfb1cb317a370aab07c31e82725e2b"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/mistake_screen/widgets.dart",
+      "sha256": "846047c675e7d5812aa21bc5bb67c21a15a98b804cd40625bb74b3fa84930b24"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/mistake_screen.dart",
+      "sha256": "a06c1f4ca13c057f7558d6e20b18770e019ea0dd9a7ad072fc51af6d1ea0ed60"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/multiplayer_history_screen.dart",
+      "sha256": "de53dfb017fe8564fa8b34c96b203945da0744ce29291a3d03c3156cee37eacd"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen/analysis_widgets.dart",
+      "sha256": "e1b7baa4a15fb86d76cb85de44ac28c6284c507dfe3f8ce581b7d07cf77e2870"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen/bottom_sheets.dart",
+      "sha256": "dc8a73c373625f922015db46ce466ddd7e90af998ae2c0649d44048a11438546"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen/content.dart",
+      "sha256": "75ed40601836d04186a5319a689d8a921d672cdb0afd76baddeb1f204be51e9e"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen/league_widgets.dart",
+      "sha256": "d89f19f44c64e9c857ef831e031f6a8d0f0445d3b3ae752344bb1161f931e6f1"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen/logic.dart",
+      "sha256": "0619d97a6836b8555412e651efcf82e89d96e6021825fcc41efde715c26cbcc7"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen/mastery.dart",
+      "sha256": "de202c2677de6f7977e2d53c6dc80c95307c3595767005d4b124dceeccd07045"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen/stats_and_tier.dart",
+      "sha256": "bfc27dc30603955f8c66e19f3f0f12d2dceb08e0bceaff128b70a4a246b00530"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/profile_screen.dart",
+      "sha256": "d63b715e800936ec342c4a3b5931a0cc96c1bd16cec65b788c1d96d5e2f8d8b6"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/register_screen.dart",
+      "sha256": "ea03629757fc1732e9423ac705f284276de4a90e1de3b4eb96f9e47ba10b462b"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/setup_screen/delete_account_dialog.dart",
+      "sha256": "36b980f2802476decc63a30e82564a3bbccacfc47ff5328b48f68ba0255d85bc"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/setup_screen/leaderboard_name_preference.dart",
+      "sha256": "fff7a37378a391180f4d96bf0fcf0224c2631e6cbae2c9a841abe4b587a87066"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/setup_screen.dart",
+      "sha256": "117539263160a8642342f7714ccc85c84eadef747724d429ea80a47d13d6cef5"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/verify_screen.dart",
+      "sha256": "ec0ab49ec344e345b488421b18f4c18494c11fe13e1269ac025c1ba1f691c06d"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/world_map_screen/helpers.dart",
+      "sha256": "e7081d41a953522bf0e3743bda8ae22e671b8b8958c1eff10d0d6333363708a2"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/world_map_screen/widgets.dart",
+      "sha256": "fce2cd95d90f661d625b65fad04c489fd2b85e9b41e0db1f2f1d6a50ab1784f0"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/screens/world_map_screen.dart",
+      "sha256": "615dfd8a98b9047d580c0f0f03bcdb095ef6e6dc201033a93fa0326a44e7a039"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/active_match_store.dart",
+      "sha256": "d0adedd0ca43d54d6264b47965396c712e4eb392968e32a4f872f7c6de8fcf8e"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/api_exception.dart",
+      "sha256": "613d3532e391a5cce285fd6d5ebefa1b7de7a7e47a3314b3bd9724d89e63b133"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/auth_service.dart",
+      "sha256": "e5339fde14b9a15478e08a714509e8ece8fed0507dd1b10285d0c45f2df53a75"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/conquest_api_service.dart",
+      "sha256": "e3935030e2acec948eb016d26d0ca845b531da3367ba2521dbcff6d4df686a15"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/conquest_websocket_service.dart",
+      "sha256": "385ee29dbc6825f602c8640a58f0109171fb5834845ee2e8ec4d07233c8251f9"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/country_catalog_service.dart",
+      "sha256": "9694c8b449803268d1f0241612353a37ead7e5b9659901d0b515aa83daed8903"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/country_detail_service.dart",
+      "sha256": "76f27022580ffb3b30c8b8ea88dd761268f88835a0c8ddc6aeb388fa767ce956"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/country_match_service.dart",
+      "sha256": "e6b51ae934d92a08ad0d968ee87f75a09ac86461d9172a8a3cda713ca5cf8aaf"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/duel_api_service.dart",
+      "sha256": "8b98e604d786f4683144dfb072f29d6bf385e05f742744eaf3b5e3260b455ee8"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/duel_websocket_service.dart",
+      "sha256": "4ac9fa082b60d00ec438a34f987777b1789e99285600308bf1e0d1feda1af130"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/game_service.dart",
+      "sha256": "7020edb9c9bed613e40f146346c0277e146c11e27a0754e7baa39e575413c027"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/google_sign_in_session.dart",
+      "sha256": "4f612cde67138f221a1b89ce2e1f7dc2d5f00f6892cf9153fbe76b10041dd882"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/iso_country_service.dart",
+      "sha256": "0c5c4043afbf8d5cb4d4e03c25a0fb017c2099c45e8b82891ca0bb4e1f11f6d7"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/map_geojson_decoder.dart",
+      "sha256": "844428f29dce6098eb43cff712df5fc844179b6ed4f08db753c1acf7bb4f8000"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/multiplayer_history_service.dart",
+      "sha256": "e2e644eb81dab4ecb5a930ca5a65235e0205f0524a90ba383d115ad2bf078592"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/services/user.service.dart",
+      "sha256": "059df0fb9813be5caaa2d3921c1a0ad0d854fa24d7c1cc6c597480917957982b"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/theme/app_theme.dart",
+      "sha256": "b11bf2d0f4e9c47e4e7b9875bc54618f8285d6526e6d2a3d5edf2adb5ec4852b"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/utils/color_hex_utils.dart",
+      "sha256": "1558c2bc99eccd52a0ab08ce9c65845b0f20a29bbeba5d7e1928830237da4dca"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/utils/error_message_utils.dart",
+      "sha256": "ca5720b1d0288570bc374c8ac72dc17f641676807e75c49e4ffbeea2ded672f7"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/utils/legal_links.dart",
+      "sha256": "e5a15f086498fd02daf2d229a773dd6a8e1fc4db55c7b25c70ae3c9c129c796e"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/utils/page_trasitions.dart",
+      "sha256": "c8da99553bd2382c10d9ecf9159f8886ed23a50a05422c23d5a98bc22adaaeb1"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/answer_button.dart",
+      "sha256": "43acda3a5adf37480b8b0069b12581889d1f5a8faaf309602713466a261a71e2"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/app_avatar.dart",
+      "sha256": "a008460988a38bc05de0259463c72d11f04c945e75169dd9aeba6ab6ac5c3383"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/geo_background.dart",
+      "sha256": "410855e26bb8451191e1f2376caf27632ca160d2c634c9f3d7b181874996f7d2"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/geo_bottom_nav.dart",
+      "sha256": "dbafdfc88c726ba75340a356ce754d45ef5c1fa97b67404aa593902ba122956b"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/geo_top_bar.dart",
+      "sha256": "94a256f3626f262b7cb0cd59541e12f5f1130a906365318957c13642c66ef422"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/glass_card.dart",
+      "sha256": "7c34db5ccc31bc6a06e6a061ec246db4717c73815568a133b9a6587f48860cd9"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/google_button.dart",
+      "sha256": "002de7b901406763708466be029a1e5b4937241e64e26c88b495dd9e07037fd7"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/google_button_stub.dart",
+      "sha256": "f21d08752ea98fa60c1267fb658c7c3e8336ae5ce8f3d06c35ac366a59fe0b4d"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/google_button_web.dart",
+      "sha256": "a6ae1cca2cd513d0f5c0709fd901243ef6e2254a12f5b042bdc8967832cef5db"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/ApiConfig.java",
+      "sha256": "bbca11e9f12a6288c2ebc70bd9d7bb48d4bfc3da9f244baf3a099c0235e56997"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/CorsConfig.java",
+      "sha256": "0d62926dee89c3a2997044ade93de629c1a0c4ac8fb415e91064858c51108e63"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/CorsOriginPatterns.java",
+      "sha256": "3ab36b8a4f1fee9c4adf07e10b08cdaa8980c206966a4fdbef225932dbeaae22"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/JpaDependsOnConfig.java",
+      "sha256": "fb3a7e79648305422f6bf50115d0f5925608550bff1a8803f0eea314a5ab3e72"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/LeagueProperties.java",
+      "sha256": "02b7ce7eff0abdbddb913b80dbe0d7724c10305b48a188768103cbcca9e740f3"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/PostgresCustomAvatarMigration.java",
+      "sha256": "904be1aa3b1ef688a88b177670cc95eaf61cdece90f47467a9b18a9da093c0e2"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/UserAvatarProperties.java",
+      "sha256": "bc231d773c85279daa6516642442507ce2fd451112a63ac76c470f2c1c85878a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/WebSocketConfig.java",
+      "sha256": "771f9f3e821f223d7e3f83ce17659ab1cc48d7f1ecddc8b6c95e11a733301b3c"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/AuthController.java",
+      "sha256": "82ab71898ad5399f91ef29a393ee62ae176fb9abf180a5ec72854a5e1bef32ce"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/ConquestRestController.java",
+      "sha256": "0f5b6904a1515b2e2045d3ff8f4fbcb0d5b2a58966e0d98d79f9c2adc438ad6f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/ConquestWebSocketController.java",
+      "sha256": "ae2442d6c150f2c94b92be7c204b4c126e7ddb3da1e61b15432e9a5c06160b78"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/DuelRestController.java",
+      "sha256": "0fbfdebe0806feb64bec2a270882c8483eb379b4b1f5113e55e86038b07d5620"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/DuelWebSocketController.java",
+      "sha256": "bc77767e807c3656fda53dc5da9a703265aa890fb027d913ab7959f755fa8e53"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/GameController.java",
+      "sha256": "2d4ba5f02ec579fd3dae09423d8751aa3bfde882945360f30d03318a3c034aff"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/MultiplayerHistoryController.java",
+      "sha256": "2026adcb727f415ae75d8c56e9b1fb609f1a9407952d2ccc0fa9408439b57cc4"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/UserController.java",
+      "sha256": "a2078ccb38a1d68b4ea6b3093bd9b860806f89173d6bd1f4bc168ca6376bdb33"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/CreateConquestSessionRequest.java",
+      "sha256": "a56bf3759763116f761f49b3ccd910ead8e9fc5a0c14afcdca6cb8fda3165cfe"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/CreateDuelSessionRequest.java",
+      "sha256": "438e0ddb6529ea2ce4541342e4f1d70cd096fdce62e200aaeaa276ab1eb79f6d"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/GameAnswerRequest.java",
+      "sha256": "b7bd4133efd11acba34ea89f145becb5c472a059d256a94cc805c7ad8027b11c"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/GoogleLoginRequest.java",
+      "sha256": "a99e5e2aebae68a3bfd026dbcdf8ad3ef68a3e0a099ca3548b09948406b0d715"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/JoinConquestSessionRequest.java",
+      "sha256": "60498968b984da552941ec066c559d8af86275f1883cbfd1fea3ca6f3fc0fa0f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/JoinDuelSessionRequest.java",
+      "sha256": "71535f2f595f849cf3be1dc9cd0e05df5efd1b0aeafbb2a9e3e0d2562a4b7a47"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/LeaveDuelSessionRequest.java",
+      "sha256": "d68d0bb3c5c2e3ad26072a5871b617bb6fd5a3f33d811ea563536391bd6bcf3b"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/LoginRequest.java",
+      "sha256": "187a7b13c98c6fb3e77b28d4e41d4be8728e2a429a92a610498e6f39c783bb88"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/NewPasswordRequest.java",
+      "sha256": "092c2a845063584dc39dfd1752005316d347c8661ee8e3e0d09dd9798f2e6be5"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/RegisterRequest.java",
+      "sha256": "2f1b52a7c5f8c59bc1269b69920c759b86bd180e4924f6d148f36ddba82c89f9"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/ResetPasswordRequest.java",
+      "sha256": "2a617968c22bf8d9de195bc8c0073f8908acf1ceaf93547d95684b86a8e24fb8"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/SetConquestReadyRequest.java",
+      "sha256": "cef9102a7ea47b2a9235d08d60dd499a86fb693d1d54f78e08bd0142da95c892"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/StartConquestGameRequest.java",
+      "sha256": "92cfcc133ee837ffe8d63f91378dc67749429f49b0eef89a9587132e7e0a598d"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/SubmitConquestAnswerRequest.java",
+      "sha256": "be729013d6a93fa0a6627ccea3c1548c043cba53844e67b0636bfbc9689f05c8"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/SubmitDuelAnswerRequest.java",
+      "sha256": "86dfbce4399b1dcc892f6e94378d05bea7a6df626f09aede3056515d359baae1"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/UpdateUsernameRequest.java",
+      "sha256": "7c7ede9c0347b305530426b3fbec6145a8d8398973a7e368150ade0ab74e5013"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/request/VerifyCodeRequest.java",
+      "sha256": "1422a548d3af14d36a4ae02fcb9cfefdea70860a312a25d248b0a5b6d2fec705"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/AuthResponse.java",
+      "sha256": "96c63bd3b6293ad582715b0a33a7504431b8089cb4a861548150858debdf8f3c"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/ConquestErrorDto.java",
+      "sha256": "3418dd299102665cef6eea61eb8d055a3979209e2b9458130277548b131e5a5a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/ConquestPlayerDto.java",
+      "sha256": "24bc287a6710ef7b89a537908ec7314361f5f7f0bf74f59c0941ea5fcb11884b"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/ConquestRoundDto.java",
+      "sha256": "c1fd3adeaf3506a1f3ddf83290e2fc10a43b9bab819933f1502cd66db3975968"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/ConquestSessionStateDto.java",
+      "sha256": "bb48c7944d11168d1c41df6e62cb4c1dd4d5a9902fb59f07cd95003ab45477a5"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/CreateConquestSessionResponse.java",
+      "sha256": "32ab31cd0845d09adc4e8fb54ac9d9fc811894c1103139991ddc74f101f05fa4"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/CreateDuelSessionResponse.java",
+      "sha256": "5d8bb77458126d4094ab46b53009f931a7c9d6992d1ccca3cf7b94e47e7fddaa"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/DictionaryResponse.java",
+      "sha256": "0b0dd5ff623fb6b7257ab7eb8ad6508cf6be448c1a441d40c3c8d668c3fc74bc"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/DuelErrorDto.java",
+      "sha256": "eed0929505c7071f18981054ff7325f80af7ecf536399202574b1126f0a8fcec"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/DuelPlayerDto.java",
+      "sha256": "fb6b336d9303603df6be27ef2470d2cb6737da832ab68a25ec6736248217bbaf"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/DuelRoundDto.java",
+      "sha256": "394969ff74572a68ddb650449b1a146e608799a934f1b2025d32fcec5b5e7438"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/DuelSessionStateDto.java",
+      "sha256": "e3dfaa765079f41c5f694ddcedd82ee4de65ac148f31ee49dd6c62e3ffa29967"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/GameStatusResponse.java",
+      "sha256": "d18d5e3e8164fbefd7479a54883b7ae72653693970a98b92a480d0013afb86c3"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/JoinConquestSessionResponse.java",
+      "sha256": "c08376ad3f5a93c8d1578e1e0794adc89826ffe89605f2ab0fb3a5340c5d4caf"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/JoinDuelSessionResponse.java",
+      "sha256": "43c7fa013ca1738c9aa75fa02fa10f6cc301e26ea12aae61f6e687e9d9da7163"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/LeaderboardEntryResponse.java",
+      "sha256": "ca6f8e48086b497b0c48f98c9ff6de5df8c3b92fb77251c12fdd340ca60f1504"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/LeagueLeaderboardEntryResponse.java",
+      "sha256": "1174757be21aec7c480da5b0dc72a85d6626f8a6457e66e43f9136442dec8abf"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/LeagueLeaderboardResponse.java",
+      "sha256": "c602aeb7fe423390b92f3d63eca6102366df547159ba798d10d941a27882ef7b"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/RecentSessionResponse.java",
+      "sha256": "28b481787d3cf6c241c867cf68d6b622de4e0e95b6928848d9700fed0d182c15"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/UserAvatarImageResponse.java",
+      "sha256": "8d3713057d2aefcf7749fe8f5003ef6d6ff269d27ca25c7b3f7065ffa1d78c98"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/dto/response/UserProfileResponse.java",
+      "sha256": "21f1badfc5c702cc57e5166f3356e7e4f6031367cdc39b0e54bad64efa75774f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/DunyaUlkeleriApplication.java",
+      "sha256": "28c09c5ed1bacf2ee5b06bf9c33e157e0dabefd1f694e6efee02124929bc32e2"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/ConquestGameSession.java",
+      "sha256": "abff868f286ca085dfb5b8a65b6f3af0204413325b2e996822aafe0bcf29d11d"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/ConquestGameStatus.java",
+      "sha256": "e118b35b7623ffb72aef8fb098a138a544f738d3a08d191678b5ad8ee8c1032b"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/ConquestPlayer.java",
+      "sha256": "5fc2c8e81d9d1808f167a461ebb9a20152feec5b51dc9f41ddbfbe464a218b39"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/ConquestPlayerType.java",
+      "sha256": "7e12f0f4fc21b24c1fadaafe674b879f004c72cbf547b77ec7facdbed8d5e391"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/ConquestRound.java",
+      "sha256": "52d94a15a50a67c57dc21efe9de2a521d3098de08c728ef5a9fb9452cfc7cf99"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/DuelGameSession.java",
+      "sha256": "f56372699ae5956ba3ae7414eef26b65e756f10567130a12926cdde297ccecba"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/DuelGameStatus.java",
+      "sha256": "734767fe37af69f709b5bec06f999cd33fa180161531538e82ed663c64eb796f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/DuelPlayer.java",
+      "sha256": "86f97dafe4f514e84099f22c6526d9bb2cc9ae301625a34d89cd6f5ef16637f8"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/DuelRound.java",
+      "sha256": "c0acf0b72f14021d246bc331f343ef3f9fff9fc196f905d575e19ca230d0c7e5"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/GameSession.java",
+      "sha256": "6319f8dce15282c3a904de936d8383cad2a3370349f75262bbc40920ae569c3c"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/PlayableCountryMeta.java",
+      "sha256": "f3f4203d05dbcc0337c19a81aaa3a650c25ee9f16c9ac3568282dc988d0c0c42"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/Question.java",
+      "sha256": "c35809137eab0ea82f70b6162e633bea0acaaddb304e3f961998618b8ad09805"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/User.java",
+      "sha256": "55f2b3ceebf3ad114e670c36e1b54f0b4221a69dfb3f5e7bcd685c9f343e6834"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/mapper/ConquestSessionStateMapper.java",
+      "sha256": "0eab33b7c5c3083e8542abac0c7e251f1a1226c0ebb6ecbbe513ec646b56fdf2"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/mapper/DuelSessionStateMapper.java",
+      "sha256": "e9008218c6c90d919c735f3a5f3e78e1016a777f7fa12ff54f03e5ecf61d9d34"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/mapper/impl/ConquestSessionStateMapperImpl.java",
+      "sha256": "6d558342b5936e5f9c6f7a4996fce55c2980ad0e9d68508d7822651446050b8f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/mapper/impl/DuelSessionStateMapperImpl.java",
+      "sha256": "42c67606d4242d94af689e9bd40dbea4b5bdcbe4b2dec627dc5a0ab26699905a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/ConquestPlayableCountryRepository.java",
+      "sha256": "5fd085d0b27fcb09e388ebdb0a2403c08fcf61a5282c24b4218ff85bd4242a0a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/ConquestQuickMatchQueue.java",
+      "sha256": "ddc769e9b2a3a9bec2d6e4312724caca6a0f889fa59cb62964d9dc1286df6303"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/ConquestSessionStore.java",
+      "sha256": "9e83e43ad28c7a30de9767a1d5509492461ac391e9db5ff565d584d5c3ebca85"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/DbConquestPlayableCountryRepository.java",
+      "sha256": "503dc03d45ba48d86a420a75c94fedd3fd758fd62370ceb8f468f19f1b83d5db"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/DuelQuickMatchQueue.java",
+      "sha256": "b9af60111d32f825266b92445cbd4459b25842c4e53bfd9997b3c3e90326ab08"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/DuelSessionStore.java",
+      "sha256": "26a1de7c89c42327230a08ffdd7ee68cd658298ba341c70bde837aa84348796c"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/FallbackConquestPlayableCountryRepository.java",
+      "sha256": "25f0e70c371225181b2fd51dcc84b5adbcf1cb2f5bb40d7bae618ea94e9baebe"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/GameSessionRepository.java",
+      "sha256": "10fd1bdab047fce993ec77e4f2b9aaafff518991581e63e645992042874f031c"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/InMemoryConquestQuickMatchQueue.java",
+      "sha256": "271a4eae9bf8553bc940f5e0fc59e6c19ec670bd0dbe3e9a3a1c7ad50217ffa7"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/InMemoryConquestSessionStore.java",
+      "sha256": "baf5c5ee0fd2c00e3bd9c3bd57128bfa13ead73db5149f50cfb939f36d33af07"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/InMemoryDuelQuickMatchQueue.java",
+      "sha256": "c3de4c47447b68add8461b75e5385f3e07f51467cb08edec78ba0ca83e3eeb41"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/InMemoryDuelSessionStore.java",
+      "sha256": "b3d1853da02c3027794060db36cf92d61a30e3ea97412f670c95dca82b9babfe"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/JdbcConquestSessionStore.java",
+      "sha256": "b542a112f907a567f55ce43214eb805990b8783e5a394326a31b2e536cfad671"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/JdbcDuelSessionStore.java",
+      "sha256": "5e02eb19c74c789f9c8911452c20cb296554f7961a8003bfce34a3bc5414e097"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/persistence/ConquestSessionPersistence.java",
+      "sha256": "13d3bf87aff686a16a06cc630fa52a4d7be4d030c9b2c95440bcb654d7883753"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/persistence/DuelSessionPersistence.java",
+      "sha256": "430afe051b42dcfdd239ba457781cfce40db058220eaf23c76c8d8edb3d3a8f3"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/persistence/MultiplayerJdbcSupport.java",
+      "sha256": "05dc8c87b8d2b78b529c0c57bad819ce4ea3ffaccd4246e3422a5f44266cab14"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/QuestionRepository.java",
+      "sha256": "b68cb1465a8e11cf16050b1cf9b91ed8e0cdcf44d40389db03d54bcbfae5572e"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/UserRepository.java",
+      "sha256": "e7b98d58c12d61cf38d519880aed546ee6ccd89df41b177609b94f4aae737a9a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/CodeGenerator.java",
+      "sha256": "096f80884f782d128881434ec02ca7cb31eaf657557ba3b9f04008ba075cf21e"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/JwtAuthenticationFilter.java",
+      "sha256": "d18d975456906a439e86bb0147d3f593874528588d6b2efd2c7e5c47b4c41e24"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/JwtUtil.java",
+      "sha256": "d679e0f442f9e2ee1623ef63e361600bd8e30ee3d6cef180f54fab8a8893f879"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/LegacyClientSupport.java",
+      "sha256": "6e3a5d955d940805c0e36a4e0327eb52258aff4e66f8bc174c8fc77e65d6e152"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/RateLimitingFilter.java",
+      "sha256": "0669cbc1e5d20ccdbcf30fc02e2febf7d1c46b7e204d591e363df1b5870e6583"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/RoomAccessService.java",
+      "sha256": "eecdb350bc0d885d2fbb4dbf608db6ace37ab014c5d39cc1acc9eda5bd8318db"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/RoomPermission.java",
+      "sha256": "00214199c9e94f167a1707a5c68e62b06679f1069f75222d08725b9e8a765edd"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/RoomRole.java",
+      "sha256": "5a5d11418b22cf0e9db8a503a34205d21a272d0e961823d26a66fe40fb1537ed"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/SecurityConfig.java",
+      "sha256": "135a7c85e52b0a9a4301b20af3eb7870cf15187b10fcb5dfb8b318346a568dd1"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/StompSessionAuthInterceptor.java",
+      "sha256": "9539fd804cbbff48531f9d6064d4ad626de8ae2fa8c1c6c057d51af667fccecd"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/AnswerScoreCalculator.java",
+      "sha256": "d0ca0d4b6988ccea561987beafdc8ca221100cd42a7e7f3083e56e0f153fa6f8"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/AuthService.java",
+      "sha256": "8ac484bc1dc9e8894b8c871f1ed09e7ae8a3ba792eb7091dfb0761d13c985873"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/ConquestGameService.java",
+      "sha256": "b3954bae6fec25a9455857e21c3c4379f3ceba987927c61e38ef6c218953e854"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/ConquestRoomCodeGenerator.java",
+      "sha256": "1b7d97f91ec8ee435884b891638462ea84b93c57cd4988b4cb022e10758a5b59"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/ConquestRoundService.java",
+      "sha256": "b93e1dbb48b628adf6fa6471a0418afbd5406ae05860fddc3b1a1038d757a514"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/DictionaryQueryService.java",
+      "sha256": "5c06e3d41319337c23feab52d8f4176ce2a4958efb6090868b8f9c01f5681d4a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/DuelGameService.java",
+      "sha256": "ffe7210c9e073b82484311b6d3982995deb75039896501668568ec1c580f62fd"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/EmailService.java",
+      "sha256": "61a6103956e15c1d3568c7aeeeba4e380e3115bdbb73d1c7ba00389184ecc276"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/GameService.java",
+      "sha256": "bb7260bba8e13b5889ed6d6c0350408d00ec33261f7fda8e158faae246c1e719"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/AuthServiceImpl.java",
+      "sha256": "b79f348347591f9704c5f12dd2479563273492026d82ca1c20168edd847bba26"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestAnswerService.java",
+      "sha256": "625c717ce5ea298a7c6d258b75255de39f3071c9db826bd4a519ce6736f8f7b6"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestGameServiceImpl.java",
+      "sha256": "e00a49bb3a434f1a32d92b31de76ff7f7853e1e5c3f493f97fc2403cdd3e4185"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestJoinService.java",
+      "sha256": "a336fb5f22c3c753dd8f6ddc314266b3cf5bacc9ab8026fcc48ab9cebac62b3a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestLeagueAwarder.java",
+      "sha256": "16af8270aaa4f5edfc01d910625a29e928c4d89243399d43688d61b5b569ec49"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestPauseService.java",
+      "sha256": "95a70d41317700f8a9ad4a86adc2e5aac43100777e12ac2eee7fd69b0947d53a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestPlayerColors.java",
+      "sha256": "6ced06c24820a522a1499512076b443c3de17ffcf9d97e2a58461ab3fc3a3050"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestPlayerPresenceService.java",
+      "sha256": "5059e77a8471dd5f50f69ba1d52eb768cfcff28452b330ef2f4f70a0a6fab631"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestQuickMatchService.java",
+      "sha256": "0ee60b49fd66b8ea96d2982ea71e9fa3cc4dc368b128e7761a66458640c023cc"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestRoomCodeAllocator.java",
+      "sha256": "bb8e2032a125368e3844b9ab344822eb67e336d70bb055026a51373d34ec3851"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestRoundScheduler.java",
+      "sha256": "12bb50bae516f84a7e33aca291578fbdac1f59c478bb8254e044a5511f8ba530"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestRoundServiceImpl.java",
+      "sha256": "3d99616ed58d64c558a739be21f87598e8517a5ea10ce59e6d9be02815c39ebd"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestSessionCreationService.java",
+      "sha256": "b2218679f4bffdebb8b95f64dc36e6f4aa876f55cd97930f5f1e0133cad95797"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestSessionQueryService.java",
+      "sha256": "6908c3d10755778c6bb39e9695553bc5690755c5cadabe5f4cf524c08b2f28b8"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestStartGameService.java",
+      "sha256": "81cb2d4c2571c5aa527886ea7688671554b2f3ee58d4c265a0cc432afb95800e"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DailyChallengeService.java",
+      "sha256": "292d77f6d4f0c77f5f2499c3795fc5604aefed69f4f71dde01129fc608881c44"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DictionaryQueryServiceImpl.java",
+      "sha256": "7f38ef4cb355eca1b4e2cdf7a4eb659069cf75f7a53daa75214a55b85a8a4388"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelAnswerService.java",
+      "sha256": "fc553083c7e11db4b4b189460954f39149b343bb9d1eebb8eb5e24416488be31"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelBotAnswerGenerator.java",
+      "sha256": "c529bb17129ca64d5360993417641f59fde553d7753bf77e02ab24ca6aa92bce"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelGameServiceImpl.java",
+      "sha256": "d4165c6586d3f10890ecb1f4c0dd379e667f5b4f628088f6483e9ebcb813609b"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelJoinService.java",
+      "sha256": "5965027815e41f0fcd9264f258f0c2aa6cc1a003e0802b5f44251c53f6ea4559"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelLeagueAwarder.java",
+      "sha256": "090f71e841f14bb759d6d2f1a28d0bba381fac30872db357e7b25be274c7567b"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelPlayerPresenceService.java",
+      "sha256": "b2b982fad399cf955206e2bccae593103fa31bd9da26f7d51f0a7f8686508e4e"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelQuickMatchService.java",
+      "sha256": "51ca90c3d159381851d4bfb1e3378dda7df7731ca3c81b968fe55713af7222cc"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelRoomCodeAllocator.java",
+      "sha256": "4d7c310273e53843a0f59514209340327cbbed8464e128b80b0fa994d55ee952"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelRoundScheduler.java",
+      "sha256": "96230c3cf0a18c27e1b3a75c6fc502da3b3cbcf13940b2496faad3eeeae0a0c5"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelRoundSchedulerSupport.java",
+      "sha256": "746aeecba28b0c17715ed6105e4666ea594b5c2d3381bdfc48b3fd0ecea39a9f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelRoundService.java",
+      "sha256": "19d9bcc53a11d5d062cb71e097c5c047f10180b3020ffa40af8099dcdcc07b2a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelSessionCreationService.java",
+      "sha256": "703f7da4f1de06f0fe4787ba5ae2435a7bef29deb2ea88711a1b9e61183c5bf4"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelSessionQueryService.java",
+      "sha256": "35466b84565aecb7640f68c7badd2ac1ab07235fc699ea7cc8e530426f6f320a"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelVsBotSessionService.java",
+      "sha256": "010248fbfa6f3500e543e4e125b73ad9399c532af9ddf630680b86bf99886e61"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/EmailServiceImpl.java",
+      "sha256": "038e45b4a6af96577f575ad6b74e266401883e47834238f4afb364d2881f945c"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameAnswerService.java",
+      "sha256": "c4ce9d92206fdc855b44eba8fcbc373869afcb24183a4a00f85bb4438bd7d99e"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameQuestionService.java",
+      "sha256": "c94245e03df015eac4a6515c1057a71a2000656c10179661ea6bf521481a5098"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameServiceImpl.java",
+      "sha256": "27cfaa207d9dda84f368104a53959a8028d176f4f0e079c0b5357753385ce964"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameSessionCleanupService.java",
+      "sha256": "55fdaba4bedc8586b87b208a4d6385e5bc9327026da03bb74fc2dd60cfd13a35"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameSessionFinalizer.java",
+      "sha256": "e53bb93e81935898f1fbe8c7ab55473a9922bcf4f88b13675881e72e715813de"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameStatusResponseBuilder.java",
+      "sha256": "61c3a5749b89c75110f25d5f7a4f5d0f8328488fd2f5b26e157d68b1a0db7cb4"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GoogleAuthService.java",
+      "sha256": "e7737a6168ca8e0009abcb299af3a423ab6bb832f56dd190eb5019178d27af60"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GoogleTokenVerifier.java",
+      "sha256": "61d82b20c8dab961ff453a7800c2268c280ea7aeb7a24004e3ce99fd0b6a8fa7"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GuestAccountCleanupService.java",
+      "sha256": "67c6b27151003f6aee7cef576b88f31a74192f95bccdd8e0e583e5daeb1cc9c9"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/LeaderboardServiceImpl.java",
+      "sha256": "7dd6aeefa0f03ba62624371861d9bb6b4ebbd2609da8902a6db6bc328a3dd5f8"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/LeagueServiceImpl.java",
+      "sha256": "93cb2187c25ed51921a7f632112b1da9cd96fee293e1ad7aa27c9cff740975f5"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/MultiplayerHistoryService.java",
+      "sha256": "a969a1fbba5de8d4e44507ec47ce53e0c82cc583292bb554c0cb48a8db14421d"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/MultiplayerRecoveryService.java",
+      "sha256": "7b6e5214c41a0fde543d9802f4aca3a270d0e42062e3e8d4394fe195c130e875"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/PublicPlayerIdentity.java",
+      "sha256": "e0387a8c43176e43a4b7ea3ae9d00c15752074649afa721442b52c04e899b1d3"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/RandomConquestRoomCodeGenerator.java",
+      "sha256": "3089288c8d763c31811366b9e2156494af73cb5f6bac46e1d86e0960aa443e55"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/SocialAccessService.java",
+      "sha256": "86c5bf7d22047d599055e8ae8212bf549363cc87b9e8d1683fc36dce5ea5f204"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/TimeBasedAnswerScoreCalculator.java",
+      "sha256": "4ba2130b7ca5590c79960c79563379613052c917a78934e1f10ebf1ce90b5392"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeServiceImpl.java",
+      "sha256": "ec2b4fd2d05d278e76ffc85c6e26fb2341184bae4db6a1b80887adb8b12f628f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserProfileQueryServiceImpl.java",
+      "sha256": "adb5c5c84c3fb532b01b1ead1c071cde268f403210e1a4e8432db8a1b20999e6"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserServiceImpl.java",
+      "sha256": "d54bba04d58955fea79ec7c341879cca118cfa5410a0a32d9823648af8f7a12f"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/LeaderboardService.java",
+      "sha256": "d31385628416c8bd9bb5ac028adffa13d7027bc0658879b6f125cc6d000f1e45"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/LeagueService.java",
+      "sha256": "3909cb11ef7f73e7cc2948ad65793ba20a03ab938f8cbb9c51d005b606f7beee"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/UserCodeService.java",
+      "sha256": "53f5f40d87b286e2ba77a404805cadc7dd0592aecd3b3a83b5d58a705cfbdac9"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/UserProfileQueryService.java",
+      "sha256": "a74d3f9b272f471dce8e1f72cdde7dac7246f0d22a3f857e760c0f0b94fb21ad"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/UserService.java",
+      "sha256": "4a098ba32f789b4fcc18c068af8945c97f6d7e5b9978633a240641cbe65667ef"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/util/exception/ApiErrorResponse.java",
+      "sha256": "703acfe70b92c343ddf8ed7c47b5163aa54059967f599ba004bdc68ae0d0b525"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/util/exception/AppException.java",
+      "sha256": "680075cdedc6fb3693d4bcf816eb8c1c91b5507b2d6aefd83a9be4fa335693d3"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/util/exception/GlobalExceptionHandler.java",
+      "sha256": "8072a323df292c3cc15f6dbb3b3c2e89349bc263f5ca9fe235daddaa810b7a05"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/util/league/LeagueSeason.java",
+      "sha256": "8945421c60a72d393b667cbb6645c5f1f42b0bf37a86f564f7cd600e3c643058"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/util/league/LeagueTier.java",
+      "sha256": "a62cd7e4a33e49dd2af11cf049f762e3fe06c24345e9c56dd01e9203ecd96f63"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/util/league/TrophyDeltaCalculator.java",
+      "sha256": "25e43db67f0d7af3b93fde2fe7fa49c9997699527721c1e04292e9f76c739899"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/application.properties",
+      "sha256": "2eafc7e4bf004f6c0be2fae63f93ee696e74676a04cf20e00439b72d63584f2b"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/db/migration/common/V1__users_bootstrap.sql",
+      "sha256": "a2e7a390eb25a95070f196ac0011d6c668b26a8de8342ab2e4f513709c0f8637"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/db/migration/common/V3__multiplayer_sessions.sql",
+      "sha256": "72ec43946a2596c1d0fc5a481f043c67030192c9d6811629773f8d83d5c1917d"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/db/migration/common/V4__independent_password_reset_lifecycle.sql",
+      "sha256": "f70a21d785fcc30ab0bec6afa4f5f5584c45b6abbe37197513f64d797dba7b41"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/db/migration/postgresql/V2__question_seed.sql",
+      "sha256": "f9345ca42f3bd80c8536043906a23e02709b0fb6b53ec958c1126110f6b939f6"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/iso/dictionary_tr.json",
+      "sha256": "751bc1000505234e62cb32ba70b0a392bafc9104d622c465f3b68c86e81ec4e6"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/iso/i18n_iso_countries_codes.json",
+      "sha256": "736d7666e943e0bca25c518e3903e2b328ce54b94662553a6472c379dbfb50aa"
+    },
+    {
+      "path": "DunyaUlkeleri/src/main/resources/iso/i18n_iso_countries_tr.json",
+      "sha256": "b46d01f8bb6c215f962cebe3fd17e04cc89e54d1c9b0871ada7d6f2c33ff164d"
+    }
+  ],
+  "fingerprint_format": "sha256-lf"
+}

@@ -26,9 +26,14 @@ class WebResourceSecurityTest {
 
     @Test
     void webResourcesAreAvailableBeforeLogin() throws Exception {
-        for (String resource : new String[]{"index.html", "app.css", "api.js", "app.js"}) {
-            mvc.perform(get("/web/" + resource)).andExpect(status().isOk());
-        }
+        String html = mvc.perform(get("/web/index.html")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        var matcher = java.util.regex.Pattern.compile(
+                "(?:src|href)=\"(/web/assets/[^\"]+\\.(?:js|css))\"").matcher(html);
+        var assets = new java.util.HashSet<String>();
+        while (matcher.find()) assets.add(matcher.group(1));
+        org.junit.jupiter.api.Assertions.assertEquals(2, assets.size(), "Built JS and CSS must be linked");
+        for (String resource : assets) mvc.perform(get(resource)).andExpect(status().isOk());
     }
 
     @Test

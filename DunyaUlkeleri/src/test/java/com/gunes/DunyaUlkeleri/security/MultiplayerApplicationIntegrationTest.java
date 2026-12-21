@@ -24,7 +24,7 @@ import com.gunes.DunyaUlkeleri.repository.UserRepository;
 
 @Tag("integration")
 @SpringBootTest(properties = {
-    "spring.flyway.enabled=true", "spring.flyway.target=3",
+    "spring.flyway.enabled=true", "spring.flyway.target=4",
     "spring.jpa.hibernate.ddl-auto=update", "app.multiplayer.persistence.enabled=true",
     "spring.datasource.url=jdbc:h2:mem:multiplayer_application;MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
     "jwt.secret=12345678901234567890123456789012"

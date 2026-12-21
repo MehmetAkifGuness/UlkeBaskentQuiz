@@ -34,9 +34,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
 
-    // 🚨 YENİ EKLENDİ: Scheduler'ın (Temizlikçinin) misafirleri bulabilmesi için
-    List<User> findByIsGuestTrue();
-
     List<User> findByIsGuestTrueAndCreationDateBeforeAndIdGreaterThanOrderByIdAsc(
             LocalDateTime cutoff, long lastId, Pageable pageable);
 

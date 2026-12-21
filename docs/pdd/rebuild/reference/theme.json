@@ -1,0 +1,36 @@
+{
+  "colors": {
+    "primaryBlue": "0xFF38BDF8",
+    "primaryBlueHover": "0xFF0EA5E9",
+    "lightBlueHover": "0xFF7DD3FC",
+    "actionBlue": "0xFF1E40AF",
+    "brown": "0xFFD97706",
+    "yellow": "0xFFFBBF24",
+    "white": "0xFFFFFFFF",
+    "background": "0xFF0B1220",
+    "background2": "0xFF030712",
+    "surface": "0xFF111B2D",
+    "surface2": "0xFF0F172A",
+    "textDark": "0xFFE6F1FF",
+    "textMuted": "0xFF94A3B8",
+    "successGreen": "0xFF34D399",
+    "errorRed": "0xFFF87171",
+    "borderLight": "0x26FFFFFF",
+    "borderBlueish": "0x3348D2FF"
+  },
+  "material": 3,
+  "font": "ThemeData.dark varsayılan Material tipografisi; harici font yok",
+  "cards_radius": 18,
+  "inputs_buttons_radius": 16,
+  "background": "sol üstten sağ alta background/background2; mavi/yeşil yumuşak dairesel ışık katmanları",
+  "navigation": [
+    "Anasayfa",
+    "Oyun",
+    "Harita",
+    "Sıralama",
+    "Profil"
+  ],
+  "score_animation_ms": 800,
+  "question_animation_ms": 500,
+  "round_transition_ms": 900
+}

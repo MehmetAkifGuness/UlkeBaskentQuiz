@@ -1,90 +1,22 @@
 # Dünya Pusulası
 
-Ülkeler ve başkentler için Flutter istemcisi ve Java 21 / Spring Boot API'si.
-Uygulamada alıştırma, düello ve çevrim içi dünya fethi modları bulunur.
+Coğrafya öğrenme ve yarışma uygulaması. Flutter mobil ve HTML/CSS/TypeScript web istemcileri aynı Java 21 / Spring Boot / PostgreSQL backend'ini kullanır.
 
-İki dersin kapsamı: [kriter analizi](docs/pdd/10-dual-assignment-audit.md),
-[uygulama ilerlemesi](docs/pdd/13-execution-log.md). Aynı Java backend'in
-`/web/` adresinde giriş, ülke arama/detay, oyun ve profil için tarayıcı istemcisi
-bulunur. Mevcut doğrulanmış hesapla giriş yapılır; token yalnız sayfanın
-belleğinde tutulur. Sayfa yenilendiğinde tekrar giriş gerekir.
+| Dizin | Sorumluluk |
+| --- | --- |
+| [DunyaUlkeleri](DunyaUlkeleri/README.md) | API, iş kuralları, veritabanı; backend ve web için tüm testler |
+| [dunya_ulkeleri_flutter](dunya_ulkeleri_flutter/README.md) | Flutter mobil uygulaması ve cihaz varlıkları |
+| [dunya_ulkeleri_web](dunya_ulkeleri_web/README.md) | TypeScript tarayıcı istemcisi |
+| [deploy](deploy/.env.example) | Docker Compose, Caddy ve sunucu dağıtımı |
+| [docs/pdd](docs/pdd/README.md) | Yalnız Flutter ve Java backend geliştirme promptları |
+| [docs/testing](docs/testing/README.md) | Backend/web test komutları ve kabul kayıtları |
+| [docs/architecture](docs/architecture/07-technical-architecture.md) | Veri modeli, yetki ve mimari belgeleri |
+| docs/requirements, docs/history, docs/notes, docs/reviews | Ödev metinleri, geçmiş kayıtlar, özgün notlar ve incelemeler |
 
-## Yerel doğrulama
+Java 21, Node 24 ve Flutter gerekir. Kurulum için modül README dosyalarını kullan. Backend çalıştığında web adresi `http://localhost:8081/web/` olur. Maven web'i derler ve JAR'a ekler.
 
-Backend testleri H2 test profiliyle çalışır:
+Tüm test kaynakları `DunyaUlkeleri/src/test` altındadır; Flutter ve web paketleri test kaynağı içermez. Testler backend API'sini ve gerçek web davranışını kapsar. CI test kapılarından sonra dağıtım yapar.
 
-```sh
-cd DunyaUlkeleri
-./mvnw test
-```
+PDD tek bir 17 adımlık dizidir: Flutter ve Java backend'in oluşturulmasını anlatır. Web, test otomasyonu ve dağıtım promptları içermez. Ayrı bir AI oturumunda yeniden üretim henüz doğrulanmamıştır.
 
-Windows'ta `./mvnw` yerine `.\mvnw.cmd` kullanın. Flutter ve harita veri testleri:
-
-```sh
-cd dunya_ulkeleri_flutter
-flutter pub get
-flutter analyze
-flutter test
-python -m unittest discover -s tools -p 'test_*.py'
-```
-
-Ülke işaretleyicilerini yeniden üretmek için `dart run tools/generate_country_catalog.dart`
-komutunu çalıştırın. `test_country_catalog_locations.py`, üretilen işaretleyicilerin
-haritada çizilen ülkelerin içinde kaldığını doğrular. Aynı komutlar `.github/workflows/ci.yml`
-üzerinden de çalışır.
-
-## Sunucu
-
-`deploy/compose.yaml` PostgreSQL, backend ve Caddy'yi çalıştırır. Gizli değerler
-`deploy/.env` dosyasından okunur; bu dosya Git tarafından yok sayılır.
-`deploy/.env.example` gerekli değişkenleri gösterir. PostgreSQL ve Caddy verileri
-kalıcı Docker volume'larında tutulur.
-
-Oracle IP kurulumunda Caddy, eski istemciler için HTTP'yi açık tutarken yeni
-istemcilere HTTPS sunar. Let’s Encrypt IP sertifikası kısa sürelidir ve Caddy
-tarafından otomatik yenilenir. Eski WebSocket istemcileri için geçici destek
-15 Aralık 2026 00.00 Türkiye saatinde sona erer.
-
-`main` dalına gönderilen commit için GitHub Actions önce backend ve Flutter
-kontrollerini çalıştırır. İkisi de geçerse `production` ortamındaki dağıtım işi,
-kısıtlı SSH anahtarıyla sunucuda `deploy/server-deploy.sh` betiğini çalıştırır.
-Betik yalnızca güncel `main` commit'ini kabul eder, PostgreSQL yedeği alır,
-backend imajını yeniden oluşturur ve API sağlık kontrolü başarısız olursa önceki
-imaja döner. Sunucudaki `/home/ubuntu/dunya-ulkeleri-release/deploy/.env` Git
-dışında tutulur. Gerekli GitHub sırrı `DEPLOY_SSH_KEY` olarak tanımlıdır.
-Mobil uygulama sürümü bu dağıtımdan etkilenmez; APK/AAB ayrıca yayımlanır.
-
-Yeni iki ödev çalışma dalında CI sırası Unit → Integration → Selenium E2E →
-gerçek yerel LLM Agent → Deploy olarak tanımlıdır; Flutter kontrolleri ek
-zorunlu kapıdır. Bu yeni zincirin canlı GitHub kabulü henüz yapılmadı.
-Yeni sürüm sağlık kontrolü API'nin 401 ve web istemcisinin 200 dönmesini ister;
-eski API sürümüne rollback kontrolü web arayüzünü şart koşmaz.
-Komutlar, test DB ortam değişkenleri ve raporlar:
-[test stratejisi](docs/pdd/11-test-strategy.md),
-[LLM ajanı](docs/pdd/12-ai-agent-contract.md).
-
-## Mobil sürüm
-
-Flutter API adresi `dunya_ulkeleri_flutter/.env` içindedir. Üretim adresi HTTPS
-olmalıdır. Android'in ana manifesti açık metin bağlantıyı kapatır; debug manifesti
-yerel geliştirme için buna izin verir.
-
-Android paket kimliği `com.gunes.dunyapusulasi` ve release APK ayrı bir kalıcı
-anahtarla imzalanır. `android/key.properties` ile keystore dosyası Git dışında
-tutulur; ikisinin de güvenli yedeği APK dağıtımından önce alınmalıdır.
-iOS sürümü için macOS/Xcode ve gerçek cihaz doğrulaması gerekir.
-
-## Google Play hazırlığı
-
-Android App Bundle üretimi: `cd dunya_ulkeleri_flutter && flutter build appbundle --release`.
-Çıktı `build/app/outputs/bundle/release/app-release.aab` konumundadır. Paket
-kimliği `com.gunes.dunyapusulasi`, hedef API 36'dır. Play App Signing kurulurken
-mevcut yükleme anahtarının yedeği ve sertifika parmak izi korunmalıdır.
-
-Gizlilik politikası `https://89.168.24.228/privacy`, uygulama dışı hesap silme
-sayfası `https://89.168.24.228/account-deletion` adresinde Caddy üzerinden
-sunulur. Güncel yayın denetimi ve açık kalan Play Console işleri
-`docs/play-store-readiness.md` ile `docs/play-store-listing-tr.md` içindedir.
-Çocuklar dahil hedef kitle seçildiğinden, yaşa uygun veri işleme ve Play Families
-koşulları doğrulanmadan AAB Play'e gönderilmemelidir. Açık konular
-`docs/play-store-readiness.md` içindedir.
+[Dosya yerleşimi](docs/project-structure.md), [her dosyanın amacı](docs/project-file-guide.md), [test rehberi](docs/testing/README.md), [güvenlik incelemesi](docs/reviews/2026-12-21-senior-audit.md).

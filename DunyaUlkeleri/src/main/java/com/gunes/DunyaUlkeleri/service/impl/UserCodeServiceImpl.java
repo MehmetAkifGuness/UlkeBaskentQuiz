@@ -35,30 +35,42 @@ public class UserCodeServiceImpl implements UserCodeService {
     public String issueResetCode(User user) {
         final String code = generateCode();
         user.setResetCode(code);
-        user.setCodeGenerationTime(LocalDateTime.now());
-        user.setFailedAttemptCount(0);
+        user.setResetCodeGenerationTime(LocalDateTime.now());
+        user.setResetFailedAttemptCount(0);
         return code;
     }
 
     @Override
-    public void validateActiveCode(User user) {
+    public void validateVerificationCode(User user) {
+        requireUser(user);
+        validateCode(user.getVerificationCode(), user.getCodeGenerationTime(), user.getFailedAttemptCount());
+    }
+
+    @Override
+    public void validateResetCode(User user) {
+        requireUser(user);
+        validateCode(user.getResetCode(), user.getResetCodeGenerationTime(), user.getResetFailedAttemptCount());
+    }
+
+    private static void requireUser(User user) {
         if (user == null) {
             throw AppException.badRequest(
                     "USER_REQUIRED",
                     "Kullanıcı bilgisi zorunludur."
             );
         }
+    }
 
-        final LocalDateTime generatedAt = user.getCodeGenerationTime();
-        if (generatedAt != null
-                && generatedAt.plusMinutes(EXPIRY_MINUTES).isBefore(LocalDateTime.now())) {
+    private static void validateCode(String code, LocalDateTime generatedAt, int failedAttempts) {
+        if (code == null || code.isBlank() || generatedAt == null
+                || !generatedAt.plusMinutes(EXPIRY_MINUTES).isAfter(LocalDateTime.now())) {
             throw AppException.badRequest(
                     "CODE_EXPIRED",
                     "Doğrulama kodunun süresi dolmuş (10 dakika). Lütfen yeni bir kod isteyin."
             );
         }
 
-        if (user.getFailedAttemptCount() >= MAX_ATTEMPTS) {
+        if (failedAttempts >= MAX_ATTEMPTS) {
             throw AppException.tooManyRequests(
                     "TOO_MANY_ATTEMPTS",
                     "Çok fazla yanlış deneme yapıldı. Lütfen yeni bir kod isteyin."
@@ -67,9 +79,15 @@ public class UserCodeServiceImpl implements UserCodeService {
     }
 
     @Override
-    public void recordFailedAttempt(User user) {
+    public void recordVerificationFailure(User user) {
         if (user == null) return;
         user.setFailedAttemptCount(user.getFailedAttemptCount() + 1);
+    }
+
+    @Override
+    public void recordResetFailure(User user) {
+        if (user == null) return;
+        user.setResetFailedAttemptCount(user.getResetFailedAttemptCount() + 1);
     }
 
     @Override
@@ -84,8 +102,8 @@ public class UserCodeServiceImpl implements UserCodeService {
     public void clearResetCode(User user) {
         if (user == null) return;
         user.setResetCode(null);
-        user.setCodeGenerationTime(null);
-        user.setFailedAttemptCount(0);
+        user.setResetCodeGenerationTime(null);
+        user.setResetFailedAttemptCount(0);
     }
 
     private static String generateCode() {

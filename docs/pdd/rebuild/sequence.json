@@ -1,0 +1,356 @@
+[
+  {
+    "id": 0,
+    "file": "steps/00-urun-ve-kabul.md",
+    "title": "Ürün kapsamını ve geliştirme sırasını tanımla",
+    "depends_on": [],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json"
+    ],
+    "screens": []
+  },
+  {
+    "id": 1,
+    "file": "steps/01-altyapi.md",
+    "title": "Flutter ve Java backend altyapısını kur",
+    "depends_on": [
+      0
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/backend-pom.xml",
+      "reference/pubspec.yaml.txt",
+      "reference/pubspec.lock",
+      "reference/android/settings.gradle.kts.txt",
+      "reference/android/gradle/wrapper/gradle-wrapper.properties",
+      "reference/android/app/build.gradle.kts.txt"
+    ],
+    "screens": []
+  },
+  {
+    "id": 2,
+    "file": "steps/02-veri-ve-varliklar.md",
+    "title": "15 tabloyu, ülke kataloğunu ve varlıkları kur",
+    "depends_on": [
+      1
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/data-model.md",
+      "reference/table-crud.md",
+      "reference/contracts.json",
+      "reference/assets.zip",
+      "reference/assets-manifest.json",
+      "reference/migrations/common/V4__independent_password_reset_lifecycle.sql"
+    ],
+    "screens": []
+  },
+  {
+    "id": 3,
+    "file": "steps/03-kimlik-ve-guvenlik.md",
+    "title": "Kayıt, JWT, Google ve merkezi güvenliği üret",
+    "depends_on": [
+      2
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/contracts.json",
+      "reference/authorization.md"
+    ],
+    "screens": []
+  },
+  {
+    "id": 4,
+    "file": "steps/04-tek-kisilik-motor.md",
+    "title": "Quiz, günlük görev, sonsuz ve devam motoru",
+    "depends_on": [
+      3
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/contracts.json",
+      "reference/rule-constants.json"
+    ],
+    "screens": []
+  },
+  {
+    "id": 5,
+    "file": "steps/05-profil-ve-siralamalar.md",
+    "title": "Hesap CRUD, yanlışlar, lig ve geçmiş sorguları",
+    "depends_on": [
+      4
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/contracts.json",
+      "reference/table-crud.md"
+    ],
+    "screens": []
+  },
+  {
+    "id": 6,
+    "file": "steps/06-oda-kalici-altyapi.md",
+    "title": "Oda rolleri, JDBC kalıcılık ve STOMP protokolü",
+    "depends_on": [
+      5
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/contracts.json",
+      "reference/routing.json",
+      "reference/data-model.md",
+      "reference/authorization.md"
+    ],
+    "screens": []
+  },
+  {
+    "id": 7,
+    "file": "steps/07-duello-motoru.md",
+    "title": "Online/bot düello motoru",
+    "depends_on": [
+      6
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/contracts.json",
+      "reference/rule-constants.json"
+    ],
+    "screens": []
+  },
+  {
+    "id": 8,
+    "file": "steps/08-fetih-motoru.md",
+    "title": "Çevrim içi fetih motoru",
+    "depends_on": [
+      7
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/contracts.json",
+      "reference/rule-constants.json"
+    ],
+    "screens": []
+  },
+  {
+    "id": 9,
+    "file": "steps/09-flutter-temel.md",
+    "title": "Flutter tema, gezinme, servis ve oturum temelini üret",
+    "depends_on": [
+      8
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/theme.json",
+      "reference/screens.json",
+      "reference/contracts.json"
+    ],
+    "screens": [
+      "MainScreen"
+    ]
+  },
+  {
+    "id": 10,
+    "file": "steps/10-flutter-kimlik.md",
+    "title": "Mobil giriş, kayıt, doğrulama ve sıfırlama UI",
+    "depends_on": [
+      9
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json",
+      "reference/theme.json",
+      "reference/contracts.json"
+    ],
+    "screens": [
+      "LoginScreen",
+      "RegisterScreen",
+      "VerifyScreen"
+    ]
+  },
+  {
+    "id": 11,
+    "file": "steps/11-flutter-anasayfa.md",
+    "title": "Dashboard ve oyun merkezini oluştur",
+    "depends_on": [
+      10
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json",
+      "reference/theme.json"
+    ],
+    "screens": [
+      "DashboardScreen",
+      "HomeScreen"
+    ]
+  },
+  {
+    "id": 12,
+    "file": "steps/12-flutter-oyun.md",
+    "title": "GameScreen ve tek kişilik oyun deneyimi",
+    "depends_on": [
+      11
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json",
+      "reference/theme.json",
+      "reference/contracts.json"
+    ],
+    "screens": [
+      "GameScreen"
+    ]
+  },
+  {
+    "id": 13,
+    "file": "steps/13-flutter-ogrenme.md",
+    "title": "Harita, sözlük, ülke detayı ve hata defteri",
+    "depends_on": [
+      12
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json",
+      "reference/theme.json",
+      "reference/assets.zip",
+      "reference/assets-manifest.json",
+      "reference/contracts.json"
+    ],
+    "screens": [
+      "WorldMapScreen",
+      "DictionaryScreen",
+      "CountryDetailScreen",
+      "MistakeScreen"
+    ]
+  },
+  {
+    "id": 14,
+    "file": "steps/14-flutter-duello.md",
+    "title": "Düello giriş, canlı oyun ve sonuç UI",
+    "depends_on": [
+      13
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json",
+      "reference/theme.json",
+      "reference/contracts.json",
+      "reference/routing.json"
+    ],
+    "screens": [
+      "DuelEntryScreen",
+      "DuelGameScreen",
+      "DuelResultScreen"
+    ]
+  },
+  {
+    "id": 15,
+    "file": "steps/15-flutter-fetih.md",
+    "title": "Pratik, bot ve online fetih ekranları",
+    "depends_on": [
+      14
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json",
+      "reference/theme.json",
+      "reference/contracts.json"
+    ],
+    "screens": [
+      "ConquestPracticeScreen",
+      "ConquestBotScreen",
+      "ConquestOnlineEntryScreen",
+      "ConquestOnlineLobbyScreen",
+      "ConquestOnlineGameScreen"
+    ]
+  },
+  {
+    "id": 16,
+    "file": "steps/16-flutter-hesap.md",
+    "title": "Profil, ayarlar, sıralama ve online geçmiş UI",
+    "depends_on": [
+      15
+    ],
+    "inputs": [
+      "MASTER.md",
+      "PDD-SPEC.md",
+      "API-CONTRACT.md",
+      "reference/product-spec.md",
+      "reference/source-map.json",
+      "reference/screens.json",
+      "reference/theme.json",
+      "reference/contracts.json"
+    ],
+    "screens": [
+      "ProfileScreen",
+      "SetupScreen",
+      "LeaderboardScreen",
+      "MultiplayerHistoryScreen"
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-13
 import 'package:dunya_ulkeleri_flutter/models/dictionary_model.dart';
 import 'package:dunya_ulkeleri_flutter/theme/app_theme.dart';
 import 'package:dunya_ulkeleri_flutter/utils/error_message_utils.dart';
@@ -12,7 +14,6 @@ import '../services/country_catalog_service.dart';
 import '../services/game_service.dart';
 import 'country_detail_screen.dart';
 
-part 'dictionary_screen/flags.dart';
 part 'dictionary_screen/view.dart';
 part 'dictionary_screen/scrollable.dart';
 

@@ -50,6 +50,7 @@ class AuthCodeAttemptPersistenceTest {
     void passwordResetFailuresPersist() {
         User user = createUser();
         user.setResetCode("654321");
+        user.setResetCodeGenerationTime(LocalDateTime.now());
         userRepository.saveAndFlush(user);
 
         NewPasswordRequest request = new NewPasswordRequest();
@@ -60,7 +61,8 @@ class AuthCodeAttemptPersistenceTest {
         AppException error = assertThrows(AppException.class,
                 () -> authService.resetPassword(request));
         assertEquals("INVALID_RESET_CODE", error.getCode());
-        assertEquals(1, reload(user).getFailedAttemptCount());
+        assertEquals(1, reload(user).getResetFailedAttemptCount());
+        assertEquals(0, reload(user).getFailedAttemptCount());
     }
 
     private User createUser() {

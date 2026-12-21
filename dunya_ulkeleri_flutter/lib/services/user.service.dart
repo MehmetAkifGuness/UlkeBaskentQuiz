@@ -1,3 +1,5 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-09
 // lib/services/user.service.dart
 import 'dart:convert';
 import 'dart:typed_data';
@@ -21,20 +23,21 @@ class UserService {
   final String baseUrl = "${dotenv.env['API_BASE_URL']}/user";
 
   // 🚨 YENİ EKLENDİ: Token süresi dolduğunda tüm sistemi temizleyip Login'e atan fonksiyon
-  void _handleUnauthorized() {
-    if (navigatorKey.currentContext != null) {
-      Provider.of<AuthProvider>(
-        navigatorKey.currentContext!,
-        listen: false,
-      ).logout();
-      ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
-        const SnackBar(
-          content: Text("Oturum süresi doldu. Lütfen tekrar giriş yapın."),
-          backgroundColor: Colors.redAccent,
-          duration: Duration(seconds: 3),
-        ),
-      );
-    }
+  void _handleUnauthorized(String rejectedToken) {
+    final context = navigatorKey.currentContext;
+    if (context == null) return;
+    final auth = Provider.of<AuthProvider>(context, listen: false);
+    // A delayed response from an older token must not close a newer session.
+    if (auth.token != rejectedToken) return;
+
+    auth.logout();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Oturum süresi doldu. Lütfen tekrar giriş yapın."),
+        backgroundColor: Colors.redAccent,
+        duration: Duration(seconds: 3),
+      ),
+    );
     navigatorKey.currentState?.pushAndRemoveUntil(
       MaterialPageRoute(builder: (context) => LoginScreen()),
       (route) => false,
@@ -49,7 +52,7 @@ class UserService {
 
     // 🚨 YENİ EKLENDİ
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       return null;
     }
 
@@ -75,7 +78,7 @@ class UserService {
       body: jsonEncode(visible),
     );
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
     }
     if (response.statusCode != 200) {
       throw ApiException.fromResponse(response);
@@ -97,7 +100,7 @@ class UserService {
       },
       body: jsonEncode(visible),
     );
-    if (response.statusCode == 401) _handleUnauthorized();
+    if (response.statusCode == 401) _handleUnauthorized(token);
     if (response.statusCode != 200) throw ApiException.fromResponse(response);
     return UserProfileModel.fromJson(
       Map<String, dynamic>.from(json.decode(utf8.decode(response.bodyBytes))),
@@ -111,7 +114,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       return null;
     }
 
@@ -135,7 +138,7 @@ class UserService {
 
     // 🚨 YENİ EKLENDİ
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -159,7 +162,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -190,7 +193,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -209,7 +212,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -230,7 +233,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -249,7 +252,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -268,7 +271,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -290,7 +293,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 
@@ -325,7 +328,7 @@ class UserService {
     final response = await http.Response.fromStream(streamed);
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       return false;
     }
 
@@ -343,7 +346,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       return false;
     }
 
@@ -357,7 +360,7 @@ class UserService {
     );
 
     if (response.statusCode == 401) {
-      _handleUnauthorized();
+      _handleUnauthorized(token);
       throw ApiException.fromResponse(response);
     }
 

@@ -1,0 +1,361 @@
+{
+  "note": "Sabit sürümden çıkarılmış arayüz bildirimleri; uygulama kaynakları yeniden üretim girdisi değildir. Annotation, alan tipi ve varsayılanları koru.",
+  "dto_declarations": {
+    "CreateConquestSessionRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class CreateConquestSessionRequest {\n    private String username;\n    private String colorHex;\n    private String continentFilter;\n}\n\n",
+    "CreateDuelSessionRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class CreateDuelSessionRequest {\n    private String username;\n    private String category;\n    private String mode;\n    private Boolean vsBot;\n    private String botDifficulty;\n}\n",
+    "GameAnswerRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Positive;\nimport lombok.Data;\n\n@Data\npublic class GameAnswerRequest {\n    @NotNull(message = \"Oyun oturumu (sessionId) boş olamaz\")\n    @Positive(message = \"Oyun oturumu (sessionId) geçersiz\")\n    private Long sessionId;\n\n    @NotBlank(message = \"Cevap boş olamaz\")\n    private String capitalGuess; // 'answer' olan yeri 'capitalGuess' yaptık\n\n    private String countryName;\n    private String capitalName;\n\n    private double timeTaken;\n    \n    public double getTimeTaken() {\n        return timeTaken;\n    }\n    \n    public void setTimeTaken(double timeTaken) {\n        this.timeTaken = timeTaken;\n    }\n}\n",
+    "GoogleLoginRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport jakarta.validation.constraints.NotBlank;\n\npublic record GoogleLoginRequest(@NotBlank String idToken) {\n}\n",
+    "JoinConquestSessionRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class JoinConquestSessionRequest {\n    private String username;\n    private String colorHex;\n}\n\n",
+    "JoinDuelSessionRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class JoinDuelSessionRequest {\n    private String username;\n}\n\n",
+    "LeaveDuelSessionRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class LeaveDuelSessionRequest {\n    private String sessionId;\n    private String playerId;\n}\n\n",
+    "LoginRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport jakarta.validation.constraints.NotBlank;\nimport lombok.Data;\n//kullanıcı giriş yapmak istediğinde bize göndereceği paket\n@Data\npublic class LoginRequest {\n    @NotBlank(message = \"Kullanıcı adı boş olamaz\")\n    private String username;\n\n    @NotBlank(message = \"Şifre boş olamaz\")\n    private String password;\n}\n",
+    "NewPasswordRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Size;\nimport lombok.Data;\n\n@Data\npublic class NewPasswordRequest {\n    @NotBlank(message = \"E-posta boş olamaz!\")\n    private String email;\n\n    @NotBlank(message = \"Doğrulama kodu boş olamaz!\")\n    private String resetCode;\n\n    @NotBlank(message = \"Yeni şifre boş olamaz!\")\n    @Size(min = 6, message = \"Yeni şifre en az 6 karakter olmalıdır!\")\n    private String newPassword;\n}",
+    "RegisterRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport jakarta.validation.constraints.Email;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Size;\nimport lombok.Data;\n\n@Data\npublic class RegisterRequest {\n    \n    @NotBlank(message = \"Kullanıcı adı boş olamaz\")\n    private String username;\n\n    @Email(message = \"Geçerli bir e-posta adresi giriniz\")\n    @NotBlank(message = \"E-posta boş olamaz\")\n    private String email;\n\n    @NotBlank(message = \"Şifre boş olamaz\")\n    @Size(min = 6, message = \"Şifre en az 6 karakter olmalıdır\")\n    private String password;\n\n}\n",
+    "ResetPasswordRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport jakarta.validation.constraints.NotBlank;\nimport lombok.Data;\n\n//bir kullanıcı şifresini unutunca şifremi unuttum butonuna basar ve bu paket bize gönderilir\n@Data\npublic class ResetPasswordRequest{\n    @NotBlank(message = \"E-posta veya kullanıcı adı boş olamaz\")\n    private String email;\n}\n",
+    "SetConquestReadyRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class SetConquestReadyRequest {\n    private String sessionId;\n    private String playerId;\n    private boolean ready;\n}\n",
+    "StartConquestGameRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class StartConquestGameRequest {\n    private String sessionId;\n    private String playerId;\n}\n\n",
+    "SubmitConquestAnswerRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class SubmitConquestAnswerRequest {\n    private String sessionId;\n    private String playerId;\n    private String selectedIsoCode;\n    private String selectedCountryName;\n}\n\n",
+    "SubmitDuelAnswerRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class SubmitDuelAnswerRequest {\n    private String sessionId;\n    private String playerId;\n    private String selectedOption;\n}\n\n",
+    "UpdateUsernameRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport lombok.Data;\n\n@Data\npublic class UpdateUsernameRequest {\n    private String username;\n}\n",
+    "VerifyCodeRequest": "package com.gunes.DunyaUlkeleri.dto.request;\n\nimport jakarta.validation.constraints.Email;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Size;\nimport lombok.Data;\n\n//emaile gelen kodu girip doğrula diyince bize gelen paket\n//hangi kullanıcı hangi kodu gönderdi bunlar gerekli\n@Data\npublic class VerifyCodeRequest {\n    @Email(message = \"Geçerli bir e-posta adresi giriniz\")\n    @NotBlank(message = \"E-posta boş olamaz\")\n    private String email;\n\n    @NotBlank(message = \"Doğrulama kodu boş olamaz\")\n    @Size(min = 6, max = 6, message = \"Doğrulama kodu 6 haneli olmalıdır\")\n    private String code;\n}\n",
+    "AuthResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.Data;\n\n// kullanıcı giriş yaptığında ya da kayıt olduğunda işlem başarılı ise sisteme giriş izni vermek için kullanılan sınıf\n@Data\npublic class AuthResponse {\n    private String token;\n    private String username;\n    private String message;\n}\n",
+    "ConquestErrorDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class ConquestErrorDto {\n    private String code;\n    private String message;\n}\n\n",
+    "ConquestPlayerDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class ConquestPlayerDto {\n    private String playerId;\n    private String username;\n    private String colorHex;\n    private String type;\n    private int score;\n    private int conqueredCount;\n    private int remainingLives;\n    private boolean connected;\n    private boolean ready;\n}\n\n",
+    "ConquestRoundDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport java.time.Instant;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class ConquestRoundDto {\n    private int roundNumber;\n    private String targetIsoCode;\n    private String targetCountryName;\n    private boolean locked;\n    private String winnerPlayerId;\n    private Instant startedAt;\n    private Instant finishedAt;\n}\n",
+    "ConquestSessionStateDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport java.util.List;\nimport java.util.Map;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class ConquestSessionStateDto {\n    private String sessionId;\n    private String roomCode;\n    private String status;\n    private String selectedContinentFilter;\n    private String hostPlayerId;\n    private boolean quickMatch;\n    private boolean pauseUsed;\n\n    private List<ConquestPlayerDto> players;\n    private Map<String, String> conqueredCountryColors;\n    private ConquestRoundDto currentRound;\n    private List<String> playableIsoCodes;\n\n    private String lastEventMessage;\n    private String lastWinnerPlayerId;\n    private boolean roundLocked;\n}\n",
+    "CreateConquestSessionResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class CreateConquestSessionResponse {\n    private String sessionId;\n    private String roomCode;\n    private String playerId;\n}\n\n",
+    "CreateDuelSessionResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\n\n@Data\n@AllArgsConstructor\npublic class CreateDuelSessionResponse {\n    private String sessionId;\n    private String roomCode;\n    private String playerId;\n}\n\n",
+    "DictionaryResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@AllArgsConstructor\n@NoArgsConstructor\npublic class DictionaryResponse {\n    private String countryName;\n    private String capitalName;\n    private String continent;\n}",
+    "DuelErrorDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\npublic record DuelErrorDto(String code, String message) {}\n\n",
+    "DuelPlayerDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\n\n@Data\n@AllArgsConstructor\npublic class DuelPlayerDto {\n    private String playerId;\n    private String username;\n    private int score;\n    private boolean connected;\n}\n\n",
+    "DuelRoundDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport java.time.Instant;\nimport java.util.List;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\n\n@Data\n@AllArgsConstructor\npublic class DuelRoundDto {\n    private int roundNumber;\n    private String questionText;\n    private List<String> options;\n    private boolean locked;\n    private String winnerPlayerId;\n    private Instant startedAt;\n    private Instant deadlineAt;\n    private String correctAnswer;\n}\n\n",
+    "DuelSessionStateDto": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport java.util.List;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\n\n@Data\n@AllArgsConstructor\npublic class DuelSessionStateDto {\n    private String sessionId;\n    private String roomCode;\n    private String status;\n    private String category;\n    private String mode;\n    private boolean quickMatch;\n    private String lastEventMessage;\n    private String lastAnsweredPlayerId;\n    private Boolean lastAnswerCorrect;\n    private Integer lastAnsweredRoundNumber;\n    private String winnerUsername;\n    private boolean finished;\n    private List<DuelPlayerDto> players;\n    private DuelRoundDto currentRound;\n}\n",
+    "GameStatusResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.Data;\nimport java.util.List;\n\n@Data\npublic class GameStatusResponse {\n    private Long sessionId;\n    private Boolean lastAnswerCorrect;\n    private String lastCorrectAnswer;\n    private int currentScore;\n    private int remainingLives;\n    private String countryName;\n    private List<String> options;\n    private String message;\n    private boolean finished;\n    \n    // 🚨 İŞTE BU SATIR EKSİK OLDUĞU İÇİN O HATAYI ALIYORSUN 🚨\n    private String questionText;\n\n    private String ghostName;\n    private Integer ghostScore;\n    private Integer totalQuestions;\n    private Integer remainingQuestions;\n}",
+    "JoinConquestSessionResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\nimport lombok.NoArgsConstructor;\n\n@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class JoinConquestSessionResponse {\n    private String sessionId;\n    private String roomCode;\n    private String playerId;\n}\n",
+    "JoinDuelSessionResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.AllArgsConstructor;\nimport lombok.Data;\n\n@Data\n@AllArgsConstructor\npublic class JoinDuelSessionResponse {\n    private String sessionId;\n    private String roomCode;\n    private String playerId;\n}\n\n",
+    "LeaderboardEntryResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.Data;\n\n@Data\npublic class LeaderboardEntryResponse {\n    private String username;\n    private Integer score;\n    private Integer avatarId;\n    private boolean hasCustomAvatar;\n    private boolean currentUser;\n}\n",
+    "LeagueLeaderboardEntryResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport lombok.Data;\n\n@Data\npublic class LeagueLeaderboardEntryResponse {\n    private int rank;\n    private String username;\n    private int trophies;\n    private String league;\n    private Integer avatarId;\n    private boolean hasCustomAvatar;\n    private boolean currentUser;\n}\n",
+    "LeagueLeaderboardResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport java.util.List;\n\nimport lombok.Data;\n\n@Data\npublic class LeagueLeaderboardResponse {\n    private int season;\n    private long totalPlayers;\n    private List<LeagueLeaderboardEntryResponse> topPlayers;\n    private LeagueLeaderboardEntryResponse currentUser;\n}\n",
+    "RecentSessionResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport java.time.LocalDateTime;\n\nimport lombok.Data;\n\n@Data\npublic class RecentSessionResponse {\n    private Long id;\n    private String category;\n    private String gameMode;\n    private int currentScore;\n    private int remainingLives;\n    private boolean finished;\n    private LocalDateTime createdAt;\n    private LocalDateTime updateAt;\n}\n\n",
+    "UserAvatarImageResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\npublic record UserAvatarImageResponse(String contentType, byte[] bytes) {}\n\n",
+    "UserProfileResponse": "package com.gunes.DunyaUlkeleri.dto.response;\n\nimport java.time.LocalDateTime;\n\nimport lombok.Data;\n\n// kullanıcı profiline tıkladığında açılacak sınıf ve istatistikleri\n@Data\npublic class UserProfileResponse {\n    private String username;\n    private String email;\n    private LocalDateTime creationDate;\n    private int maxWinStreak;\n    private int totalGamesPlayed;\n    private long totalMasteryPoints;\n    private int trophies;\n    private String league;\n    private int leagueMinTrophies;\n    private String nextLeague;\n    private int nextLeagueMinTrophies;\n    private int trophiesToNextLeague;\n    private int trophySeason;\n    private int seasonDaysRemaining;\n    private Integer avatarId;\n    private boolean hasCustomAvatar;\n    private boolean showUsernameOnLeaderboard;\n    private boolean showAvatarOnLeaderboard;\n\n    private boolean hasPlayedDaily;\n\n    private Integer dailyStreak;\n}\n"
+  },
+  "controller_declarations": {
+    "AuthController": [
+      "@RequestMapping(\"/api/auth\")",
+      "@PostMapping(\"/register\")\npublic ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request);",
+      "@PostMapping(\"/login\")\npublic ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request);",
+      "@PostMapping(\"/google\")\npublic ResponseEntity<AuthResponse> googleLogin(@Valid @RequestBody GoogleLoginRequest request);",
+      "@PostMapping(\"/logout\")\npublic ResponseEntity<Void> logout(@RequestHeader(\"Authorization\") String authorization);",
+      "@PostMapping(\"/guest\")\npublic ResponseEntity<Void> guestLoginRemoved();",
+      "@PostMapping(\"/verify\")\npublic ResponseEntity<AuthResponse> verify(@Valid @RequestBody VerifyCodeRequest request);",
+      "@PostMapping(\"/forgot-password\")\npublic ResponseEntity<AuthResponse> forgotPassword(@Valid @RequestBody ResetPasswordRequest request);",
+      "@PostMapping(\"/reset-password\")\npublic ResponseEntity<AuthResponse> resetPassword(@Valid @RequestBody NewPasswordRequest request);",
+      "@PostMapping(\"/resend-verification\")\npublic ResponseEntity<AuthResponse> resendVerification(@RequestParam String email);"
+    ],
+    "ConquestRestController": [
+      "@RequestMapping(\"/api/conquest\")",
+      "@PostMapping(\"/sessions\")\npublic ResponseEntity<CreateConquestSessionResponse> createSession(\n@RequestBody CreateConquestSessionRequest request,\nAuthentication authentication\n);",
+      "@PostMapping(\"/sessions/{roomCode}/join\")\npublic ResponseEntity<JoinConquestSessionResponse> joinSession(\n@PathVariable String roomCode,\n@RequestBody JoinConquestSessionRequest request,\nAuthentication authentication\n);",
+      "@PostMapping(\"/quick-match\")\npublic ResponseEntity<CreateConquestSessionResponse> quickMatch(\n@RequestBody CreateConquestSessionRequest request,\nAuthentication authentication\n);",
+      "@PostMapping(\"/sessions/{sessionId}/leave\")\npublic ResponseEntity<Void> leaveSession(\n@PathVariable String sessionId,\n@RequestBody StartConquestGameRequest request, Authentication authentication\n);",
+      "@PostMapping(\"/sessions/{sessionId}/pause\")\npublic ResponseEntity<ConquestSessionStateDto> pauseSession(\n@PathVariable String sessionId,\n@RequestBody StartConquestGameRequest request,\nAuthentication authentication\n);",
+      "@PostMapping(\"/sessions/{sessionId}/resume\")\npublic ResponseEntity<ConquestSessionStateDto> resumeSession(\n@PathVariable String sessionId,\n@RequestBody StartConquestGameRequest request,\nAuthentication authentication\n);",
+      "@GetMapping(\"/sessions/{sessionId}/access\")\npublic com.gunes.DunyaUlkeleri.security.RoomAccessService.Access getAccess(\n@PathVariable String sessionId, Authentication authentication);",
+      "@GetMapping(\"/sessions/{sessionId}\")\npublic ResponseEntity<ConquestSessionStateDto> getSessionState(\n@PathVariable String sessionId, Authentication authentication);"
+    ],
+    "ConquestWebSocketController": [
+      "@MessageMapping(\"/conquest.start\")\npublic void startGame(StartConquestGameRequest request);",
+      "@MessageMapping(\"/conquest.answer\")\npublic void submitAnswer(SubmitConquestAnswerRequest request);",
+      "@MessageMapping(\"/conquest.state\")\npublic void publishStateRequest(StartConquestGameRequest request);",
+      "@MessageMapping(\"/conquest.ready\")\npublic void setReady(SetConquestReadyRequest request);",
+      "@MessageMapping(\"/conquest.leave\")\npublic void leave(StartConquestGameRequest request);"
+    ],
+    "DuelRestController": [
+      "@RequestMapping(\"/api/duel\")",
+      "@PostMapping(\"/sessions\")\npublic ResponseEntity<CreateDuelSessionResponse> createSession(\n@RequestBody CreateDuelSessionRequest request,\nAuthentication authentication\n);",
+      "@PostMapping(\"/sessions/{roomCode}/join\")\npublic ResponseEntity<JoinDuelSessionResponse> joinSession(\n@PathVariable String roomCode,\n@RequestBody JoinDuelSessionRequest request,\nAuthentication authentication\n);",
+      "@PostMapping(\"/quick-match\")\npublic ResponseEntity<CreateDuelSessionResponse> quickMatch(\n@RequestBody CreateDuelSessionRequest request,\nAuthentication authentication\n);",
+      "@PostMapping(\"/sessions/{sessionId}/leave\")\npublic ResponseEntity<Void> leaveSession(\n@PathVariable String sessionId,\n@RequestBody LeaveDuelSessionRequest request, Authentication authentication\n);",
+      "@GetMapping(\"/sessions/{sessionId}\")\npublic ResponseEntity<DuelSessionStateDto> getSessionState(\n@PathVariable String sessionId, Authentication authentication);",
+      "@GetMapping(\"/sessions/{sessionId}/access\")\npublic com.gunes.DunyaUlkeleri.security.RoomAccessService.Access getAccess(\n@PathVariable String sessionId, Authentication authentication);"
+    ],
+    "DuelWebSocketController": [
+      "@MessageMapping(\"/duel.answer\")\npublic void submitAnswer(SubmitDuelAnswerRequest request);",
+      "@MessageMapping(\"/duel.state\")\npublic void publishStateRequest(LeaveDuelSessionRequest request);",
+      "@MessageMapping(\"/duel.leave\")\npublic void leave(LeaveDuelSessionRequest request);"
+    ],
+    "GameController": [
+      "@RequestMapping(\"/api/game\")",
+      "@PostMapping(\"/start\")\npublic ResponseEntity<GameStatusResponse> startGame(\n@RequestParam String category,\n@RequestParam String mode,\nAuthentication authentication);",
+      "@PostMapping(\"/submit\")\npublic ResponseEntity<GameStatusResponse> submitAnswer(\n@Valid @RequestBody GameAnswerRequest request,\nAuthentication authentication);",
+      "@GetMapping(\"/dictionary\")\npublic ResponseEntity<List<DictionaryResponse>> getDictionary();",
+      "@GetMapping(\"/resume\")\npublic ResponseEntity<GameStatusResponse> resumeGame(Authentication authentication);"
+    ],
+    "MultiplayerHistoryController": [
+      "@GetMapping(\"/api/user/multiplayer-history\")\npublic List<MultiplayerHistoryService.MatchSummary> list(Authentication authentication);"
+    ],
+    "UserController": [
+      "@RequestMapping(\"/api/user\")",
+      "@GetMapping(\"/session\")\npublic ResponseEntity<Void> checkSession();",
+      "@GetMapping(\"/profile\")\npublic ResponseEntity<UserProfileResponse> getUserProfile();",
+      "@PutMapping(\"/leaderboard-name-visibility\")\npublic ResponseEntity<UserProfileResponse> updateLeaderboardNameVisibility(\n@RequestBody Boolean visible, Authentication authentication);",
+      "@PutMapping(\"/leaderboard-avatar-visibility\")\npublic ResponseEntity<UserProfileResponse> updateLeaderboardAvatarVisibility(\n@RequestBody Boolean visible, Authentication authentication);",
+      "@GetMapping(\"/my-category-scores\")\npublic ResponseEntity<Map<String, Integer>> getMyCategoryScores(Authentication authentication);",
+      "@GetMapping(\"/recent-sessions\")\npublic ResponseEntity<List<RecentSessionResponse>> getRecentSessions(\nAuthentication authentication,\n@RequestParam(defaultValue = \"3\") int limit);",
+      "@GetMapping(\"/leaderboard/{category}\")\npublic ResponseEntity<List<LeaderboardEntryResponse>> getCategoryLeaderboard(\n@PathVariable String category,\n@RequestParam(defaultValue = \"MIXED\") String mode,\nAuthentication authentication);",
+      "@GetMapping(\"/league-leaderboard\")\npublic ResponseEntity<LeagueLeaderboardResponse> getLeagueLeaderboard(Authentication authentication);",
+      "@GetMapping(\"/mistakes\")\npublic ResponseEntity<Set<Question>> getUserMistakes(Authentication authentication);",
+      "@DeleteMapping(\"/mistakes/{questionId}\")\npublic ResponseEntity<String> removeMistake(@PathVariable Long questionId, Authentication authentication);",
+      "@PutMapping(\"/avatar/{avatarId}\")\npublic ResponseEntity<String> updateAvatar(@PathVariable Integer avatarId);",
+      "@PutMapping(\"/username\")\npublic ResponseEntity<AuthResponse> updateUsername(@RequestBody UpdateUsernameRequest request);",
+      "@PostMapping(value = \"/avatar/upload\", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)\npublic ResponseEntity<UserProfileResponse> uploadCustomAvatar(@RequestParam(\"avatar\") MultipartFile avatar);",
+      "@DeleteMapping(\"/avatar/custom\")\npublic ResponseEntity<Void> clearCustomAvatar();",
+      "@GetMapping(\"/avatar/image/{username}\")\npublic ResponseEntity<byte[]> getCustomAvatarImage(@PathVariable String username, Authentication authentication);",
+      "@DeleteMapping(\"/account\")\npublic ResponseEntity<Void> deleteAccount(Authentication authentication);"
+    ]
+  },
+  "entity_declarations": {
+    "User": {
+      "fields": [
+        "private long id;",
+        "private String username;",
+        "private String email;",
+        "private int totalGamesPlayed = 0;",
+        "private long totalMasteryPoints = 0L;",
+        "private int trophies = 0;",
+        "private int trophySeason = 0;",
+        "private String password;",
+        "private String googleSubject;",
+        "private String activeTokenId;",
+        "private boolean isGuest;",
+        "private boolean showUsernameOnLeaderboard = false;",
+        "private boolean showAvatarOnLeaderboard = false;",
+        "private int maxWinStreak;",
+        "private String verificationCode;",
+        "private boolean isVerified = false;",
+        "private String resetCode;",
+        "private LocalDateTime codeGenerationTime;",
+        "private int failedAttemptCount = 0;",
+        "private Integer avatarId = 1;",
+        "private byte[] customAvatar;",
+        "private String customAvatarContentType;",
+        "private LocalDate lastDailyDate;",
+        "private Integer dailyStreak = 0;",
+        "private LocalDateTime creationDate;",
+        "private Map<String, Integer> categoryBestScores = new HashMap<>();",
+        "private Set<Question> failedQuestions = new HashSet<>();"
+      ],
+      "mapping_annotations": [
+        "@Table (name = \"users\")",
+        "@Column(nullable = false , unique = true)",
+        "@Column(unique = true)",
+        "@Column(columnDefinition = \"integer default 0\")",
+        "@Column(columnDefinition = \"bigint default 0\")",
+        "@Column(columnDefinition = \"integer default 0\")",
+        "@Column(columnDefinition = \"integer default 0\")",
+        "@Column(name = \"google_subject\", unique = true)",
+        "@Column(name = \"active_token_id\")",
+        "@Column(name = \"show_username_on_leaderboard\", nullable = false, columnDefinition = \"boolean default false\")",
+        "@Column(name = \"show_avatar_on_leaderboard\", nullable = false, columnDefinition = \"boolean default false\")",
+        "@Column(columnDefinition = \"integer default 0\")",
+        "@Column(columnDefinition = \"integer default 1\")",
+        "@Column(columnDefinition = \"bytea\")",
+        "@Column(columnDefinition = \"integer default 0\")",
+        "@Column(updatable = false)",
+        "@ElementCollection(fetch = FetchType.EAGER)",
+        "@CollectionTable(name = \"user_category_scores\", joinColumns = @JoinColumn(name = \"user_id\"))",
+        "@Column(name = \"best_score\")",
+        "@ManyToMany(fetch = FetchType.EAGER)",
+        "@JoinTable("
+      ]
+    },
+    "Question": {
+      "fields": [
+        "private Long id;",
+        "private String countryName;",
+        "private String capitalName;",
+        "private String continent;"
+      ],
+      "mapping_annotations": [
+        "@Table(name = \"question\")",
+        "@Column(nullable = false , unique = true)",
+        "@Column(nullable = false)",
+        "@Column(name = \"continent\")"
+      ]
+    },
+    "GameSession": {
+      "fields": [
+        "private Long id;",
+        "private User user;",
+        "private int currentScore;",
+        "private int remainingLives = 3;",
+        "private boolean isFinished;",
+        "private String currentCorrectAnswer;",
+        "private LocalDateTime createdAt;",
+        "private LocalDateTime updateAt;",
+        "private String gameMode;",
+        "private LocalDateTime lastQuestionTime;",
+        "private String category;",
+        "private Set<Long>askedQuestionIds = new HashSet<>();",
+        "private Long currentQuestionId;"
+      ],
+      "mapping_annotations": [
+        "@Table(name = \"game_session\", indexes = {",
+        "@ManyToOne // her oyun birr kullanıcıya ait",
+        "@JoinColumn(name = \"user_id\" , nullable = false)",
+        "@Column(nullable = false)",
+        "@Column(nullable = false)",
+        "@Column(nullable = false)",
+        "@Column(name = \"current_correct_answer\")",
+        "@Column(nullable = false , updatable = false)",
+        "@Column(nullable = false)",
+        "@Column(name = \"game_mode\")",
+        "@Column(name = \"last_question_time\")",
+        "@Column(name = \"category\")",
+        "@ElementCollection",
+        "@CollectionTable(name = \"session_asked_questions\", joinColumns = @JoinColumn(name = \"session_id\"))",
+        "@Column(name = \"question_id\")",
+        "@Column(name = \"current_question_id\")"
+      ]
+    }
+  },
+  "error_envelope": "package com.gunes.DunyaUlkeleri.util.exception;\n\nimport com.fasterxml.jackson.annotation.JsonInclude;\nimport org.springframework.http.HttpStatus;\n\nimport java.time.Instant;\nimport java.util.Map;\n\n@JsonInclude(JsonInclude.Include.NON_NULL)\npublic record ApiErrorResponse(\n        Instant timestamp,\n        int status,\n        String error,\n        String code,\n        String message,\n        String path,\n        Map<String, Object> details\n) {\n    public static ApiErrorResponse of(\n            HttpStatus httpStatus,\n            String code,\n            String message,\n            String path,\n            Map<String, Object> details\n    ) {\n        return new ApiErrorResponse(\n                Instant.now(),\n                httpStatus.value(),\n                httpStatus.getReasonPhrase(),\n                code,\n                message,\n                path,\n                details\n        );\n    }\n}\n\n",
+  "enums": {
+    "ConquestGameStatus": "package com.gunes.DunyaUlkeleri.entity;\n\npublic enum ConquestGameStatus {\n    WAITING,\n    STARTED,\n    PAUSED,\n    FINISHED,\n    CANCELLED\n}\n",
+    "ConquestPlayerType": "package com.gunes.DunyaUlkeleri.entity;\n\npublic enum ConquestPlayerType {\n    HUMAN,\n    BOT\n}\n\n",
+    "DuelGameStatus": "package com.gunes.DunyaUlkeleri.entity;\n\npublic enum DuelGameStatus {\n    WAITING,\n    STARTED,\n    FINISHED\n}\n\n",
+    "RoomPermission": "package com.gunes.DunyaUlkeleri.security;\n\npublic enum RoomPermission {\n    READ_STATE, ANSWER, READY, LEAVE, START, PAUSE, RESUME\n}\n",
+    "RoomRole": "package com.gunes.DunyaUlkeleri.security;\n\nimport java.util.Set;\n\npublic enum RoomRole {\n    HOST(Set.of(RoomPermission.values())),\n    PARTICIPANT(Set.of(RoomPermission.READ_STATE, RoomPermission.ANSWER, RoomPermission.READY, RoomPermission.LEAVE));\n\n    private final Set<RoomPermission> permissions;\n    RoomRole(Set<RoomPermission> permissions) { this.permissions = permissions; }\n    public Set<RoomPermission> permissions() { return permissions; }\n}\n",
+    "LeagueTier": "package com.gunes.DunyaUlkeleri.util.league;\n\nimport java.util.Arrays;\nimport java.util.Comparator;\nimport java.util.Optional;\n\npublic enum LeagueTier {\n    BRONZE(0, \"Bronz\"),\n    SILVER(1000, \"Gümüş\"),\n    GOLD(2000, \"Altın\"),\n    PLATINUM(3000, \"Platin\"),\n    DIAMOND(4000, \"Elmas\"),\n    MASTER(5000, \"Usta\");\n\n    private final int minTrophies;\n    private final String displayName;\n\n    LeagueTier(int minTrophies, String displayName) {\n        this.minTrophies = minTrophies;\n        this.displayName = displayName;\n    }\n\n    public int minTrophies() {\n        return minTrophies;\n    }\n\n    public String displayName() {\n        return displayName;\n    }\n\n    public Optional<LeagueTier> next() {\n        int nextOrdinal = ordinal() + 1;\n        return nextOrdinal < values().length\n                ? Optional.of(values()[nextOrdinal])\n                : Optional.empty();\n    }\n\n    public static LeagueTier fromTrophies(int trophies) {\n        return Arrays.stream(values())\n                .filter(t -> trophies >= t.minTrophies)\n                .max(Comparator.comparingInt(LeagueTier::minTrophies))\n                .orElse(BRONZE);\n    }\n}\n"
+  },
+  "extra_record_declarations": {
+    "RoomAccessService": [
+      "record Access(RoomRole role, java.util.Set<RoomPermission> permissions)"
+    ],
+    "MultiplayerHistoryService": [
+      "record MatchSummary(String sessionId, String game, String status, String playerId,\n                               int score, Instant updatedAt, boolean canResume)"
+    ]
+  },
+  "client_model_json_keys": {
+    "auth_model": [
+      "message",
+      "token",
+      "username"
+    ],
+    "conquest_session_dto": [
+      "colorHex",
+      "connected",
+      "conqueredCount",
+      "finishedAt",
+      "locked",
+      "playerId",
+      "ready",
+      "remainingLives",
+      "roomCode",
+      "roundNumber",
+      "score",
+      "sessionId",
+      "startedAt",
+      "targetCountryName",
+      "targetIsoCode",
+      "type",
+      "username",
+      "winnerPlayerId"
+    ],
+    "dictionary_model": [
+      "capitalName",
+      "continent",
+      "countryName"
+    ],
+    "duel_session_dto": [
+      "botDifficulty",
+      "playerId",
+      "roomCode",
+      "sessionId",
+      "vsBot"
+    ],
+    "game_status_model": [
+      "countryName",
+      "currentScore",
+      "finished",
+      "ghostName",
+      "ghostScore",
+      "lastAnswerCorrect",
+      "lastCorrectAnswer",
+      "message",
+      "options",
+      "questionText",
+      "remainingLives",
+      "remainingQuestions",
+      "sessionId",
+      "totalQuestions"
+    ],
+    "league_leaderboard_model": [
+      "avatarId",
+      "currentUser",
+      "hasCustomAvatar",
+      "league",
+      "rank",
+      "season",
+      "topPlayers",
+      "totalPlayers",
+      "trophies",
+      "username"
+    ],
+    "map_country_model": [
+      "capital",
+      "continent",
+      "extra",
+      "flagUrl",
+      "isoCode",
+      "name"
+    ],
+    "multiplayer_match": [
+      "canResume",
+      "game",
+      "playerId",
+      "score",
+      "sessionId",
+      "status",
+      "updatedAt"
+    ],
+    "recent_session_model": [
+      "category",
+      "createdAt",
+      "currentScore",
+      "finished",
+      "gameMode",
+      "id",
+      "remainingLives",
+      "updateAt"
+    ],
+    "user_profile_model": [
+      "avatarId",
+      "creationDate",
+      "dailyStreak",
+      "email",
+      "hasCustomAvatar",
+      "hasPlayedDaily",
+      "league",
+      "leagueMinTrophies",
+      "maxWinStreak",
+      "nextLeague",
+      "nextLeagueMinTrophies",
+      "seasonDaysRemaining",
+      "showAvatarOnLeaderboard",
+      "showUsernameOnLeaderboard",
+      "totalGamesPlayed",
+      "totalMasteryPoints",
+      "trophies",
+      "trophiesToNextLeague",
+      "trophySeason",
+      "username"
+    ]
+  },
+  "entity_mapping_reference": {
+    "User": "// Development prompts: docs/pdd/README.md.\n// PDD-02\npackage com.gunes.DunyaUlkeleri.entity;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.HashMap;\nimport java.util.HashSet;\nimport java.util.Map;\nimport java.util.Set;\n\nimport jakarta.persistence.CollectionTable;\nimport jakarta.persistence.Column;\nimport jakarta.persistence.ElementCollection;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.FetchType;\nimport jakarta.persistence.GeneratedValue;\nimport jakarta.persistence.GenerationType;\nimport jakarta.persistence.Id;\nimport jakarta.persistence.JoinColumn;\nimport jakarta.persistence.JoinTable;\nimport jakarta.persistence.ManyToMany;\nimport jakarta.persistence.MapKeyColumn;\nimport jakarta.persistence.PrePersist;\nimport jakarta.persistence.Table;\nimport lombok.Data;\n\n@Entity\n@Table (name = \"users\")\n@Data\npublic class User {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private long id;\n\n    @Column(nullable = false , unique = true)\n    private String username;\n\n    @Column(unique = true)\n    private String email;\n    @Column(columnDefinition = \"integer default 0\")\n    private int totalGamesPlayed = 0;\n\n    @Column(columnDefinition = \"bigint default 0\")\n    private long totalMasteryPoints = 0L;\n\n    @Column(columnDefinition = \"integer default 0\")\n    private int trophies = 0;\n\n    /**\n     * Season identifier in YYYYMM format (e.g. 202605). Used for monthly season resets.\n     */\n    @Column(columnDefinition = \"integer default 0\")\n    private int trophySeason = 0;\n\n    private String password;\n\n    @Column(name = \"google_subject\", unique = true)\n    private String googleSubject;\n\n    @Column(name = \"active_token_id\")\n    private String activeTokenId;\n\n    private boolean isGuest;\n\n    @Column(name = \"show_username_on_leaderboard\", nullable = false, columnDefinition = \"boolean default false\")\n    private boolean showUsernameOnLeaderboard = false;\n\n    @Column(name = \"show_avatar_on_leaderboard\", nullable = false, columnDefinition = \"boolean default false\")\n    private boolean showAvatarOnLeaderboard = false;\n\n    private int maxWinStreak;\n\n    private String verificationCode;\n\n    private boolean isVerified = false;\n\n    private String resetCode;\n\n    // Verification-code lifecycle; password reset has independent state below.\n    private LocalDateTime codeGenerationTime;\n\n    // 🚨 GÜVENLİK YAMASI: Hatalı deneme sayacı\n    @Column(columnDefinition = \"integer default 0\")\n    private int failedAttemptCount = 0;\n\n    @Column(name = \"reset_code_generation_time\")\n    private LocalDateTime resetCodeGenerationTime;\n\n    @Column(name = \"reset_failed_attempt_count\", nullable = false, columnDefinition = \"integer default 0\")\n    private int resetFailedAttemptCount = 0;\n\n    @Column(columnDefinition = \"integer default 1\")\n    private Integer avatarId = 1;\n\n    @Column(columnDefinition = \"bytea\")\n    private byte[] customAvatar;\n\n    private String customAvatarContentType;\n\n    private LocalDate lastDailyDate;\n\n    @Column(columnDefinition = \"integer default 0\")\n    private Integer dailyStreak = 0;\n\n    @Column(updatable = false)\n    private LocalDateTime creationDate;\n\n    @PrePersist\n    protected void onCreate(){\n        this.creationDate = LocalDateTime.now();\n    }\n\n    @ElementCollection(fetch = FetchType.EAGER)\n    @CollectionTable(name = \"user_category_scores\", joinColumns = @JoinColumn(name = \"user_id\"))\n    @MapKeyColumn(name = \"category\")\n    @Column(name = \"best_score\")\n    private Map<String, Integer> categoryBestScores = new HashMap<>();\n\n    // Getter ve Setter\n    public Map<String, Integer> getCategoryBestScores() {\n        return categoryBestScores;\n    }\n\n    public void setCategoryBestScores(Map<String, Integer> categoryBestScores) {\n        this.categoryBestScores = categoryBestScores;\n    }\n\n    @ManyToMany(fetch = FetchType.EAGER)\n    @JoinTable(\n        name = \"user_mistakes\",\n        joinColumns = @JoinColumn(name = \"user_id\"),\n        inverseJoinColumns = @JoinColumn(name = \"question_id\")\n    )\n    private Set<Question> failedQuestions = new HashSet<>();\n}\n",
+    "Question": "package com.gunes.DunyaUlkeleri.entity;\n\nimport jakarta.persistence.Column;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.GeneratedValue;\nimport jakarta.persistence.GenerationType;\nimport jakarta.persistence.Id;\nimport jakarta.persistence.Table;\nimport lombok.Data;\n\n@Entity\n@Table(name = \"question\")\n@Data\npublic class Question {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n    \n    @Column(nullable = false , unique = true)\n    private String countryName;\n\n    @Column(nullable = false)\n    private String capitalName;\n\n    // KITA BİLGİSİ EKLENDİ (HATANIN ÇÖZÜMÜ)\n    @Column(name = \"continent\")\n    private String continent; \n}",
+    "GameSession": "package com.gunes.DunyaUlkeleri.entity;\n\nimport java.time.LocalDateTime;\nimport java.util.HashSet;\nimport java.util.Set;\n\nimport jakarta.persistence.CollectionTable;\nimport jakarta.persistence.Column;\nimport jakarta.persistence.ElementCollection;\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.GeneratedValue;\nimport jakarta.persistence.GenerationType;\nimport jakarta.persistence.Id;\nimport jakarta.persistence.Index;\nimport jakarta.persistence.JoinColumn;\nimport jakarta.persistence.ManyToOne;\nimport jakarta.persistence.PrePersist;\nimport jakarta.persistence.PreUpdate;\nimport jakarta.persistence.Table;\nimport lombok.Data;\n\n@Entity\n@Table(name = \"game_session\", indexes = {\n    @Index(name = \"idx_category_mode_score\", columnList = \"category, game_mode, currentScore DESC\")\n})\n@Data\npublic class GameSession {\n    \n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @ManyToOne // her oyun birr kullanıcıya ait\n    @JoinColumn(name = \"user_id\" , nullable = false)\n    private User user;\n    \n    @Column(nullable = false)\n    private int currentScore;\n\n    @Column(nullable = false)\n    private int remainingLives = 3;\n\n    @Column(nullable = false)\n    private boolean isFinished;\n\n    @Column(name = \"current_correct_answer\")\n    private String currentCorrectAnswer;\n\n    @Column(nullable = false , updatable = false)\n    private LocalDateTime createdAt;\n\n    @Column(nullable = false)\n    private LocalDateTime updateAt;\n\n    // 🚨 YENİ EKLENDİ: Oyun modu veritabanında tutulacak\n    @Column(name = \"game_mode\")\n    private String gameMode;\n\n    // 🚨 GÜVENLİK YAMASI: Hile (Exploit) kontrolü için sorunun sorulduğu anı tutuyoruz\n    @Column(name = \"last_question_time\")\n    private LocalDateTime lastQuestionTime;\n\n    @PrePersist\n    protected void onCreate(){\n        this.createdAt = LocalDateTime.now();\n        this.updateAt = LocalDateTime.now();\n        this.currentScore = 0;\n        this.isFinished = false;\n        this.lastQuestionTime = LocalDateTime.now(); // İlk soru zamanı\n    }\n\n    @PreUpdate\n    protected void onUpdate(){\n        this.updateAt = LocalDateTime.now();\n    }\n\n    @Column(name = \"category\")\n    private String category;\n    \n    @ElementCollection\n    @CollectionTable(name = \"session_asked_questions\", joinColumns = @JoinColumn(name = \"session_id\"))\n    @Column(name = \"question_id\")\n    private Set<Long>askedQuestionIds = new HashSet<>();\n\n    @Column(name = \"current_question_id\")\n    private Long currentQuestionId;\n}\n"
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "scope": "Delivery traceability; testing and web remain outside development prompts",
+  "requirements": [
+    {
+      "id": "M-01",
+      "title": "Flutter/Dart ve Android",
+      "prompts": [
+        "PDD-01",
+        "PDD-09"
+      ],
+      "sources": [
+        "dunya_ulkeleri_flutter/pubspec.yaml",
+        "dunya_ulkeleri_flutter/lib/main.dart"
+      ],
+      "verification_status": "previous_mobile_record_current_smoke_pending",
+      "scenarios": [
+        {
+          "id": "M-01-A1",
+          "given": "Güncel APK Android cihaz/emülatöre kuruludur.",
+          "when": "Uygulama açılır ve giriş yapılır.",
+          "then": "Anasayfa açılır; temel gezinme kullanılabilir.",
+          "checks": [],
+          "manual_record": "docs/testing/19-account-acceptance-and-session-fix.md"
+        }
+      ]
+    },
+    {
+      "id": "M-02",
+      "title": "15 anlamlı tablo ve ilişkiler",
+      "prompts": [
+        "PDD-02"
+      ],
+      "sources": [
+        "docs/architecture/01-data-model.md",
+        "DunyaUlkeleri/src/main/resources/db/migration/common/V4__independent_password_reset_lifecycle.sql"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "M-02-A1",
+          "given": "Boş veya önceki sürüm veritabanı bulunur.",
+          "when": "Migration ve backend başlatılır; oda oluşturulup saklanır.",
+          "then": "15 uygulama tablosu, ilişkiler ve hesaplar korunur; reset alanları eklenir.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/security/MultiplayerApplicationIntegrationTest.java",
+              "selector": "MultiplayerApplicationIntegrationTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeMigrationTest.java",
+              "selector": "UserCodeMigrationTest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "M-03",
+      "title": "Veri bütünlüğü ve uygun CRUD",
+      "prompts": [
+        "PDD-02",
+        "PDD-04",
+        "PDD-05",
+        "PDD-16"
+      ],
+      "sources": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/UserController.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserServiceImpl.java"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "M-03-A1",
+          "given": "Kimliği doğrulanmış kullanıcı ve başka hesap verisi vardır.",
+          "when": "Profil/avatar güncellenir; kişisel yanlış ve sentetik hesap silinir.",
+          "then": "Değişiklik kalıcıdır; başka hesabın verisine erişilemez.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/AuthLifecycleIntegrationTest.java",
+              "selector": "AuthLifecycleIntegrationTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/StudyWebE2ETest.java",
+              "selector": "StudyWebE2ETest"
+            }
+          ],
+          "manual_record": "docs/testing/19-account-acceptance-and-session-fix.md"
+        }
+      ]
+    },
+    {
+      "id": "M-04",
+      "title": "15 farklı ekran ve navigasyon",
+      "prompts": [
+        "PDD-09",
+        "PDD-10",
+        "PDD-11",
+        "PDD-12",
+        "PDD-13",
+        "PDD-14",
+        "PDD-15",
+        "PDD-16"
+      ],
+      "sources": [
+        "docs/architecture/05-ui-ux.md",
+        "dunya_ulkeleri_flutter/lib/screens/main_screen.dart"
+      ],
+      "verification_status": "previous_mobile_record_current_smoke_pending",
+      "scenarios": [
+        {
+          "id": "M-04-A1",
+          "given": "Kayıtlı mobil ekranlar hazırdır.",
+          "when": "Ana menü ve özellik akışları gezilir; geri dönülür.",
+          "then": "En az 15 anlamlı ekran erişilebilir; navigasyon hedefleri korunur.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/tools/validate_pdd.py"
+            }
+          ],
+          "manual_record": "docs/testing/17-mobile-acceptance-results.md"
+        }
+      ]
+    },
+    {
+      "id": "M-05",
+      "title": "Responsive, loading/error/empty",
+      "prompts": [
+        "PDD-09",
+        "PDD-10",
+        "PDD-11",
+        "PDD-12",
+        "PDD-13",
+        "PDD-14",
+        "PDD-15",
+        "PDD-16"
+      ],
+      "sources": [
+        "dunya_ulkeleri_flutter/lib/screens/multiplayer_history_screen.dart",
+        "dunya_ulkeleri_flutter/lib/utils/error_message_utils.dart"
+      ],
+      "verification_status": "web_checked_mobile_full_matrix_pending",
+      "scenarios": [
+        {
+          "id": "M-05-A1",
+          "given": "Dar ekran, boş liste ve kesilebilir ağ bulunur.",
+          "when": "Liste açılır; ağ kesilip geri getirilir; yeniden dene kullanılır.",
+          "then": "Taşma olmadan yükleniyor/boş/hata gösterilir ve veri yeniden yüklenir.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/ExplorerWebE2ETest.java",
+              "selector": "ExplorerWebE2ETest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/StudyWebE2ETest.java",
+              "selector": "StudyWebE2ETest"
+            }
+          ],
+          "manual_record": "docs/testing/17-mobile-acceptance-results.md"
+        }
+      ]
+    },
+    {
+      "id": "M-06",
+      "title": "Online merkezi backend ve kalıcılık",
+      "prompts": [
+        "PDD-01",
+        "PDD-04",
+        "PDD-05",
+        "PDD-06",
+        "PDD-07",
+        "PDD-08",
+        "PDD-09",
+        "PDD-12",
+        "PDD-13",
+        "PDD-14",
+        "PDD-15",
+        "PDD-16"
+      ],
+      "sources": [
+        "dunya_ulkeleri_flutter/lib/services/user.service.dart",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/JdbcConquestSessionStore.java"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "M-06-A1",
+          "given": "Kullanıcı ve aktif maç backend üzerinden yönetilir.",
+          "when": "Değişiklik yapılır; oturum/uygulama yeniden açılır.",
+          "then": "Profil, oda, tur, skor ve geçmiş merkezi kaynaktan geri gelir.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/repository/MultiplayerPersistenceTest.java",
+              "selector": "MultiplayerPersistenceTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/MultiplayerWebE2ETest.java",
+              "selector": "MultiplayerWebE2ETest"
+            }
+          ],
+          "manual_record": "docs/testing/17-mobile-acceptance-results.md"
+        }
+      ]
+    },
+    {
+      "id": "M-07",
+      "title": "Kimlik ve oturum güvenliği",
+      "prompts": [
+        "PDD-03",
+        "PDD-10"
+      ],
+      "sources": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/AuthServiceImpl.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeServiceImpl.java"
+      ],
+      "verification_status": "backend_checked_google_deferred_current_mobile_pending",
+      "scenarios": [
+        {
+          "id": "M-07-A1",
+          "given": "Yeni hesap ve doğrulama/sıfırlama kodları vardır.",
+          "when": "Kayıt, doğrulama, giriş, yanlış/süresi dolmuş kod, sıfırlama ve çıkış uygulanır.",
+          "then": "Kod türleri birbirini etkilemez; parola/token kuralları korunur; yetkisiz istek reddedilir.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeLifecycleTest.java",
+              "selector": "UserCodeLifecycleTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/AuthCodeAttemptPersistenceTest.java",
+              "selector": "AuthCodeAttemptPersistenceTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/AuthLifecycleIntegrationTest.java",
+              "selector": "AuthLifecycleIntegrationTest"
+            }
+          ],
+          "manual_record": "docs/testing/19-account-acceptance-and-session-fix.md"
+        }
+      ]
+    },
+    {
+      "id": "M-08",
+      "title": "HOST/PARTICIPANT ve merkezi izinler",
+      "prompts": [
+        "PDD-06",
+        "PDD-07",
+        "PDD-08",
+        "PDD-14",
+        "PDD-15"
+      ],
+      "sources": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/RoomRole.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/RoomAccessService.java",
+        "dunya_ulkeleri_flutter/lib/screens/conquest_online_lobby_screen.dart"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "M-08-A1",
+          "given": "İki hesap aynı odada HOST ve PARTICIPANT olarak bulunur.",
+          "when": "Katılımcı başlat/duraklat işlemini UI veya API üzerinden dener.",
+          "then": "Yalnız HOST yönetir; yetkisiz REST/STOMP işlemi reddedilir.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/security/RoomRoleTest.java",
+              "selector": "RoomRoleTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/security/MultiplayerApplicationIntegrationTest.java",
+              "selector": "MultiplayerApplicationIntegrationTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/MultiplayerWebE2ETest.java",
+              "selector": "MultiplayerWebE2ETest"
+            }
+          ],
+          "manual_record": "docs/testing/17-mobile-acceptance-results.md"
+        }
+      ]
+    },
+    {
+      "id": "M-09",
+      "title": "PDD ve izlenebilirlik",
+      "prompts": [
+        "PDD-00",
+        "PDD-01",
+        "PDD-02",
+        "PDD-03",
+        "PDD-04",
+        "PDD-05",
+        "PDD-06",
+        "PDD-07",
+        "PDD-08",
+        "PDD-09",
+        "PDD-10",
+        "PDD-11",
+        "PDD-12",
+        "PDD-13",
+        "PDD-14",
+        "PDD-15",
+        "PDD-16"
+      ],
+      "sources": [
+        "docs/pdd/rebuild/sequence.json",
+        "docs/pdd/rebuild/reference/source-map.json",
+        "docs/history/prompt-usage-log.md"
+      ],
+      "verification_status": "links_checked_independent_rebuild_not_run",
+      "scenarios": [
+        {
+          "id": "M-09-A1",
+          "given": "Sıralı 17 geliştirme adımı ve teslim matrisi vardır.",
+          "when": "Gereksinimden prompt, kaynak ve kabul kaydına geçilir.",
+          "then": "Bağlar geçerlidir; gerçek günlük ile yeniden üretim tarifi ayrılır.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/tools/validate_pdd.py"
+            },
+            {
+              "path": "DunyaUlkeleri/tools/validate_traceability.py"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-01",
+      "title": "Java backend ile gerçek web",
+      "prompts": [],
+      "sources": [
+        "dunya_ulkeleri_web/src/app/main.ts",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/controller/WebEntryController.java"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "C-01-A1",
+          "given": "Web ve Java API aynı origin üzerinden sunulur.",
+          "when": "Giriş, ülke arama, quiz, profil ve çıkış yapılır.",
+          "then": "İşlemler gerçek API/veritabanıyla tamamlanır.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/GeographyWebE2ETest.java",
+              "selector": "GeographyWebE2ETest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-02",
+      "title": "Commit/push ile CI tetikleme",
+      "prompts": [],
+      "sources": [
+        ".github/workflows/ci.yml"
+      ],
+      "verification_status": "local_checked_fresh_push_pending",
+      "scenarios": [
+        {
+          "id": "C-02-A1",
+          "given": "Güncel kod GitHub commit SHA ile kayıtlıdır.",
+          "when": "Push yapılır.",
+          "then": "Aynı SHA için CI otomatik başlar.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/python/ci/test_workflow.py",
+              "selector": "WorkflowGateTest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-03",
+      "title": "JUnit birim ve başarısızlık raporu",
+      "prompts": [],
+      "sources": [
+        "DunyaUlkeleri/pom.xml"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "C-03-A1",
+          "given": "Birim testler ve hata kanıtlama kontrolü vardır.",
+          "when": "Unit aşaması normal ve kasıtlı hatalı girdilerle çalışır.",
+          "then": "JUnit raporları oluşur; başarısız aşama sonraki kapıyı açmaz.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/DeploymentGateFailureTest.java",
+              "selector": "DeploymentGateFailureTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeLifecycleTest.java",
+              "selector": "UserCodeLifecycleTest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-04",
+      "title": "DB/servis/API entegrasyonu",
+      "prompts": [],
+      "sources": [
+        "DunyaUlkeleri/pom.xml",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/AuthServiceImpl.java"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "C-04-A1",
+          "given": "İzole H2/PostgreSQL bulunur.",
+          "when": "Servis/API çağrıları ve migration uygulanır.",
+          "then": "Gerçek kalıcılık, HTTP durumları ve şema geçişi doğrulanır.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/AuthLifecycleIntegrationTest.java",
+              "selector": "AuthLifecycleIntegrationTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/security/MultiplayerApplicationIntegrationTest.java",
+              "selector": "MultiplayerApplicationIntegrationTest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeMigrationTest.java",
+              "selector": "UserCodeMigrationTest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-05",
+      "title": "Selenium web uçtan uca",
+      "prompts": [],
+      "sources": [
+        "DunyaUlkeleri/pom.xml",
+        "dunya_ulkeleri_web/src/features/multiplayer/duel.ts"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "C-05-A1",
+          "given": "Chrome ve izole backend/veritabanı çalışır.",
+          "when": "Gerçek UI giriş, quiz, CRUD ve iki tarayıcı oda akışları kullanılır.",
+          "then": "Kullanıcı akışları baştan sona doğru tamamlanır.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/AccountWebE2ETest.java",
+              "selector": "AccountWebE2ETest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/GeographyWebE2ETest.java",
+              "selector": "GeographyWebE2ETest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/ExplorerWebE2ETest.java",
+              "selector": "ExplorerWebE2ETest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/StudyWebE2ETest.java",
+              "selector": "StudyWebE2ETest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/MultiplayerWebE2ETest.java",
+              "selector": "MultiplayerWebE2ETest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-06",
+      "title": "Gerçek LLM test ajanı",
+      "prompts": [],
+      "sources": [
+        "DunyaUlkeleri/tools/ai-test-agent/agent.py"
+      ],
+      "verification_status": "previous_real_model_record_fresh_pipeline_pending",
+      "scenarios": [
+        {
+          "id": "C-06-A1",
+          "given": "Yerel model ve izin verilen API gereksinimleri hazırdır.",
+          "when": "Model plan üretir; runner gerçek istekleri çalıştırır ve analiz ister.",
+          "then": "Sağlıklı backend kabul edilir; kasıtlı hatalı backend reddedilir.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/AiAgentE2ETest.java",
+              "selector": "AiAgentE2ETest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/python/ai/test_agent.py",
+              "selector": "AgentValidationTest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-07",
+      "title": "Zorunlu CI aşamaları ve hata kapısı",
+      "prompts": [],
+      "sources": [
+        ".github/workflows/ci.yml"
+      ],
+      "verification_status": "linked",
+      "scenarios": [
+        {
+          "id": "C-07-A1",
+          "given": "unit/integration/e2e/ai_agent ve release_gate tanımlıdır.",
+          "when": "Bir test aşaması başarısız veya atlanmış olur.",
+          "then": "Deploy çalışmaz; dört başarılı test işi release kapısını açar.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/python/ci/test_workflow.py",
+              "selector": "WorkflowGateTest"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    },
+    {
+      "id": "C-08",
+      "title": "Build, dağıtım ve sağlık doğrulaması",
+      "prompts": [],
+      "sources": [
+        "Dockerfile",
+        "deploy/server-deploy.sh",
+        "deploy/compose.yaml"
+      ],
+      "verification_status": "fresh_deploy_pending",
+      "scenarios": [
+        {
+          "id": "C-08-A1",
+          "given": "Test edilmiş commit ve dağıtım ortamı vardır.",
+          "when": "Aynı SHA derlenip yayına alınır.",
+          "then": "Web/korumalı API sağlık kontrolü geçer ve dağıtılan revizyon kaydedilir.",
+          "checks": [
+            {
+              "path": "DunyaUlkeleri/src/test/python/ci/test_deploy_health.py"
+            }
+          ],
+          "manual_record": ""
+        }
+      ]
+    }
+  ]
+}

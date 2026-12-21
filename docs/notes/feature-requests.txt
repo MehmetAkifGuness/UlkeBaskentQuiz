@@ -1,0 +1,4 @@
+﻿profil fotoğrafı da isim gibi olacak izi verilince pp de gösterilebilecek 
+
+harita rengi sarı çok kötü sadece yapı olarak o şekilde olması gerekiyordu geri eski şekilde dönelim aynı zamanda uygulamaya artık bayraklara göre ülke bulma modunu da ekleyelim 
+

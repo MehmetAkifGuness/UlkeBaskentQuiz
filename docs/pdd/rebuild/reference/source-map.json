@@ -1,0 +1,278 @@
+{
+  "scope": "Flutter mobile and Java backend development",
+  "modules": [
+    {
+      "prompt": "PDD-00",
+      "title": "Ürün kapsamını ve geliştirme sırasını tanımla",
+      "outputs": [
+        "docs/pdd/README.md"
+      ],
+      "requirements": [
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-01",
+      "title": "Flutter ve Java backend altyapısını kur",
+      "outputs": [
+        "DunyaUlkeleri/pom.xml",
+        "dunya_ulkeleri_flutter/pubspec.yaml",
+        "dunya_ulkeleri_flutter/lib/main.dart"
+      ],
+      "requirements": [
+        "M-01",
+        "M-06",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-02",
+      "title": "15 tabloyu, ülke kataloğunu ve varlıkları kur",
+      "outputs": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/entity/User.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/persistence/MultiplayerJdbcSupport.java",
+        "DunyaUlkeleri/src/main/resources/db/migration/common/V3__multiplayer_sessions.sql",
+        "dunya_ulkeleri_flutter/lib/services/country_catalog_service.dart",
+        "dunya_ulkeleri_flutter/assets/countries/country_catalog.json",
+        "DunyaUlkeleri/src/main/resources/db/migration/common/V4__independent_password_reset_lifecycle.sql"
+      ],
+      "requirements": [
+        "M-02",
+        "M-03",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-03",
+      "title": "Kayıt, JWT, Google ve merkezi güvenliği üret",
+      "outputs": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/AuthServiceImpl.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/JwtAuthenticationFilter.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GoogleAuthService.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/UserCodeService.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeServiceImpl.java"
+      ],
+      "requirements": [
+        "M-07",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-04",
+      "title": "Quiz, günlük görev, sonsuz ve devam motoru",
+      "outputs": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameQuestionService.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameServiceImpl.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DailyChallengeService.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/GameAnswerService.java"
+      ],
+      "requirements": [
+        "M-03",
+        "M-06",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-05",
+      "title": "Hesap CRUD, yanlışlar, lig ve geçmiş sorguları",
+      "outputs": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserServiceImpl.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/UserProfileQueryServiceImpl.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/LeaderboardServiceImpl.java"
+      ],
+      "requirements": [
+        "M-03",
+        "M-06",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-06",
+      "title": "Oda rolleri, JDBC kalıcılık ve STOMP protokolü",
+      "outputs": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/RoomAccessService.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/security/StompSessionAuthInterceptor.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/repository/persistence/MultiplayerJdbcSupport.java"
+      ],
+      "requirements": [
+        "M-06",
+        "M-08",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-07",
+      "title": "Online/bot düello motoru",
+      "outputs": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelGameServiceImpl.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/DuelAnswerService.java"
+      ],
+      "requirements": [
+        "M-06",
+        "M-08",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-08",
+      "title": "Çevrim içi fetih motoru",
+      "outputs": [
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestPlayerColors.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestPauseService.java",
+        "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/service/impl/ConquestGameServiceImpl.java"
+      ],
+      "requirements": [
+        "M-06",
+        "M-08",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-09",
+      "title": "Flutter tema, gezinme, servis ve oturum temelini üret",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/main_screen.dart",
+        "dunya_ulkeleri_flutter/lib/services/active_match_store.dart",
+        "dunya_ulkeleri_flutter/lib/widgets/geo_bottom_nav.dart",
+        "dunya_ulkeleri_flutter/lib/services/user.service.dart"
+      ],
+      "requirements": [
+        "M-01",
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-10",
+      "title": "Mobil giriş, kayıt, doğrulama ve sıfırlama UI",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/login_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/register_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/verify_screen.dart",
+        "dunya_ulkeleri_flutter/lib/providers/auth_provider.dart"
+      ],
+      "requirements": [
+        "M-04",
+        "M-05",
+        "M-07",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-11",
+      "title": "Dashboard ve oyun merkezini oluştur",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/dashboard_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/home_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/setup_screen.dart"
+      ],
+      "requirements": [
+        "M-04",
+        "M-05",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-12",
+      "title": "GameScreen ve tek kişilik oyun deneyimi",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/game_screen/game_over_impl.dart",
+        "dunya_ulkeleri_flutter/lib/screens/game_screen.dart",
+        "dunya_ulkeleri_flutter/lib/providers/game_provider.dart"
+      ],
+      "requirements": [
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-13",
+      "title": "Harita, sözlük, ülke detayı ve hata defteri",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/world_map_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/dictionary_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/country_detail_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/mistake_screen.dart"
+      ],
+      "requirements": [
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-14",
+      "title": "Düello giriş, canlı oyun ve sonuç UI",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/duel_entry_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/duel_game_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/duel_result_screen.dart",
+        "dunya_ulkeleri_flutter/lib/providers/duel_provider.dart"
+      ],
+      "requirements": [
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-08",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-15",
+      "title": "Pratik, bot ve online fetih ekranları",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/conquest_online_lobby_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/conquest_online_game_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/conquest_practice_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/conquest_bot_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen.dart"
+      ],
+      "requirements": [
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-08",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    },
+    {
+      "prompt": "PDD-16",
+      "title": "Profil, ayarlar, sıralama ve online geçmiş UI",
+      "outputs": [
+        "dunya_ulkeleri_flutter/lib/screens/multiplayer_history_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/setup_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/profile_screen.dart",
+        "dunya_ulkeleri_flutter/lib/screens/leaderboard_screen.dart"
+      ],
+      "requirements": [
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-09"
+      ],
+      "acceptance_index": "docs/requirements/traceability.json"
+    }
+  ]
+}

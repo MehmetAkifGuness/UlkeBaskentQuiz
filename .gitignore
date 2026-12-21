@@ -31,3 +31,11 @@ _mvn_*.err
 
 # Flutter design boards
 **/boards/
+
+# Local assistant state and misplaced machine caches
+/.serena/
+/%SystemDrive%/
+/NVIDIA Corporation/
+
+# Source snapshots belong outside the working tree; PDD inputs stay in docs/pdd.
+/*.zip

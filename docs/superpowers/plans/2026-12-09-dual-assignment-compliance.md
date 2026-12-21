@@ -82,7 +82,7 @@
 
 ## Görev 4 — Selenium ile gerçek E2E ve test ayrımı
 
-**Dosyalar:** `DunyaUlkeleri/pom.xml`, `src/e2e/java/com/gunes/DunyaUlkeleri/e2e/GeographyWebE2ETest.java`, test fixture/başlatma yardımcısı ve `docs/pdd/11-test-strategy.md`.
+**Dosyalar:** `DunyaUlkeleri/pom.xml`, `src/test/java/.../e2e/com/gunes/DunyaUlkeleri/e2e/GeographyWebE2ETest.java`, test fixture/başlatma yardımcısı ve `docs/pdd/11-test-strategy.md`.
 
 **Arayüz:** `mvn -Pe2e verify`; `E2E_BASE_URL` yalnız test ortamını gösterir. E2E profilindeki test kaynakları normal unit aşamasına katılmaz. İzole test hesabı doğrulanmış olarak test fixture'ıyla hazırlanır; üretimde fixture endpoint'i açılmaz.
 
@@ -96,9 +96,9 @@
 
 ## Görev 5 — gerçek LLM test ajanı
 
-**Yeni:** `tools/ai-test-agent/` altında küçük Python modülleri: `agent.py` (akış), `llm_client.py` (model çağrısı), `scenario_schema.py` (izinli plan doğrulama), `runner.py` (senaryo çalıştırma), `test_agent.py`; `docs/pdd/12-ai-agent-contract.md`.
+**Yeni:** `DunyaUlkeleri/tools/ai-test-agent/` altında küçük Python modülleri: `agent.py` (akış), `llm_client.py` (model çağrısı), `scenario_schema.py` (izinli plan doğrulama), `runner.py` (senaryo çalıştırma), `test_agent.py`; `docs/pdd/12-ai-agent-contract.md`.
 
-**Arayüz:** `python tools/ai-test-agent/agent.py --requirements <dosya> --base-url <test-url> --output <rapor-dizini>`; `LLM_BASE_URL` ve `LLM_MODEL` açık yapılandırma. Model/env donanım kapasitesi ölçülerek seçilir. Ücretsiz yerel LLM ilk tercih; sağlayıcı/model olmadan başarılı sonuç üretilmez.
+**Arayüz:** `python DunyaUlkeleri/tools/ai-test-agent/agent.py --requirements <dosya> --base-url <test-url> --output <rapor-dizini>`; `LLM_BASE_URL` ve `LLM_MODEL` açık yapılandırma. Model/env donanım kapasitesi ölçülerek seçilir. Ücretsiz yerel LLM ilk tercih; sağlayıcı/model olmadan başarılı sonuç üretilmez.
 
 - [x] Önce kapalı model, zaman aşımı, bozuk JSON, boş plan ve izinsiz eylem için başarısızlık testleri yaz.
 - [x] Gereksinim/test envanterini modele ver; requirementId, scenarioId, action, expectedStatus gibi alanlarla JSON senaryo iste.

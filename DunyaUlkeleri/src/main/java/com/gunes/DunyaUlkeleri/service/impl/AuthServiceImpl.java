@@ -1,3 +1,5 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-03
 package com.gunes.DunyaUlkeleri.service.impl;
 
 import com.gunes.DunyaUlkeleri.dto.request.*;
@@ -91,7 +93,7 @@ public class AuthServiceImpl implements AuthService {
                 .orElseThrow(() -> AppException.notFound("USER_NOT_FOUND", "Bu e-posta adresine ait kullanıcı bulunamadı."));
 
         // 🚨 GÜVENLİK: Veritabanı üzerinden süre ve kaba kuvvet kontrolü
-        userCodeService.validateActiveCode(user);
+        userCodeService.validateVerificationCode(user);
 
         if (request.getCode().equals(user.getVerificationCode())) {
             user.setVerified(true);
@@ -104,7 +106,7 @@ public class AuthServiceImpl implements AuthService {
         }
         
         // Yanlış girildiyse deneme sayısını artırıp DB'ye kaydet
-        userCodeService.recordFailedAttempt(user);
+        userCodeService.recordVerificationFailure(user);
         userRepository.save(user);
         throw AppException.badRequest("INVALID_VERIFICATION_CODE", "Doğrulama kodu geçersiz.");
     }
@@ -144,7 +146,7 @@ public class AuthServiceImpl implements AuthService {
         ));
 
         // 🚨 GÜVENLİK: Süre ve kaba kuvvet kontrolü
-        userCodeService.validateActiveCode(user);
+        userCodeService.validateResetCode(user);
 
         if (request.getResetCode() != null && request.getResetCode().equals(user.getResetCode())) {
             user.setPassword(passwordEncoder.encode(request.getNewPassword()));
@@ -157,7 +159,7 @@ public class AuthServiceImpl implements AuthService {
             return createResponse(null, user.getUsername(), "Şifreniz başarıyla değiştirildi! Yeni şifrenizle giriş yapabilirsiniz.");
         }
         
-        userCodeService.recordFailedAttempt(user);
+        userCodeService.recordResetFailure(user);
         userRepository.save(user);
         throw AppException.badRequest("INVALID_RESET_CODE", "Doğrulama kodu geçersiz veya süresi dolmuş.");
     }

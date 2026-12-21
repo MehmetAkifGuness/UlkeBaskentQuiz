@@ -1,0 +1,186 @@
+{
+  "scope": "Flutter mobile and Java backend development",
+  "steps": 17,
+  "files": {
+    "API-CONTRACT.md": {
+      "bytes": 20462,
+      "sha256": "1b8261ad1c180f44cce4f29e4f2687d0d47353f3266c7df2d8cc87455ec208ad"
+    },
+    "MASTER.md": {
+      "bytes": 1385,
+      "sha256": "d0ee414b4fdd2501247e3e24c1be20f0dee2b181726724ed4ad5978541dcab72"
+    },
+    "PDD-SPEC.md": {
+      "bytes": 1089,
+      "sha256": "1b8c33c15c09b945c9c8f831589a1fbd4c74709354d046031fc932b8db8b5671"
+    },
+    "README.md": {
+      "bytes": 2950,
+      "sha256": "2638db2ebd998b32391d2cbc2ccc1f4e19c3c2344344e0fe1850e1c3a76b195b"
+    },
+    "reference/android/app/build.gradle.kts.txt": {
+      "bytes": 1824,
+      "sha256": "4e519cc1c44d5d84f310e4d05d1756c88f96838174fcb599330659402ed22ee1"
+    },
+    "reference/android/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 201,
+      "sha256": "297c9e63b6fa6e7e8b221900fa1787c1a0e38869d8957da66389fd0f6b00f78e"
+    },
+    "reference/android/settings.gradle.kts.txt": {
+      "bytes": 772,
+      "sha256": "a9b5756048f668d4ebf355116678fd334cd5f2169b7d4518ad19b8df14d3af36"
+    },
+    "reference/assets-manifest.json": {
+      "bytes": 4038,
+      "sha256": "f673ee97f24b38d6ad4b0809a3dc2226b9debb915b31d0e099f187ca2cff40b7"
+    },
+    "reference/assets.zip": {
+      "bytes": 8437684,
+      "sha256": "f906cfdd56efe998f79319557e54c366dfbacdbd4b7af011ae336089cd1d2b71"
+    },
+    "reference/authorization.md": {
+      "bytes": 3760,
+      "sha256": "6d14ad554f671aeaa1de2deb8944b4a042f28834b23a2923be699ea7e652597a"
+    },
+    "reference/backend-pom.xml": {
+      "bytes": 3763,
+      "sha256": "7ded39af27314df98f3784c9cccfae59f538d724d97a950726d6678996abe721"
+    },
+    "reference/baseline.json": {
+      "bytes": 63250,
+      "sha256": "e362496cf5664a7332646942d0166c906fc3f57bc8aa4ddd3f6c2db2386cac5e"
+    },
+    "reference/contracts.json": {
+      "bytes": 43429,
+      "sha256": "f715e8f1d3c887fae3d6e76fb74e17c2727d9fc2ebd0fe0c91cd01fc54ed410f"
+    },
+    "reference/data-model.md": {
+      "bytes": 6577,
+      "sha256": "c5f143c31c5531bd0c1dc341f06bb90c843d4e818c02aef4cde0b91ed74bcd87"
+    },
+    "reference/migrations/common/V1__users_bootstrap.sql": {
+      "bytes": 526,
+      "sha256": "a2e7a390eb25a95070f196ac0011d6c668b26a8de8342ab2e4f513709c0f8637"
+    },
+    "reference/migrations/common/V3__multiplayer_sessions.sql": {
+      "bytes": 3988,
+      "sha256": "72ec43946a2596c1d0fc5a481f043c67030192c9d6811629773f8d83d5c1917d"
+    },
+    "reference/migrations/common/V4__independent_password_reset_lifecycle.sql": {
+      "bytes": 325,
+      "sha256": "f70a21d785fcc30ab0bec6afa4f5f5584c45b6abbe37197513f64d797dba7b41"
+    },
+    "reference/migrations/postgresql/V2__question_seed.sql": {
+      "bytes": 28503,
+      "sha256": "f9345ca42f3bd80c8536043906a23e02709b0fb6b53ec958c1126110f6b939f6"
+    },
+    "reference/product-spec.md": {
+      "bytes": 8960,
+      "sha256": "a7cd70d07e2340a17cf3e8dd77b31030ce114af9ec71db9fd0c607e56a84141b"
+    },
+    "reference/pubspec.lock": {
+      "bytes": 29392,
+      "sha256": "29cbccd1c70b60b2cbcf7cca0e48b38bb3ec2dbdeda5a764a7c1dae9a98417c0"
+    },
+    "reference/pubspec.yaml.txt": {
+      "bytes": 1620,
+      "sha256": "d9112de2bda8e2b4ab2e6457cd14526f4c647c9d3120e4fb2b4630f98199ab0f"
+    },
+    "reference/routing.json": {
+      "bytes": 1492,
+      "sha256": "9d53a874c460cd1f7d6077d3b197987709df1f67af6233093b028f2c07dbdfcf"
+    },
+    "reference/rule-constants.json": {
+      "bytes": 4247,
+      "sha256": "1206b01c4b498a8ca68e0a0148f5f5b41b8c16e1299dbc42978bdfc29b59105b"
+    },
+    "reference/screens.json": {
+      "bytes": 30699,
+      "sha256": "53696787594b01db6f6339aa3d4c5c6118c07af24fe94cc3be10fbc31b8c73c1"
+    },
+    "reference/source-map.json": {
+      "bytes": 9713,
+      "sha256": "ab0275a5f289ecd4097e323ed529dd6a6b10419b97136745ca0d15f8a37838bd"
+    },
+    "reference/table-crud.md": {
+      "bytes": 3650,
+      "sha256": "5028238517956affbdadab85590d7e39e1e17a8e45593a8bfbdcab33bc749548"
+    },
+    "reference/theme.json": {
+      "bytes": 1008,
+      "sha256": "25bf3486365cf4dd89e874c949c95fe8c2d4baf510edfeee256ff92e51343589"
+    },
+    "sequence.json": {
+      "bytes": 8214,
+      "sha256": "314150a48f49ad73cbec5df96d15aeb023d15ad1cf5ab689e7fb86d12fae84d3"
+    },
+    "steps/00-urun-ve-kabul.md": {
+      "bytes": 1449,
+      "sha256": "036e64c570bcb31bab9ed5614988feb6d1478fa26ee634328a6ac8135e8f4786"
+    },
+    "steps/01-altyapi.md": {
+      "bytes": 2209,
+      "sha256": "6f28fc65cea8c0f7fde2e9cb83c55e5a3ec28b8cfc74d9cb45a0ed8dde30dcbc"
+    },
+    "steps/02-veri-ve-varliklar.md": {
+      "bytes": 2242,
+      "sha256": "ac1d95102e54b4ce483d6e28dd5bd5842898a2ec26a39b7d2918a9cb4ed22e70"
+    },
+    "steps/03-kimlik-ve-guvenlik.md": {
+      "bytes": 2580,
+      "sha256": "6adc25c0106e3f4aa90de09c12e0dccc5f77b640f6f3339a08ebae0195e09adf"
+    },
+    "steps/04-tek-kisilik-motor.md": {
+      "bytes": 2200,
+      "sha256": "2431b56697ea7b9c4688ebc0ef10d8724451e64271fb59c9369aaab0a03c85fa"
+    },
+    "steps/05-profil-ve-siralamalar.md": {
+      "bytes": 2066,
+      "sha256": "57ecd287ef6d9157b7c3d73e7946a31e347a00c2a64504d61e75b2d25fd76945"
+    },
+    "steps/06-oda-kalici-altyapi.md": {
+      "bytes": 2173,
+      "sha256": "fb003ef848e3251e39bbb0bf06d54e791d528f63b603fe66c0fcdda8c3be7562"
+    },
+    "steps/07-duello-motoru.md": {
+      "bytes": 1813,
+      "sha256": "ec2f6e7a595f3d9348384a1aeec523483c5b2d8becd742da679caa6ce6475509"
+    },
+    "steps/08-fetih-motoru.md": {
+      "bytes": 1978,
+      "sha256": "de917e524e68630ab4d37ac25890ca45c7c364f654468c30ce3a29ac5e92483c"
+    },
+    "steps/09-flutter-temel.md": {
+      "bytes": 2142,
+      "sha256": "4589db2a254828088740e0b41b7e9b8bcd53ce601d0bcb593d90b123d21a603a"
+    },
+    "steps/10-flutter-kimlik.md": {
+      "bytes": 1961,
+      "sha256": "cd9bdffa39b0f33cfcbf7501b38628547592e14de94fee93991a27548aed23a4"
+    },
+    "steps/11-flutter-anasayfa.md": {
+      "bytes": 1889,
+      "sha256": "8be6223cf835843c8cd7754afd0794f13b54e3452c0af28c48e580b2a75cf49d"
+    },
+    "steps/12-flutter-oyun.md": {
+      "bytes": 2113,
+      "sha256": "c693ea3a790748491ccf44e7f1f712c1eacd5d7cd357d4e720a52978a636f22e"
+    },
+    "steps/13-flutter-ogrenme.md": {
+      "bytes": 2081,
+      "sha256": "6f3f008a9e7b05a76641436d5900ce4618f06e5570f09947b4508be8f05c3627"
+    },
+    "steps/14-flutter-duello.md": {
+      "bytes": 1814,
+      "sha256": "080e416f5d49c1de95ea4c177e7dd36354b379a7d25874338d26a8e6b0085612"
+    },
+    "steps/15-flutter-fetih.md": {
+      "bytes": 2061,
+      "sha256": "ab002feb3a71325c64b31f0df3d0f5adcb0b49f19a9b65743d53936619c66a7a"
+    },
+    "steps/16-flutter-hesap.md": {
+      "bytes": 2157,
+      "sha256": "fa7fa3cb9feb319ab623d050a63412a440a13d8d54506ce5c5b12d73ac7541d8"
+    }
+  }
+}

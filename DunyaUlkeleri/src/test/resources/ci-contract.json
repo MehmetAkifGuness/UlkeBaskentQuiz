@@ -1,0 +1,64 @@
+{
+  "jobs": [
+    "unit",
+    "integration",
+    "e2e",
+    "ai_agent",
+    "release_gate",
+    "deploy"
+  ],
+  "test_chain": [
+    "unit",
+    "integration",
+    "e2e",
+    "ai_agent"
+  ],
+  "release_requires": [
+    "unit",
+    "integration",
+    "e2e",
+    "ai_agent"
+  ],
+  "deploy_requires": [
+    "release_gate"
+  ],
+  "deploy_branch": "main",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "artifact_retention_days": 14,
+  "versions": {
+    "LLM_BASE_URL": "http://127.0.0.1:11434",
+    "LLM_MODEL": "qwen2.5:0.5b",
+    "LLM_MODEL_DIGEST": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "OLLAMA_HOST": "127.0.0.1:11434"
+  },
+  "runtime_download": [
+    "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64.tar.zst \\",
+    "printf '%s  %s\\n' cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b \\"
+  ],
+  "actions": [
+    "actions/checkout@v7",
+    "actions/setup-java@v6",
+    "actions/setup-node@v6",
+    "actions/setup-python@v6",
+    "actions/upload-artifact@v6",
+    "actions/upload-artifact@v6",
+    "actions/checkout@v7",
+    "actions/setup-java@v6",
+    "actions/setup-node@v6",
+    "actions/upload-artifact@v6",
+    "actions/checkout@v7",
+    "actions/setup-java@v6",
+    "actions/setup-node@v6",
+    "actions/upload-artifact@v6",
+    "actions/checkout@v7",
+    "actions/setup-java@v6",
+    "actions/setup-node@v6",
+    "actions/setup-python@v6",
+    "actions/upload-artifact@v6",
+    "actions/checkout@v7"
+  ],
+  "node": "24"
+}

@@ -1,3 +1,5 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-09
 // lib/screens/main_screen.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart'; // 🚨 YENİ EKLENDİ

@@ -1,3 +1,5 @@
+// Development prompts: docs/pdd/README.md.
+// PDD-02
 import 'dart:convert';
 
 import 'package:dunya_ulkeleri_flutter/models/dictionary_model.dart';

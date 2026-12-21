@@ -15,6 +15,7 @@ public class RegisterRequest {
     @NotBlank(message = "E-posta boş olamaz")
     private String email;
 
+    @NotBlank(message = "Şifre boş olamaz")
     @Size(min = 6, message = "Şifre en az 6 karakter olmalıdır")
     private String password;
 
