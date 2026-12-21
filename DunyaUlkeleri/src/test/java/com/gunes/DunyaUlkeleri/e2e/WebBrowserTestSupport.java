@@ -70,6 +70,8 @@ abstract class WebBrowserTestSupport {
         if (binary != null && !binary.isBlank()) options.setBinary(binary);
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        // Poll conditions locate elements again when async page updates replace their DOM nodes.
+        wait.ignoring(StaleElementReferenceException.class);
         driver.get("http://127.0.0.1:" + port + "/web/");
     }
 

@@ -78,5 +78,22 @@
     "account_deleted": false,
     "signed_out_at_end": true
   },
-  "evidence_scope": "Application sources at the pinned revision; later documentation-only commits do not change this application evidence."
+  "evidence_scope": "Application sources at the pinned revision; later documentation or test-helper changes do not change this application evidence.",
+  "release_blocking_regression": {
+    "revision": "2b0a5e8a650476a02fd14ae15ab47ae27ead5827",
+    "ci_url": "https://github.com/MehmetAkifGuness/UlkeBaskentQuiz/actions/runs/50852158384",
+    "failed_job": "e2e",
+    "cause": "StaleElementReferenceException while polling answer-feedback after an asynchronous DOM update",
+    "ai_agent": "skipped",
+    "release_gate": "skipped",
+    "deploy": "skipped",
+    "live_server_remained_at": "f15707aff37958fcb53766b18e5482d993d8441e",
+    "fix": "WebDriverWait reacquires elements when a polling condition encounters a stale DOM reference; assertions and the 20-second timeout are unchanged",
+    "local_selenium_regression": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
 }
