@@ -8,7 +8,7 @@
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/main.dart",
-      "sha256": "995e95f385a7b94bdec4666f335f56f2160d9e71d11f998161b2f399a8c9f8d9"
+      "sha256": "dc9e2fe57b7f4dc40914791b8073951a19fe7de08b1cf923a8706152d7ed774f"
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/models/auth_model.dart",
@@ -244,7 +244,7 @@
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen/flag_card_impl.dart",
-      "sha256": "3f0596864e8ddd98e97b5ac98723db330886f8bbaab023baf12123c2664ab69c"
+      "sha256": "a9e088948c9df16bda5c62d2f48eba1d4a5319cd021229a2c787ca5be3195ff3"
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen/location_card_impl.dart",
@@ -276,7 +276,7 @@
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/dashboard_screen.dart",
-      "sha256": "c9c9c96c5b583164b339d010e9e7f732f13d5e4be207cf67edb50db5d1e5c097"
+      "sha256": "b11c5b3806101857f75ab953f1102ee5c4067b133647008df10d069c1c19574a"
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/dictionary_screen/scrollable.dart",
@@ -340,7 +340,7 @@
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/game_screen/body_impl.dart",
-      "sha256": "dee8677133b48b57cc0fc1e932e6692d7e3125a66b0eabcc0970d62d1bfbeb10"
+      "sha256": "46247ef894146a036649ac77581a56027a63a473b8e910139046b2b8896f690b"
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/game_screen/flag_question.dart",
@@ -356,7 +356,7 @@
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/game_screen.dart",
-      "sha256": "2735ffb68a83a6c8443d5fc7f4df4f59d49c0c23eb7e2f3623ddf32a5defd1d5"
+      "sha256": "258686f84c506063f4bd48a73a966852aa3d2dfbd5b734b69c3310bbfdda4fe7"
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/screens/home_screen/cards.dart",
@@ -544,7 +544,7 @@
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/services/user.service.dart",
-      "sha256": "059df0fb9813be5caaa2d3921c1a0ad0d854fa24d7c1cc6c597480917957982b"
+      "sha256": "4d525a261950462e44e041595022b11e86036d302ffcb6138a9525709593630c"
     },
     {
       "path": "dunya_ulkeleri_flutter/lib/theme/app_theme.dart",
@@ -601,6 +601,10 @@
     {
       "path": "dunya_ulkeleri_flutter/lib/widgets/google_button_web.dart",
       "sha256": "a6ae1cca2cd513d0f5c0709fd901243ef6e2254a12f5b042bdc8967832cef5db"
+    },
+    {
+      "path": "dunya_ulkeleri_flutter/lib/widgets/quiz_question_card.dart",
+      "sha256": "b0c242d5f0be3d8e15f95b3cd78e2d8c8f4cceac5563d73feffc1b8ea9ccecab"
     },
     {
       "path": "DunyaUlkeleri/src/main/java/com/gunes/DunyaUlkeleri/config/ApiConfig.java",

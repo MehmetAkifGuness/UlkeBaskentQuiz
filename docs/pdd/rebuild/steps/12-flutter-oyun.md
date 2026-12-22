@@ -29,7 +29,11 @@ GameScreen ve tek kişilik oyun deneyimi. Önceki adımların ürettiği kaynakl
 - Bayrak görseli ve dört seçenek kompakt ekranda taşmamalıdır.
 - Belirsiz cevapta yeniden POST gönderilmemeli ve farklı soru okunana kadar giriş kilitli kalmalıdır.
 
+Soru alanını kullanılabilir yüksekliğe uyarlayan bağımsız QuizQuestionCard widget'ını üret. Dar/yüksekliği sınırlı alanda bayrak veya simge ile soru metnini yan yana göster; geniş alanda dikey kart kullan. Bayrak/soru metni birlikte görünmeli, uzun içerik gerektiğinde kaydırılabilmeli. Şıkların tıklama ve cevap iş mantığını koru.
+
 ## Oluşan dosyalar
+
+- `dunya_ulkeleri_flutter/lib/widgets/quiz_question_card.dart`
 
 - `dunya_ulkeleri_flutter/lib/screens/game_screen/game_over_impl.dart`
 - `dunya_ulkeleri_flutter/lib/screens/game_screen.dart`

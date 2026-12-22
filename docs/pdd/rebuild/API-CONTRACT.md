@@ -622,3 +622,11 @@ Record bileşenleri ve annotation kuralları:
 | showAvatarOnLeaderboard | boolean | Bildirilmemiş |
 | hasPlayedDaily | boolean | Bildirilmemiş |
 | dailyStreak | Integer | Bildirilmemiş |
+
+## Alan anlamları ve hata konuları
+
+- GameStatusResponse.countryName, bayrak modunda katalogdaki tam Türkçe ülke adıdır; ISO koduna dönüştürülmez. Başkentten ülkeye soruda null olabilir; soru questionText ile gösterilir. Bu lookup verisinin istemciye verilmesi tam anti-cheat gizliliği garantisi sayılmaz.
+- Düelloda COUNTRY_TO_CAPITAL / CAPITAL_TO_COUNTRY / MIXED kullanılır; tek kişilik bayrak modu düelloya taşınmaz.
+- /topic/duel/{sessionId}/errors: DuelErrorDto(code,message).
+- /topic/conquest/{sessionId}/errors: ConquestErrorDto(code,message).
+- Hata abonelikleri aynı oda üyeliği ve geçerli oturum kontrolüne tabidir; /user için yeni bir hata kuyruğu icat edilmez.

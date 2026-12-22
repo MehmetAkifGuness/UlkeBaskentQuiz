@@ -44,7 +44,7 @@ Google düğmesi için `.env.example` örneğinden `.env.local` oluşturup publi
 
 ## Testler
 
-Web testlerinin tümü backend modülünde tutulur: Node birim kaynakları DunyaUlkeleri/src/test/web, Selenium/LLM senaryoları DunyaUlkeleri/src/test/java altındadır. Bu pakette test klasörü veya test script'i bulunmaz. Komut ve ortam bilgileri [merkezi test rehberinde](../docs/testing/README.md), sonuçlar [YDG kabul kaydında](../docs/testing/21-ydg-web-acceptance.md) bulunur.
+Web testlerinin tümü backend modülündeki DunyaUlkeleri/src/test/java altında JUnit/Selenium olarak tutulur. Ders ZIP'lerinde olmayan Node test runner ve Python unittest paketleri kaldırıldı. Bu pakette test klasörü veya test script'i bulunmaz. Komut ve ortam bilgileri [merkezi test rehberinde](../docs/testing/README.md), sonuçlar [YDG kabul kaydında](../docs/testing/21-ydg-web-acceptance.md) bulunur.
 
 ## Varlıklar
 

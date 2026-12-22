@@ -22,7 +22,7 @@ Kullanıcı adı güncelleme en az 3/en çok 20 karakter, trim ve benzersizlik; 
 
 ## Tek kişilik oyun
 
-API modları COUNTRY_TO_CAPITAL, CAPITAL_TO_COUNTRY, MIXED, FLAG_TO_COUNTRY ve ENDLESS; kategori kıta veya Dünya, günlük özel kategori DailyChallenge. Soru/yanıt doğru cevapları sunucuda kalır, normal state DTO'suna sızmaz; yanıt sonrası lastCorrectAnswer/lastAnswerCorrect geri bildirimi kullanılabilir. Dört farklı şık, doğru şık bir kez; bayrak modu ISO/ülke bilgisiyle görsel soru. Yeni oyunda eski yarım oturum terk edilmiş olarak bitirilir; sahiplik sunucuda kontrol edilir.
+API modları COUNTRY_TO_CAPITAL, CAPITAL_TO_COUNTRY, MIXED, FLAG_TO_COUNTRY ve ENDLESS; kategori kıta veya Dünya, günlük özel kategori DailyChallenge. Doğru cevap sunucuda doğrulanır; lastCorrectAnswer/lastAnswerCorrect cevap sonrası geri bildirim alanlarıdır. countryName alanı katalogdaki tam Türkçe ülke adını taşır; FLAG_TO_COUNTRY bayrak çizimi bu adla katalogdan ISO bulur, alanı ISO kodu olarak yeniden yorumlama. CAPITAL_TO_COUNTRY sorusunda questionText başkenti belirtir; countryName boş bırakılabilir. Mevcut bayrak görseli lookup verisi tam bir istemci tarafı anti-cheat gizliliği garantisi değildir. Dört farklı şık, doğru şık bir kez; bayrak modu ISO/ülke bilgisiyle görsel soru. Yeni oyunda eski yarım oturum terk edilmiş olarak bitirilir; sahiplik sunucuda kontrol edilir.
 
 Normal oyun 3 can, ENDLESS 1 can ve ilk yanlışta bitiş. Normal yanlış can azaltır, hata defterine kaydeder; doğru yanıt puan kazandırır ve sorulmuşlar kümesine eklenir. Puan = clamp(round(2000/max(0.1,süreSaniye)),200,2000). Örnekler: 0.1→2000, 1→2000, 2→1000, 10→200, 100→200. Sunucu süresinden 500ms tolerans düşülür; client süresi 3 saniyeden fazla avantaj yaratıyorsa sunucu süresi kullanılır. 100ms'den hızlı spam yanıtı reddedilir. ENDLESS soru havuzu tükendiğinde yeniden kullanılabilir; sıradan oyunda veri bitişi doğru işlenir.
 
@@ -43,3 +43,7 @@ Lig eşikleri Bronz 0/Gümüş 1000/Altın 2000/Platin 3000/Elmas 4000/Usta 5000
 ## Öğrenme ve profil
 
 195 ülke sözlüğü: arama/kıta filtresi/liste→detay; ülke/başkent/kıta/bayrak/harita konumu. Dünya haritası gerçek GeoJSON geometrileri, ISO alias eşlemesi ve representative point; viewport/RNG/data nesnesi her Provider tick'inde yeniden yaratılmaz. Hata defteri kendi yanlışlarını ve silmeyi sunar. Sıralama kategori/mod ve kupa ligi; isim/fotoğraf gizliliği. Profil toplam ustalık, kategori rekoru, günlük seri ve lig; çevrim içi geçmiş en yeni 100, aktif üyelikte devam, bitmişte devam yok. Ayarlar ses/titreşim, görünürlük izinleri, gizlilik ve SİL onaylı hesap silme.
+
+## Açık mobil protokol ayrıntıları
+
+Düello seçimleri COUNTRY_TO_CAPITAL, CAPITAL_TO_COUNTRY ve MIXED ile sınırlıdır; bayrak modu tek kişilik oyuna aittir. Düelloya yeni bayrak alanı veya emoji protokolü ekleme. Uygulama seviyesinde STOMP hataları /topic/duel/{sessionId}/errors ve /topic/conquest/{sessionId}/errors konularında sırasıyla DuelErrorDto(code,message) ve ConquestErrorDto(code,message) taşır. Üyelik/oturum abonelik denetimleri state konularıyla aynıdır; /user öneki ayrı bir hata kuyruğu olduğu anlamına gelmez.

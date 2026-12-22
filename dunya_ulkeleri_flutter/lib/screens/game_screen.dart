@@ -9,6 +9,7 @@ import '../providers/game_provider.dart';
 import '../providers/profile_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/answer_button.dart';
+import '../widgets/quiz_question_card.dart';
 import '../providers/settings_provider.dart';
 import '../services/country_catalog_service.dart';
 

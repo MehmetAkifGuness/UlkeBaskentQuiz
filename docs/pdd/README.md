@@ -9,3 +9,5 @@ Bu klasör yalnız mobil uygulamanın ve backend'in geliştirme anlatımını i�
 Süreç mevcut projeden çıkarılmış bir geliştirme dizisidir; tarihsel sohbet dökümü olarak sunulmaz.
 
 [Gereksinim–prompt–kod–kabul matrisi](../requirements/traceability.md) ve [gerçek prompt kullanım günlüğü](../history/prompt-usage-log.md), üretim tarifinin teslim kanıtlarıyla ilişkisini gösterir. Web/test üretim adımları bu prompt dizisine eklenmez.
+
+[Bağımsız yeniden üretim kaydı](../testing/pdd-reproduction-2026-12-22.md): 17 adım, Android/Java derlemeleri ve temel API smoke kontrolü tamamlandı. Girdi düzeltmeleri, geç tamamlanan dosyalar ve doğrulanmamış alanlar açıkça kayıtlıdır.

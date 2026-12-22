@@ -1,40 +1,40 @@
 # Backend ve web testleri
 
-Bütün test kaynakları backend modülünde bulunur. Flutter testleri yoktur; TypeScript web paketinde de test kaynakları tutulmaz. Bu belgede aksi belirtilmedikçe komutlar DunyaUlkeleri klasöründe çalıştırılır. Java 21, Node 24 ve Python gerekir; Maven yerine wrapper kullanılabilir.
+Aktif testler yalnız backend `DunyaUlkeleri/src/test/java` ve `src/test/resources` altındadır. Kullanıcının paylaştığı ders ZIP'lerindeki JUnit 5, Mockito, H2/JDBC, AssertJ, parametreli test ve Selenium yaklaşımı esas alınır. Flutter testi, Node test runner veya Python unittest paketi yoktur.
 
-Ders örnekleriyle aynı ortak kök src/test dizinidir. Birim, entegrasyon, Selenium ve LLM Java kaynakları src/test/java altında derlenir; çıktı target/test-classes olur. Birim/entegrasyon komutları e2e paketini çalıştırmaz. e2e profili Selenium senaryolarını, açık AiAgentE2ETest seçimi ise model senaryosunu çalıştırır. [Ders eşleştirmesi](../architecture/course-examples-alignment.md) incelenen arşivleri açıklar.
+| Kapsam | Komut (DunyaUlkeleri içinde) |
+| --- | --- |
+| Java birim testleri | `mvn -Punit test` |
+| Java entegrasyon testleri | `mvn -Pintegration test` |
+| Bütün normal Java testleri | `mvn test` |
+| Selenium web senaryoları | `mvn -Pe2e verify` |
+| YDG yerel model entegrasyonu | `mvn -Pe2e -Dit.test=AiAgentE2ETest verify` |
 
-| Kaynak | Amaç | Komut |
-| --- | --- | --- |
-| src/test/java | Java birim | `mvn -Punit test` |
-| src/test/java | Java entegrasyon | `mvn -Pintegration test` |
-| src/test/web | Web kaynaklarının Node birim kontrolleri | `npm test` |
-| src/test/java/.../e2e | Selenium web kabulü | `mvn -Pe2e verify` |
-| src/test/python/ci | CI kapısı ve dağıtım sağlık kontrolü | `npm run test:ci` |
-| src/test/python/ai | AI ajanı doğrulama/koruma | `npm run test:agent` |
+Windows'ta Maven wrapper `.\mvnw.cmd`, diğer sistemlerde `./mvnw` kullanılabilir. Java 21 ve Maven gerekir. Node yalnız TypeScript web uygulamasını derlemek için kullanılır; bir test çalıştırıcısı değildir. Önceden derlenmiş, değişmemiş web çıktısıyla tekrar testte `-Dweb.skipBuild=true` kullanılabilir.
 
-Önce `python -m pip install -r src/test/python/requirements.txt` ile Python gereksinimini hazırla. Node kontrolleri yerleşik runner ve native TypeScript desteğini kullanır; backend'e npm bağımlılığı kurulmaz. Maven web'in TypeScript/Vite üretim derlemesini hazırlar.
+Birim testleri bağımlılıkları Mockito ile taklit eder; başarı, hata ve sınır durumlarını JUnit assertion'larıyla doğrular. Entegrasyon testleri gerçek servis/repository ve SQL fixture verileri kullanır. Normal Java testleri H2 ile çalışır. PostgreSQL'e özgü migration ve gerçek web senaryoları yalnız localhost üzerindeki `codex_` adlı ayrı test veritabanında çalışır; üretim veritabanı kabul edilmez.
 
-Java'nın normal testleri H2 kullanır. PostgreSQL migration kontrolü ve tarayıcı/LLM senaryoları için yalnız localhost üzerinde adı codex_ ile başlayan ayrı veritabanı kullanılır. Ortam değişkenleri CODEX_TEST_DB_URL (jdbc:postgresql://127.0.0.1:PORT/codex_NAME), CODEX_TEST_DB_USER ve CODEX_TEST_DB_PASSWORD'dür. Gerçek kullanıcı veya üretim veritabanı kullanılmaz. Selenium için Chrome gerekir; senaryolar fixture hesaplarını temizler.
+Tarayıcı testleri için Chrome ve `CODEX_TEST_DB_URL` (ör. `jdbc:postgresql://127.0.0.1:55449/codex_ydg_web`), `CODEX_TEST_DB_USER`, `CODEX_TEST_DB_PASSWORD` ayarlanır. Test hesapları senaryo sonunda temizlenir. Gerçek kullanıcı hesabı veya mobil cihaz gerekmez.
 
-Gerçek LLM senaryosu: `mvn -Pe2e -Dit.test=AiAgentE2ETest verify`. Önce Ollama servisini ve seçilen modeli hazırla; LLM_BASE_URL (ör. http://127.0.0.1:11434) ve LLM_MODEL ayarla. Üretim aracı tools/ai-test-agent altındadır; buradaki requirements.txt pip dosyası değil, ajan için ürün gereksinimleridir.
+Selenium; kayıt/doğrulama/reset, giriş/çıkış, profil/hesap silme, sözlük, quiz, günlük/sonsuz oyun, harita, yerel fetih, düello ve çevrimiçi fetih akışlarını sınar. Deploy/legal hesap silme sayfasının üç Node testi gerçek Chrome ve gerçek test API'sini kullanan `LegalDeletionWebE2ETest` içine taşındı. Geç gelen quiz yanıtının önceki hesabı geri getirmemesi `GeographyWebE2ETest` içinde sınanır. Çıkarılan Node/Python testlerinin birebir tamamının taşındığı iddia edilmez.
 
-Raporlar target/unit-reports, target/integration-reports, target/failsafe-reports; tarayıcı kanıtları target/e2e-artifacts altındadır. GitHub Actions sırası unit → integration → e2e → ai_agent → release_gate → deploy'dur; dört test işi başarılı olmadan dağıtım başlamaz.
+YDG'nin yapay zekâ ajanı gereksinimi ayrı ödev şartıdır. Mevcut `AiAgentE2ETest` JUnit entegrasyon testi korunur; `tools/ai-test-agent` üretim aracını çağırır. Python unittest veya ek bir test framework'ü çalıştırmaz. Gerçek koşu için Ollama, `LLM_BASE_URL` ve `LLM_MODEL` gerekir. Bu aracın `requirements.txt` dosyası pip bağımlılık listesi değil, ürün senaryosu girdisidir.
 
-PDD girdileri `python tools/validate_pdd.py` ile kontrol edilir. Bu kontrol prompt, kaynak bağı, şema, varlık ve paket bütünlüğünü doğrular; ayrı bir AI ile projenin yeniden yazıldığını kanıtlamaz. PDD'nin kendisi web/test/CI üretim promptu içermez.
+CI sırası `unit → integration → e2e → ai_agent → release_gate → deploy` olarak korunur. Java ve Selenium başarısızsa dağıtım başlamaz. Raporlar `target/unit-reports`, `target/integration-reports`, `target/failsafe-reports`; tarayıcı ekran görüntüleri `target/e2e-artifacts` altındadır.
 
-[Web kabul kaydı](21-ydg-web-acceptance.md), [test stratejisi](11-test-strategy.md), [AI ajanı sözleşmesi](12-ai-agent-contract.md). Diğer tarihli kabul belgeleri önceki çalışmaları kaydeder; güncel test yerleşimi bu belgededir.
+PDD ve teslim belgeleri `python tools/validate_pdd.py` ile `python tools/validate_traceability.py` kullanılarak denetlenir. Bunlar belge/paket bütünlük araçlarıdır; ürün testi veya ayrı AI yeniden üretimi değildir. PDD yalnız Flutter/backend geliştirme adımlarını kapsar.
 
-21 Aralık 2026 yerel doğrulaması: 55 Java birim, 23 Java entegrasyon, 22 Node web birim, 25 Selenium, 12 CI/sağlık, 8 ajan koruma ve 1 gerçek LLM testi başarılıdır. Selenium'un diğer 22 senaryosu tam koşuda; yenilenmeye bağlı eski DOM referansı sorunu düzeltilen çok oyunculu grup 3 senaryoyla son koşuda geçti. Beklentiler ve gerçek tarayıcı etkileşimleri korunur.
+[Ders ZIP eşleştirmesi](../architecture/course-examples-alignment.md), [test stratejisi](11-test-strategy.md), [gereksinim matrisi](../requirements/traceability.md).
 
-Node kapsamı, uygulamanın 19 testine ek olarak deploy/legal hesap silme sayfasının 3 testini de içerir. Bu testlerin tamamı src/test/web altındadır ve CI'da zorunludur. Flutter testi çalıştırılmaz. PDD'nin kaynak ve ZIP girdileri ayrıca doğrulanmıştır; bağımsız AI yeniden üretimi yapılmamıştır. Bu düzenleme push/deploy edilmedi.
+Önceki [CI/canlı/mobil kanıtı](delivery-2026-12-21.json) kendi sabit revizyonuna aittir. Ders kapsamına uyum değişikliği için yeni push/deploy yapılmadıkça bu tarihli kanıt güncel workflow çalıştırılmış gibi sunulmaz.
 
-Ders örneklerine uyum sonrası son koşu: 55 Java birim + 23 Java entegrasyon + 25 Selenium + 22 Node + 12 CI/sağlık + 8 ajan koruma = 145 başarılı test. Selenium'un 25 senaryosu bu kez tam koşuda geçti. Gerçek LLM yeniden çalıştırılmadı; ortak src/test/java içindeki sınıfı derlendi. Önceki paragraftaki model sonucu önceki koşuya aittir.
+## Ders kapsamına uyum sonrası yerel doğrulama
 
-Gereksinim ve kabul bağları [teslim matrisindedir](../requirements/traceability.md). Proje kökünde `python DunyaUlkeleri/tools/validate_traceability.py` bağların varlığını kontrol eder; senaryoları çalıştırmaz. PDD girdileri güncellendiğinde `python DunyaUlkeleri/tools/refresh_pdd.py` mevcut 17 adımı koruyarak kaynak/migration parmak izlerini ve ZIP’i yeniler.
+89 normal Java ve 29 Selenium testi başarılı; başarısızlık, hata ve atlanan test yok. Önce değişen iki Selenium sınıfındaki 12 senaryo, ardından tam Java ve web koşuları çalıştırıldı. PDD ve gereksinim bağlantıları ile değişen Markdown dosyalarının yerel bağlantıları doğrulandı. Yeni bağımlılık eklenmedi; geliştirme promptlarının sayısı 17 olarak korundu. Sonraki mobil/PDD iyileştirmeleri aşağıdaki kayıtlardadır.
 
-## 21 Aralık — kod yaşam döngüsü düzeltmesi
+Mevcut LLM JUnit sınıfı yerelde derlendi. Güncel commitin model, CI ve dağıtım sonuçları GitHub Actions koşusundan ayrıca doğrulanmalıdır. Çıkarılan testler proje dışındaki geri dönüş yedeğinde saklanır.
 
-Doğrulama/reset durumları ayrıldı; V4 iki reset alanını ekliyor. Eksik oluşturulma zamanı reddediliyor. Yerel tam normal Java: 89 başarılı; PostgreSQL üzerinden Selenium: 25; Node: 22; CI/sağlık: 12; ajan koruma: 8; gerçek LLM: 1 JUnit başarılı (sağlıklı API kabul, kasıtlı hatalı API ret). Toplam 157. Dart analizi hata vermedi. PDD ve teslim bağları ayrıca doğrulandı; bu kontroller bağımsız AI yeniden üretimi değildir. Google pozitif giriş kullanıcı kararıyla beklemededir. Güncel CI/canlı/mobil sonuçları teslim revizyonu üzerinden ayrıca kontrol edilir.
+[Bağımsız PDD yeniden üretimi](pdd-reproduction-2026-12-22.md), asıl uygulamadan ayrı bir klasörde gerçekleştirildi: Java/Android derlemeleri ve izole temel API akışları geçti. Girdi düzeltmeleri ve kabul sınırları kayıtta açıklanır; yalnız paket bağlantı kontrolünün yeniden üretim kanıtı olduğu iddia edilmez.
 
-Son uygulama teslimi: [revizyona sabit CI/canlı/mobil sonuçları](delivery-2026-12-21.json). Altı GitHub aşaması başarılı; canlı sunucu aynı SHA, Flyway V4 ve 15 tablo doğrulandı. Mobil temel kabul geçti; bütün ekran/boyut birleşimleri veya Google pozitif giriş doğrulandı iddiası yoktur.
+
+[22 Aralık mobil kabulü](mobile-acceptance-2026-12-22.json): 23 ekran kaynağı × 2 ölçü görsel inceleme, gerçek normal giriş/yanlış şifre/çıkış/yeniden başlatma kontrolleri. Bellek fixture durumları ve Google/iki oyunculu mobil maç sınırları kayıt içinde ayrıdır. Ekran görüntüleri ve manuel kontrol yardımcıları hesap verilerini korumak için proje dışında tutulur. Flutter test paketi eklenmedi.

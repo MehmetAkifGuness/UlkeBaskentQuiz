@@ -28,6 +28,8 @@ Material3 koyu tema tokenlarını birebir uygula; font ekleme. GeoBackground koy
 - Beş sekmeli kabuk doğru hedefi açmalı ve aktif maç kimliği geri yüklenmelidir.
 - Eski 401 yeni oturumu kapatmamalı, güncel oturumun eşzamanlı 401 yanıtları tek çıkış yapmalıdır.
 
+Oturum geri yüklemeyi uygulama açılışında tek kez başlat; AuthProvider her bildiriminde aynı Future yeniden oluşturulmasın. Giriş yüklenirken yazılan form alanları korunmalı. Ekranın oturum kararı güncel auth.token üzerinden verilmeli; çıkıştan sonra geçmişte başarılı olmuş geri yükleme sonucu kullanıcıyı tekrar ana ekrana taşımamalı.
+
 ## Oluşan dosyalar
 
 - `dunya_ulkeleri_flutter/lib/screens/main_screen.dart`

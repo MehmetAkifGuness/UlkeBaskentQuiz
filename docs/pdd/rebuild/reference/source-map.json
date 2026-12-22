@@ -192,7 +192,8 @@
       "outputs": [
         "dunya_ulkeleri_flutter/lib/screens/game_screen/game_over_impl.dart",
         "dunya_ulkeleri_flutter/lib/screens/game_screen.dart",
-        "dunya_ulkeleri_flutter/lib/providers/game_provider.dart"
+        "dunya_ulkeleri_flutter/lib/providers/game_provider.dart",
+        "dunya_ulkeleri_flutter/lib/widgets/quiz_question_card.dart"
       ],
       "requirements": [
         "M-04",

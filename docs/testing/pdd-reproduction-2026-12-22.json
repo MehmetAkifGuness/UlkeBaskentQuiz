@@ -1,0 +1,79 @@
+{
+  "experiment": "Independent Flutter/Java PDD reconstruction",
+  "verified_at": "2026-12-22T11:12:33.979922+00:00",
+  "result": "RECONSTRUCTED_WITH_DOCUMENTED_AMENDMENTS_AND_LIMITS",
+  "generation_steps": 17,
+  "input_revisions": [
+    "initial",
+    "inputs-v2",
+    "amendment02",
+    "amendment03",
+    "amendment04"
+  ],
+  "coverage": {
+    "java_application_sources": 96,
+    "dart_sources": 52,
+    "dto_contracts": 38,
+    "dto_files_present": 38,
+    "enum_contracts": 6,
+    "expected_rest_mappings": 44,
+    "actual_rest_mappings": 44,
+    "expected_stomp_actions": 8,
+    "actual_stomp_actions": 8,
+    "source_map_paths": 62,
+    "source_map_missing": [],
+    "named_screens": 23,
+    "catalogue_countries": 195,
+    "seed_countries": 195,
+    "catalogue_seed_names_equal": true,
+    "geo_features": 195,
+    "resolved_geo_isos": 195,
+    "missing_geo": [],
+    "assets_hashes_matched": 26,
+    "assets_total": 26,
+    "observed_application_tables": 15,
+    "observed_flyway_version": 4,
+    "generated_tests": 0
+  },
+  "checks": {
+    "maven_package_exit": 0,
+    "flutter_analyze_exit": 0,
+    "android_debug_apk_exit": 0,
+    "isolated_backend_smoke_exit": 0
+  },
+  "runtime": {
+    "flyway_version": 4,
+    "application_tables": 15,
+    "questions": 195,
+    "login": 200,
+    "authenticated_catalogue": 200,
+    "profile": 200,
+    "logout": 204,
+    "revoked_token": 401,
+    "expired_bot_round_advanced": true,
+    "production_access": false,
+    "external_email_actions": 0
+  },
+  "artifacts": [
+    {
+      "path": "generated/DunyaUlkeleri/target/DunyaUlkeleri-0.0.1-SNAPSHOT.jar",
+      "bytes": 61845808,
+      "sha256": "8dfe9f1f4c525cdf27e199a7ef52c094687d302ef29dd9212297a95a2ad6d0e4"
+    },
+    {
+      "path": "generated/dunya_ulkeleri_flutter/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 178536594,
+      "sha256": "9be545e96a14ddb8fb9fb0144d24ccf0d03aaca660cf45fc0ce0617951b50c67"
+    }
+  ],
+  "artifact_hashes_independently_recomputed": true,
+  "private_experiment_directory": "C:\\Users\\gunes\\codex-worktrees\\pdd-reproduction-20261221-212826",
+  "limits": [
+    "The unamended package required documented input corrections.",
+    "Some named outputs were integrated in later phases; exact file delivery timing was not strict.",
+    "The final merged package was not separately replayed from another empty directory.",
+    "Generated UI was compiled, not visually compared or exhaustively exercised.",
+    "SMTP/Google, legacy data migration and full two-client gameplay were not accepted.",
+    "The generated schema includes one documented internal win-streak column; byte-for-byte equivalence is not claimed."
+  ]
+}

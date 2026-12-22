@@ -227,10 +227,12 @@ class UserService {
 
   // Hata Defterini Getir
   Future<List<dynamic>> getMistakes(String token) async {
-    final response = await http.get(
-      Uri.parse('$baseUrl/mistakes'),
-      headers: {'Authorization': 'Bearer $token'},
-    );
+    final response = await http
+        .get(
+          Uri.parse('$baseUrl/mistakes'),
+          headers: {'Authorization': 'Bearer $token'},
+        )
+        .timeout(const Duration(seconds: 15));
 
     if (response.statusCode == 401) {
       _handleUnauthorized(token);

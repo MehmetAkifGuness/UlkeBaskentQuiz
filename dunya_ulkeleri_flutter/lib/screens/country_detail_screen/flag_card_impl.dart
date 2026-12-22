@@ -10,7 +10,7 @@ extension _CountryDetailScreenFlagCardImpl on CountryDetailScreenState {
         builder: (context, constraints) {
           return Flag.fromString(
             flagAlpha2,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
             height: constraints.maxHeight.isFinite ? constraints.maxHeight : 200,
             width: constraints.maxWidth.isFinite ? constraints.maxWidth : null,
           );

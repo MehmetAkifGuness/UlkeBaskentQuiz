@@ -26,6 +26,8 @@ DashboardScreen theme.json ile tanımlanan koyu mavi düzen: Hoş geldin kullan�
 
 - Dashboard ve oyun merkezi kısayolları, günlük hak ve aktif oyun bilgisi gerçek durumdan gelmelidir.
 
+Dar ekranlarda anasayfanın Sıralama/Profil kısa yol kartlarını tek sütuna, yeterli genişlikte iki sütuna yerleştir. Başlık ve açıklamalar harf/hece halinde parçalanmadan okunabilmeli; gezinme hedeflerini koru.
+
 ## Oluşan dosyalar
 
 - `dunya_ulkeleri_flutter/lib/screens/dashboard_screen.dart`

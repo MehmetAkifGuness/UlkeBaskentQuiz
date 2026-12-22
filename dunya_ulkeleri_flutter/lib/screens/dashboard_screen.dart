@@ -43,10 +43,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(message),
-          backgroundColor: AppColors.errorRed,
-        ),
+        SnackBar(content: Text(message), backgroundColor: AppColors.errorRed),
       );
     });
   }
@@ -91,12 +88,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _openWorldMap() {
-    Provider.of<SettingsProvider>(context, listen: false).triggerButtonVibration();
+    Provider.of<SettingsProvider>(
+      context,
+      listen: false,
+    ).triggerButtonVibration();
     Navigator.push(context, FadePageRoute(page: const WorldMapScreen()));
   }
 
   void _openConquestPractice() {
-    Provider.of<SettingsProvider>(context, listen: false).triggerButtonVibration();
+    Provider.of<SettingsProvider>(
+      context,
+      listen: false,
+    ).triggerButtonVibration();
     Navigator.push(
       context,
       FadePageRoute(
@@ -125,7 +128,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _openConquestOnline() {
-    Provider.of<SettingsProvider>(context, listen: false).triggerButtonVibration();
+    Provider.of<SettingsProvider>(
+      context,
+      listen: false,
+    ).triggerButtonVibration();
     Navigator.push(
       context,
       FadePageRoute(page: const ConquestOnlineEntryScreen()),
@@ -169,9 +175,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 0),
-                          child: GeoTopBar(
-                            onAvatarTap: () => _goToTab(4),
-                          ),
+                          child: GeoTopBar(onAvatarTap: () => _goToTab(4)),
                         ),
                         const SizedBox(height: 12),
                         _HeroCard(
@@ -207,26 +211,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           },
                         ),
                         const SizedBox(height: 14),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _MiniNavCard(
-                                icon: Icons.leaderboard_rounded,
-                                title: 'Sıralama',
-                                subtitle: 'Sıralamayı gör',
-                                onTap: () => _goToTab(3),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: _MiniNavCard(
-                                icon: Icons.person_rounded,
-                                title: 'Profil',
-                                subtitle: 'İstatistikler',
-                                onTap: () => _goToTab(4),
-                              ),
-                            ),
-                          ],
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final cardWidth = constraints.maxWidth < 560
+                                ? constraints.maxWidth
+                                : (constraints.maxWidth - 12) / 2;
+                            return Wrap(
+                              spacing: 12,
+                              runSpacing: 12,
+                              children: [
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _MiniNavCard(
+                                    icon: Icons.leaderboard_rounded,
+                                    title: 'Sıralama',
+                                    subtitle: 'Sıralamayı gör',
+                                    onTap: () => _goToTab(3),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _MiniNavCard(
+                                    icon: Icons.person_rounded,
+                                    title: 'Profil',
+                                    subtitle: 'İstatistikler',
+                                    onTap: () => _goToTab(4),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                         ),
                         const SizedBox(height: 12),
                         _MiniNavCard(
@@ -239,7 +253,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _MiniNavCard(
                           icon: Icons.public_rounded,
                           title: 'Dünya Fethi Pratik',
-                          subtitle: 'Hedef ülkeyi bul, doğru bil ve haritada fethet.',
+                          subtitle:
+                              'Hedef ülkeyi bul, doğru bil ve haritada fethet.',
                           onTap: _openConquestPractice,
                         ),
                         const SizedBox(height: 12),
@@ -254,8 +269,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _MiniNavCard(
                           icon: Icons.wifi_tethering_rounded,
                           title: 'Online Dünya Fethi',
-                          subtitle:
-                              'Oda kur, arkadaşlarınla ülkeleri fethet.',
+                          subtitle: 'Oda kur, arkadaşlarınla ülkeleri fethet.',
                           onTap: _openConquestOnline,
                         ),
                         const SizedBox(height: 12),
@@ -307,4 +321,3 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 }
-

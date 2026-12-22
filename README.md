@@ -17,6 +17,6 @@ Java 21, Node 24 ve Flutter gerekir. Kurulum için modül README dosyalarını k
 
 Tüm test kaynakları `DunyaUlkeleri/src/test` altındadır; Flutter ve web paketleri test kaynağı içermez. Testler backend API'sini ve gerçek web davranışını kapsar. CI test kapılarından sonra dağıtım yapar.
 
-PDD tek bir 17 adımlık dizidir: Flutter ve Java backend'in oluşturulmasını anlatır. Web, test otomasyonu ve dağıtım promptları içermez. Ayrı bir AI oturumunda yeniden üretim henüz doğrulanmamıştır.
+PDD tek bir 17 adımlık dizidir: Flutter ve Java backend'in oluşturulmasını anlatır. Web, test otomasyonu ve dağıtım promptları içermez. [Bağımsız yeniden üretim denemesinde](docs/testing/pdd-reproduction-2026-12-22.md) derleme ve temel backend akışları doğrulandı; girdi düzeltmeleri ve kabul sınırları kayıtlıdır.
 
 [Dosya yerleşimi](docs/project-structure.md), [her dosyanın amacı](docs/project-file-guide.md), [test rehberi](docs/testing/README.md), [güvenlik incelemesi](docs/reviews/2026-12-21-senior-audit.md).

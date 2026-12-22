@@ -1,6 +1,6 @@
 # Proje dosya rehberi
 
-21 Aralık 2026 çalışma alanı envanteri. **928 dosya** tek tek listelenmiştir. Klasör başlığı ve dosya adı birlikte tam göreli yolu verir. Yerel/gizli ayarların değerleri bu belgeye alınmadı. İşlem örnekleri kaynak bildirimlerinden çıkarıldı; her davranışın çalıştığına ilişkin ek bir test iddiası değildir.
+22 Aralık 2026 çalışma alanı envanteri. **923 dosya** tek tek listelenmiştir. Klasör başlığı ve dosya adı birlikte tam göreli yolu verir. Yerel/gizli ayarların değerleri bu belgeye alınmadı. İşlem örnekleri kaynak bildirimlerinden çıkarıldı; her davranışın çalıştığına ilişkin ek bir test iddiası değildir.
 
 Bağımlılık, derleme ve araç önbelleklerinin iç dosyaları tek tek listelenmez; görevleri toplu açıklanır. .git geçmişi ve boş .agents dizini uygulama kaynak listesine dahil değildir.
 
@@ -8,11 +8,11 @@ Bağımlılık, derleme ve araç önbelleklerinin iç dosyaları tek tek listele
 
 | Konum | Görev | Dosya |
 | --- | --- | ---: |
-| `DunyaUlkeleri` | Java API/iş kuralları/veritabanı; bütün backend ve web testleri | 252 |
-| `dunya_ulkeleri_flutter` | Native mobil uygulama ve platform yapılandırmaları | 286 |
+| `DunyaUlkeleri` | Java API/iş kuralları/veritabanı; bütün backend ve web testleri | 243 |
+| `dunya_ulkeleri_flutter` | Native mobil uygulama ve platform yapılandırmaları | 287 |
 | `dunya_ulkeleri_web` | HTML/CSS/TypeScript tarayıcı istemcisi | 269 |
 | `deploy` | Sunucu, proxy/HTTPS ve legal sayfalar | 10 |
-| `docs` | Mimari/PDD/ödev metinleri/kabul ve dosya rehberleri | 89 |
+| `docs` | Mimari/PDD/ödev metinleri/kabul ve dosya rehberleri | 92 |
 | `.github` | CI workflow ve geliştirme eklentisi hook dosyaları | 12 |
 | `.vscode` | VS Code çalıştırma/çalışma alanı ayarları | 2 |
 | `.serena` | Semantik kod aracı proje ayarları | 3 |
@@ -25,13 +25,9 @@ DunyaUlkeleri/
   src/main/                 Java API, iş kuralları, kaynaklar ve migration
   src/test/java/            Backend JUnit birim/entegrasyon testleri
   src/test/java/.../e2e/    Selenium web ve gerçek LLM JUnit senaryoları
-  src/test/resources/       Test ayarları ve CI sözleşmesi
-  src/test/web/             Web TypeScript kaynak testleri
-  src/test/python/ci/       CI ve sunucu sağlık kontrol testleri
-  src/test/python/ai/       Yerel LLM ajanı koruma testleri
+  src/test/resources/       Test ayarları ve SQL fixture verileri
   tools/ai-test-agent/      Senaryo üretme/çalıştırma aracı
   tools/validate_pdd.py     PDD girdi bütünlüğü kontrolü
-  package.json             Merkezi test komutları, npm bağımlılığı yok
   pom.xml, mvnw, mvnw.cmd   Java derleme ve test profilleri
 dunya_ulkeleri_flutter/
   lib/                     Native Flutter uygulaması
@@ -178,7 +174,6 @@ Dosyaları ortak sorumluluklarına göre bir araya getirir.
 | [README.md](../DunyaUlkeleri/README.md) | Belge | Belge: Dünya Pusulası backend. |
 | [mvnw](../DunyaUlkeleri/mvnw) | Yapılandırma | Maven Wrapper Unix başlatıcısı. |
 | [mvnw.cmd](../DunyaUlkeleri/mvnw.cmd) | Yapılandırma | Maven Wrapper Windows başlatıcısı. |
-| [package.json](../DunyaUlkeleri/package.json) | Yapılandırma | Backend klasöründen Node/Java/Python test kısayolları; npm bağımlılığı içermez. |
 | [pom.xml](../DunyaUlkeleri/pom.xml) | Yapılandırma | Java bağımlılıkları, web derleme/paketleme bağlantısı ve unit/integration/e2e profilleri. |
 
 ### `DunyaUlkeleri/.mvn/wrapper/`
@@ -541,6 +536,7 @@ Backend ve web test kaynakları/ortak girdileri.
 | [AiAgentE2ETest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/AiAgentE2ETest.java) | Test | Gerçek yerel LLM ile sağlıklı/hatalı backend kabulü. |
 | [ExplorerWebE2ETest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/ExplorerWebE2ETest.java) | Test | Dar ekran, harita, yerel fetih, günlük/sonsuz ve avatar web kabulü. |
 | [GeographyWebE2ETest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/GeographyWebE2ETest.java) | Test | Sözlük, ülke, quiz, oturum ve güvenli DOM web kabulü. |
+| [LegalDeletionWebE2ETest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/LegalDeletionWebE2ETest.java) | Test | Legal hesap silme formunun gerçek Chrome ve test API üzerinden başarı, yanlış parola ve eksik onay senaryoları. |
 | [MultiplayerWebE2ETest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/MultiplayerWebE2ETest.java) | Test | İki tarayıcıda düello/fetih, roller, hazır, duraklatma ve kurtarma kabulü. |
 | [StudyWebE2ETest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/StudyWebE2ETest.java) | Test | Hata defteri, sıralama, arama ve dar ekran web kabulü. |
 | [WebBrowserTestSupport.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/WebBrowserTestSupport.java) | Test | Selenium, izole PostgreSQL, fixture hesabı ve kanıt toplama ortak altyapısı. |
@@ -603,31 +599,6 @@ Backend ve web test kaynakları/ortak girdileri.
 | [UserCodeLifecycleTest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeLifecycleTest.java) | Test | `UserCodeLifecycleTest`: backend JUnit davranış kontrolleri. İşlemler: `issuingResetCodePreservesVerificationExpiryAndAttempts`, `clearingResetCodePreservesVerificationExpiryAndAttempts`, `verificationReissueCannotRefreshAnExpiredResetCode`, `verificationCleanupCannotUnlockABlockedResetCode`. |
 | [UserCodeMigrationTest.java](../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/service/impl/UserCodeMigrationTest.java) | Test | `UserCodeMigrationTest`: backend JUnit davranış kontrolleri. İşlemler: `freshSchemaSupportsIndependentResetState`, `upgradingKeepsTheAccountAndRequiresLegacyResetCodeReissue`, `database`. |
 
-### `DunyaUlkeleri/src/test/python/`
-
-Backend ve web test kaynakları/ortak girdileri.
-
-| Dosya | Tür | Amaç |
-| --- | --- | --- |
-| [requirements.txt](../DunyaUlkeleri/src/test/python/requirements.txt) | Test | Python CI/sağlık kontrollerinin pip bağımlılıkları. |
-
-### `DunyaUlkeleri/src/test/python/ai/`
-
-Backend ve web test kaynakları/ortak girdileri.
-
-| Dosya | Tür | Amaç |
-| --- | --- | --- |
-| [test_agent.py](../DunyaUlkeleri/src/test/python/ai/test_agent.py) | Test | LLM plan/runner sınırları ve hata yolu koruma testleri. |
-
-### `DunyaUlkeleri/src/test/python/ci/`
-
-Backend ve web test kaynakları/ortak girdileri.
-
-| Dosya | Tür | Amaç |
-| --- | --- | --- |
-| [test_deploy_health.py](../DunyaUlkeleri/src/test/python/ci/test_deploy_health.py) | Test | Dağıtım sağlık kontrolünün olumlu/hatalı yanıtları. |
-| [test_workflow.py](../DunyaUlkeleri/src/test/python/ci/test_workflow.py) | Test | CI iş zinciri, rapor, web testi ve dağıtım kapısı sözleşmesi. |
-
 ### `DunyaUlkeleri/src/test/resources/`
 
 Backend ve web test kaynakları/ortak girdileri.
@@ -635,7 +606,6 @@ Backend ve web test kaynakları/ortak girdileri.
 | Dosya | Tür | Amaç |
 | --- | --- | --- |
 | [application-test.properties](../DunyaUlkeleri/src/test/resources/application-test.properties) | Test | Java test profilinin H2 ve uygulama ayarları. |
-| [ci-contract.json](../DunyaUlkeleri/src/test/resources/ci-contract.json) | Test | Test zinciri ve dağıtım kapısının makinece okunan beklentileri. |
 
 ### `DunyaUlkeleri/src/test/resources/fixtures/`
 
@@ -644,17 +614,6 @@ Backend ve web test kaynakları/ortak girdileri.
 | Dosya | Tür | Amaç |
 | --- | --- | --- |
 | [legacy-reset-code.sql](../DunyaUlkeleri/src/test/resources/fixtures/legacy-reset-code.sql) | Test | Veritabanı migration kaynağı. |
-
-### `DunyaUlkeleri/src/test/web/`
-
-Backend ve web test kaynakları/ortak girdileri.
-
-| Dosya | Tür | Amaç |
-| --- | --- | --- |
-| [api.test.mjs](../DunyaUlkeleri/src/test/web/api.test.mjs) | Test | HTTP, bearer, hata ve oturum sınırı web testleri. |
-| [game-rules.test.mjs](../DunyaUlkeleri/src/test/web/game-rules.test.mjs) | Test | Quiz sonuçları, yerel pratik/bot fetih ve ülke kataloğu testleri. |
-| [legal-delete.test.cjs](../DunyaUlkeleri/src/test/web/legal-delete.test.cjs) | Test | Legal silme sayfasında başarı, yanlış giriş ve eksik onay testleri. |
-| [quiz-session.test.mjs](../DunyaUlkeleri/src/test/web/quiz-session.test.mjs) | Test | Çıkış sonrası geç quiz yanıtının önceki oturumu geri getirmemesi testi. |
 
 ### `DunyaUlkeleri/tools/`
 
@@ -909,6 +868,9 @@ Dosyaları ortak sorumluluklarına göre bir araya getirir.
 | [21-ydg-web-acceptance.md](testing/21-ydg-web-acceptance.md) | Belge/girdi | Belge: YDG web uygulaması ve test kabulü. |
 | [README.md](testing/README.md) | Belge/girdi | Belge: Backend ve web testleri. |
 | [delivery-2026-12-21.json](testing/delivery-2026-12-21.json) | Belge/girdi | Proje yardımcı/yapılandırma dosyası (`delivery-2026-12-21.json`); ayrıntılı davranışı bu envanterde ayrıca yorumlanmadı. |
+| [mobile-acceptance-2026-12-22.json](testing/mobile-acceptance-2026-12-22.json) | Belge/girdi | 23 mobil ekranın iki ölçüde manuel görsel kabulü, gerçek giriş/çıkış kontrolleri ve sınırlar. |
+| [pdd-reproduction-2026-12-22.json](testing/pdd-reproduction-2026-12-22.json) | Belge/girdi | Bağımsız PDD üretiminin doğrulanmış derleme, API, varlık parmak izi ve kabul sınırları. |
+| [pdd-reproduction-2026-12-22.md](testing/pdd-reproduction-2026-12-22.md) | Belge/girdi | Bağımsız PDD yeniden üretiminin girdi düzeltmeleri ve dürüst kapsam raporu. |
 
 ### `dunya_ulkeleri_flutter/`
 
@@ -1657,6 +1619,7 @@ Mobil model/Provider/servis/ekran/widget katmanı.
 | [google_button.dart](../dunya_ulkeleri_flutter/lib/widgets/google_button.dart) | Kaynak | Platforma göre Google düğmesi seçimi. |
 | [google_button_stub.dart](../dunya_ulkeleri_flutter/lib/widgets/google_button_stub.dart) | Kaynak | Native/diğer platform Google düğmesi. |
 | [google_button_web.dart](../dunya_ulkeleri_flutter/lib/widgets/google_button_web.dart) | Kaynak | Flutter tarayıcı Google düğmesi; TypeScript web uygulaması değildir. |
+| [quiz_question_card.dart](../dunya_ulkeleri_flutter/lib/widgets/quiz_question_card.dart) | Kaynak | Kısa soru alanında bayrak ve metni yatay yerleştiren duyarlı ortak soru kartı. |
 
 ### `dunya_ulkeleri_flutter/tools/`
 

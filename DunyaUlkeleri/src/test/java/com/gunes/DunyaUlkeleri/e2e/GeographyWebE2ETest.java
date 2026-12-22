@@ -113,6 +113,39 @@ class GeographyWebE2ETest extends WebBrowserTestSupport {
     }
 
     @Test
+    void lateQuizResponseCannotRestoreThePreviousAccountAfterLogout() {
+        login(username, PASSWORD);
+        click("nav-game");
+        driver.executeScript("""
+            const originalFetch = window.fetch;
+            window.fetch = (...args) => {
+                const response = originalFetch(...args);
+                if (!String(args[0]).includes('/api/game/start')) return response;
+                return response.then(async result => {
+                    const body = await result.text();
+                    return new Promise(resolve => {
+                        window.releaseQuizResponse = () => resolve(new Response(body, {
+                            status: result.status, headers: result.headers
+                        }));
+                    });
+                });
+            };
+            """);
+        click("start");
+        wait.until(d -> Boolean.TRUE.equals(driver.executeScript("return typeof window.releaseQuizResponse === 'function'")));
+        click("logout");
+        wait.until(visibilityOfElementLocated(testId("login")));
+        driver.executeAsyncScript("const done = arguments[0]; window.releaseQuizResponse(); setTimeout(done, 0);");
+        String other = "next-" + UUID.randomUUID();
+        createUser(other);
+        login(other, PASSWORD);
+        click("nav-game");
+        wait.until(elementToBeClickable(testId("start")));
+        assertTrue(driver.findElements(testId("question")).isEmpty());
+        assertTrue(driver.findElements(testId("answer")).isEmpty());
+    }
+
+    @Test
     void invalidPasswordKeepsProtectedViewsHidden() {
         login(username, "definitely-wrong");
         wait.until(d -> "true".equals(d.findElement(testId("notice")).getAttribute("data-error")));

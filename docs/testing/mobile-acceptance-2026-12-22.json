@@ -1,0 +1,419 @@
+{
+  "verified_at": "2026-12-22T11:34:20.558499+00:00",
+  "scope": "Manual native Android screen/state acceptance, not Flutter automated tests",
+  "device": "BilDunya Android emulator; one emulator resized",
+  "sizes_dp": [
+    [
+      360,
+      800
+    ],
+    [
+      800,
+      1280
+    ]
+  ],
+  "screen_sources": 23,
+  "reviewed_screen_size_pairs": 46,
+  "screens": [
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/conquest_bot_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-bot-conquest.png",
+          "sha256": "2fa2b4edda5a67f37ef36373645f006a7ed159c44ab0a13debdcc73cb61e081a"
+        },
+        {
+          "file": "tablet-bot-conquest.png",
+          "sha256": "5a7a3ebc231d0ed1fb58e56d5aad6519ed5b7cdfd89a25d7cc50d5900640f482"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/conquest_online_entry_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-online-entry.png",
+          "sha256": "256ca73a397c9cb00cd9d49e27c7cc80d2955e437f4dc8e176b79dd6f1d1f64d"
+        },
+        {
+          "file": "tablet-online-entry.png",
+          "sha256": "cae4c648b858940538a326619816bb4780c14929df7a9d68ec8020fcdf583a8d"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/conquest_online_game_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "IN_MEMORY_VISUAL_FIXTURE",
+      "evidence": [
+        {
+          "file": "phone-conquest-game-fixture.png",
+          "sha256": "114161e4d4b1f849e3439f181e45eceb676aca308377f2c309934d1b525212a6"
+        },
+        {
+          "file": "tablet-conquest-game-fixture.png",
+          "sha256": "8f159c53109d213408285f75817ed30a884fcef7dd5777d23bb4e34d6ccce363"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/conquest_online_lobby_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "IN_MEMORY_VISUAL_FIXTURE",
+      "evidence": [
+        {
+          "file": "phone-conquest-lobby-host-fixture.png",
+          "sha256": "34d76487a402d8b4453bcc4913f367858400226b8c7d1f0b3edbb53739610844"
+        },
+        {
+          "file": "tablet-conquest-lobby-host-fixture.png",
+          "sha256": "d258ae8cc484126537334e021ccda2d79dc9daf6015e6f646d304e9843f55336"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/conquest_practice_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-practice.png",
+          "sha256": "08917cb828b5f5b79fc62bca1258919ee3ba7fd5222ee8ee41f57fb5630b80a2"
+        },
+        {
+          "file": "tablet-practice.png",
+          "sha256": "a04a8b60bb78a002448e0a80319f3207fa00d70ed4edf09564f01804e4dff150"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/country_detail_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-country-detail-fixed.png",
+          "sha256": "dca3456ac6f1b40456a5dd5c952f979f46015da6db344764d16a3dc9bcce67b6"
+        },
+        {
+          "file": "tablet-country-detail-fixed.png",
+          "sha256": "4d429da67b0359900ca04525b75437a682637bb2ed6a62283271e9fe62ac34a7"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/dashboard_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-dashboard-fixed.png",
+          "sha256": "612fe8639ecaac0e9c0bf146115945885a3aaa366c997ceb9e24c42aa1cd9687"
+        },
+        {
+          "file": "tablet-dashboard-fixed.png",
+          "sha256": "1a8fe31a80a4f275f7490cd221a6b751393d9571b40104074fc282b92bbfb83e"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/dictionary_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-dictionary.png",
+          "sha256": "c95fb0b55f0340f3f07576d37dc437c50aaaab57117321fad19ccaab5fa7b577"
+        },
+        {
+          "file": "tablet-dictionary.png",
+          "sha256": "c7fc36945bd5df3a837f619d57f2837106fd51a7563fce24203a939bcb20c485"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/duel_entry_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-duel-entry.png",
+          "sha256": "5de7ae5bf9a78e1bb744d6ef9a6e6a78ff4f80400345736855826272d03d90f1"
+        },
+        {
+          "file": "tablet-duel-entry.png",
+          "sha256": "dde37c94eaaf14d7beaf1bd78f44e0cc52bfe65c291377992b71e87926c87a8f"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/duel_game_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "IN_MEMORY_VISUAL_FIXTURE",
+      "evidence": [
+        {
+          "file": "phone-duel-game-fixture.png",
+          "sha256": "1d82764bea830d0524d7376efbe952e7f99ee430035d2f67dc628d4c4c6c150e"
+        },
+        {
+          "file": "tablet-duel-game-fixture.png",
+          "sha256": "c104942cc73a24c7060236fa7d3c41b4201aafe5701f52d586c3cb7a8c173231"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/duel_result_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "IN_MEMORY_VISUAL_FIXTURE",
+      "evidence": [
+        {
+          "file": "phone-duel-result-fixture.png",
+          "sha256": "7a93ee39e95acaad6219331c7d064c694d5ee8d8e71cf760bd4c1534a7411092"
+        },
+        {
+          "file": "tablet-duel-result-fixture.png",
+          "sha256": "b3f1335a7f2dfb2cac1b4a78874e028957c47d94e172fbfb6a9da86b9730dc69"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/game_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-quiz-fixed.png",
+          "sha256": "5ca094a6e5afaee1648fb9577762e24de28777ae7c8f393ac915b659640e7b24"
+        },
+        {
+          "file": "tablet-quiz-fixed.png",
+          "sha256": "6f7de78e26d540f976538c318c621a66a6d31bac6c1c13f93ff89d769750b457"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/home_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-game-center.png",
+          "sha256": "bc01aac14b8584c29fb4bbfbda273f90efdc2e8417dbc696c233ce71b69f876d"
+        },
+        {
+          "file": "tablet-game-center.png",
+          "sha256": "39b267d46cae24658367c11789e71d323a3826a8217c4fe9e50055bdb4a25cd8"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/leaderboard_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-ranking.png",
+          "sha256": "068a10bca3e46b7b21924017a27027365d45ee45ff46b9108d30b49527d40ecb"
+        },
+        {
+          "file": "tablet-ranking.png",
+          "sha256": "e195fb8945cb7e3ebd1ecd6b15a451bc1a679bbd4447c365a8ccacdafb94f1a4"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/login_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-login.png",
+          "sha256": "188e45a25c245557a6466fb7194f8d991e0d08f4d5b10567e0d4522c5b7d05ab"
+        },
+        {
+          "file": "tablet-login.png",
+          "sha256": "6abb0342d55a64c7fd399f9ba9a1fb674c20c4e893e39dd76965712e9962ca34"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/main_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-dashboard-fixed.png",
+          "sha256": "612fe8639ecaac0e9c0bf146115945885a3aaa366c997ceb9e24c42aa1cd9687"
+        },
+        {
+          "file": "tablet-dashboard-fixed.png",
+          "sha256": "1a8fe31a80a4f275f7490cd221a6b751393d9571b40104074fc282b92bbfb83e"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/mistake_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-mistakes-live.png",
+          "sha256": "7fef9d8b801a36d6f6658f5b58d368b0c3867331bf8e4ecc55afa63896293027"
+        },
+        {
+          "file": "tablet-mistakes-live.png",
+          "sha256": "335df0669e1ec1b576daee35e9bd4cb6ec1e16f9b1eb2005c31d5aa19f0d0c85"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/multiplayer_history_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "IN_MEMORY_VISUAL_FIXTURE",
+      "evidence": [
+        {
+          "file": "phone-history-fixture.png",
+          "sha256": "d5b7b636542d73fcb79c0a4abce006b9ab71c57ed870bba2e824799e14cb72ce"
+        },
+        {
+          "file": "tablet-history-fixture.png",
+          "sha256": "48b910f3c568162623b09f40ed6b5ace49c647e9d9813e7d9460c7a0decb6297"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/profile_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-profile.png",
+          "sha256": "17b70857bda316d18910a13234e2e5229f18ac10dcf8758a4feb848ac5e9cf1d"
+        },
+        {
+          "file": "tablet-profile.png",
+          "sha256": "42b59473fba211ad8b3c78ce716e5f8d9f252f87cee3897be53289e257d08d50"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/register_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-register.png",
+          "sha256": "7409652e55fd659d82366847664f64d7444d4c94afb91fa303a7271efd4b3470"
+        },
+        {
+          "file": "tablet-register.png",
+          "sha256": "ce58ca85923929cb0d268866ecf9cca0a06760cddaf1669bf7e9b8a3275b3b11"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/setup_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-settings.png",
+          "sha256": "95a55bcfae75ec058268d95da8104c34bc9864ec38a9667318a5b42ab6be20bf"
+        },
+        {
+          "file": "tablet-settings.png",
+          "sha256": "82e5e03e1b0a3495f6ad6a02be2293610dc7c9dc22d07375e90b16f109576f82"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/verify_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "IN_MEMORY_VISUAL_FIXTURE",
+      "evidence": [
+        {
+          "file": "phone-verify-fixture.png",
+          "sha256": "e9fe5fd3724e1a713a1bdec5ab142756a1866b137f16adf602f67489c120074c"
+        },
+        {
+          "file": "tablet-verify-fixture.png",
+          "sha256": "a23c55b1ff3d593b5687c93091c9b106dd853b7ac1bdf673264c1d9ef05bb1a5"
+        }
+      ]
+    },
+    {
+      "source": "dunya_ulkeleri_flutter/lib/screens/world_map_screen.dart",
+      "phone_360": "VISUAL_PASS",
+      "tablet_800": "VISUAL_PASS",
+      "method": "ACTUAL_APPLICATION_SCREEN",
+      "evidence": [
+        {
+          "file": "phone-world-map.png",
+          "sha256": "87d63c1a631ccf80fcee6047f5e1927fc4d456ad238add5c096d312187344780"
+        },
+        {
+          "file": "tablet-world-map.png",
+          "sha256": "5a9c067caa4ad85227693273350727a9256aa13414effe41468b2d456d75ec5a"
+        }
+      ]
+    }
+  ],
+  "additional_visual_states": [
+    "forgot-email",
+    "conquest-lobby-participant-fixture"
+  ],
+  "functional_checks": {
+    "invalid_password_rejected_and_fields_preserved": "PASS",
+    "valid_password_login": "PASS",
+    "logout_after_saved_session_restore": "PASS",
+    "force_stop_reopen_secure_session_restore": "PASS; authenticated profile subsequently loaded",
+    "final_profile_logout": "PASS",
+    "live_mistakes_loaded": 23,
+    "latest_connected_runtime_error_read": "No runtime errors found"
+  },
+  "fixes": [
+    "Restore session once, retain login form during Provider loading, use current token after logout",
+    "Stack dashboard shortcuts on narrow screens",
+    "Responsive quiz question card shows question and flag in short pane",
+    "Contain full country flag instead of cropping",
+    "Bound mistakes GET wait to 15 seconds"
+  ],
+  "flutter_analyze": "PASS",
+  "android_debug_apk_build": "PASS",
+  "flutter_test_sources_added": 0,
+  "fixtures_cleared": true,
+  "private_evidence_directory": "C:\\Users\\gunes\\codex-worktrees\\evidence\\mobile-acceptance-20261221-215219",
+  "limits": [
+    "Visual fixtures do not prove network/two-client matches, email verification or account-history persistence.",
+    "Only captured visible states and the listed authentication checks were accepted; not every control or error/empty state was exercised.",
+    "Google successful sign-in remains deferred by user.",
+    "Physical phone was not used or updated.",
+    "Emulator was increased from 2 GiB to 3 GiB after Android low-memory kills; SDK/manual-harness assertions were cleared before the final stable pass."
+  ]
+}

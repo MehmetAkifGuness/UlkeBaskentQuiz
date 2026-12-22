@@ -108,7 +108,7 @@ def verify(package, project):
                         "Broken link: " + link)
     return {"status": "PASS", "steps": 17, "screens": 23, "dto_types": 38,
             "controllers": 8, "tables": 15, "countries": 195, "assets": 26,
-            "package_files": len(expected), "independent_rebuild": "NOT_RUN"}
+            "package_files": len(expected), "independent_rebuild": "NOT_EXECUTED_BY_THIS_CHECK"}
 
 
 if __name__ == "__main__":

@@ -7,13 +7,9 @@ DunyaUlkeleri/
   src/main/                 Java API, iş kuralları, kaynaklar ve migration
   src/test/java/            Backend JUnit birim/entegrasyon testleri
   src/test/java/.../e2e/    Selenium web ve gerçek LLM JUnit senaryoları
-  src/test/resources/       Test ayarları ve CI sözleşmesi
-  src/test/web/             Web TypeScript kaynak testleri
-  src/test/python/ci/       CI ve sunucu sağlık kontrol testleri
-  src/test/python/ai/       Yerel LLM ajanı koruma testleri
+  src/test/resources/       Test ayarları ve SQL fixture verileri
   tools/ai-test-agent/      Senaryo üretme/çalıştırma aracı
   tools/validate_pdd.py     PDD girdi bütünlüğü kontrolü
-  package.json             Merkezi test komutları, npm bağımlılığı yok
   pom.xml, mvnw, mvnw.cmd   Java derleme ve test profilleri
 dunya_ulkeleri_flutter/
   lib/                     Native Flutter uygulaması

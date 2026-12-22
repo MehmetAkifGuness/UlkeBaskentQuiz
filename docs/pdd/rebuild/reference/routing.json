@@ -14,21 +14,11 @@
     "registry.setUserDestinationPrefix(\"/user\");"
   ],
   "RateLimitingFilter": [
-    "private static final Rule LOGIN_RULE = new Rule(",
-    "\"login\", 10, 10, Duration.ofMinutes(5)",
-    ");",
-    "private static final Rule REGISTER_RULE = new Rule(",
-    "\"register\", 10, 10, Duration.ofMinutes(10)",
-    "private static final Rule AVATAR_UPLOAD_RULE = new Rule(",
-    "\"avatar_upload\",",
-    "5,",
-    "Duration.ofMinutes(1)",
-    "private static final Rule FORGOT_PASSWORD_RULE = new Rule(",
-    "\"forgot_password\",",
-    "3,",
-    "Duration.ofMinutes(10)",
-    "private static final Rule RESEND_VERIFICATION_RULE = new Rule(",
-    "\"resend_verification\","
+    "private static final Rule LOGIN_RULE = new Rule(\n            \"login\", 10, 10, Duration.ofMinutes(5)\n    );",
+    "private static final Rule REGISTER_RULE = new Rule(\n            \"register\", 10, 10, Duration.ofMinutes(10)\n    );",
+    "private static final Rule AVATAR_UPLOAD_RULE = new Rule(\n            \"avatar_upload\",\n            5,\n            5,\n            Duration.ofMinutes(1)\n    );",
+    "private static final Rule FORGOT_PASSWORD_RULE = new Rule(\n            \"forgot_password\",\n            3,\n            3,\n            Duration.ofMinutes(10)\n    );",
+    "private static final Rule RESEND_VERIFICATION_RULE = new Rule(\n            \"resend_verification\",\n            3,\n            3,\n            Duration.ofMinutes(10)\n    );"
   ],
   "JwtUtil": [
     ".setExpiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 30))",
@@ -40,6 +30,12 @@
   "topics": [
     "/api/user/multiplayer-history",
     "/topic/conquest/",
-    "/topic/duel/"
-  ]
+    "/topic/duel/",
+    "/topic/duel/{sessionId}/errors",
+    "/topic/conquest/{sessionId}/errors"
+  ],
+  "application_error_topics": {
+    "/topic/duel/{sessionId}/errors": "DuelErrorDto(code,message)",
+    "/topic/conquest/{sessionId}/errors": "ConquestErrorDto(code,message)"
+  }
 }

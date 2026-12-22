@@ -30,6 +30,8 @@ WorldMapScreen gerçek GeoJSON ve ISO eşlemesiyle pan/zoom/ülke seçimi ve det
 - Harita ülke kataloğunu etiket taşması olmadan göstermelidir.
 - Sözlük, ülke detayı ve hata defteri arama/detay/silme akışlarını sunmalıdır.
 
+Ülke detayında bayrağın tamamını en-boy oranını koruyarak göster; geniş tablet kartında bayrağı kırparak tek renge dönüşmesine izin verme.
+
 ## Oluşan dosyalar
 
 - `dunya_ulkeleri_flutter/lib/screens/world_map_screen.dart`

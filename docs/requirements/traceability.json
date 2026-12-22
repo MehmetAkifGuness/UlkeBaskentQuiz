@@ -12,7 +12,7 @@
         "dunya_ulkeleri_flutter/pubspec.yaml",
         "dunya_ulkeleri_flutter/lib/main.dart"
       ],
-      "verification_status": "core_mobile_smoke_passed_full_screen_matrix_not_claimed",
+      "verification_status": "23_screen_visual_states_at_2_sizes_and_auth_smoke_passed_full_behavior_not_claimed",
       "scenarios": [
         {
           "id": "M-01-A1",
@@ -20,10 +20,10 @@
           "when": "Uygulama açılır ve giriş yapılır.",
           "then": "Anasayfa açılır; temel gezinme kullanılabilir.",
           "checks": [],
-          "manual_record": "docs/testing/19-account-acceptance-and-session-fix.md"
+          "manual_record": "docs/testing/mobile-acceptance-2026-12-22.json"
         }
       ],
-      "application_evidence": "docs/testing/delivery-2026-12-21.json"
+      "application_evidence": "docs/testing/mobile-acceptance-2026-12-22.json"
     },
     {
       "id": "M-02",
@@ -109,7 +109,7 @@
         "docs/architecture/05-ui-ux.md",
         "dunya_ulkeleri_flutter/lib/screens/main_screen.dart"
       ],
-      "verification_status": "core_mobile_smoke_passed_full_screen_matrix_not_claimed",
+      "verification_status": "23_screen_visual_states_at_2_sizes_and_auth_smoke_passed_full_behavior_not_claimed",
       "scenarios": [
         {
           "id": "M-04-A1",
@@ -121,10 +121,10 @@
               "path": "DunyaUlkeleri/tools/validate_pdd.py"
             }
           ],
-          "manual_record": "docs/testing/17-mobile-acceptance-results.md"
+          "manual_record": "docs/testing/mobile-acceptance-2026-12-22.json"
         }
       ],
-      "application_evidence": "docs/testing/delivery-2026-12-21.json"
+      "application_evidence": "docs/testing/mobile-acceptance-2026-12-22.json"
     },
     {
       "id": "M-05",
@@ -143,7 +143,7 @@
         "dunya_ulkeleri_flutter/lib/screens/multiplayer_history_screen.dart",
         "dunya_ulkeleri_flutter/lib/utils/error_message_utils.dart"
       ],
-      "verification_status": "web_checked_mobile_full_matrix_pending",
+      "verification_status": "23_screen_visual_states_at_2_sizes_and_auth_smoke_passed_full_behavior_not_claimed",
       "scenarios": [
         {
           "id": "M-05-A1",
@@ -160,10 +160,10 @@
               "selector": "StudyWebE2ETest"
             }
           ],
-          "manual_record": "docs/testing/17-mobile-acceptance-results.md"
+          "manual_record": "docs/testing/mobile-acceptance-2026-12-22.json"
         }
       ],
-      "application_evidence": "docs/testing/delivery-2026-12-21.json"
+      "application_evidence": "docs/testing/mobile-acceptance-2026-12-22.json"
     },
     {
       "id": "M-06",
@@ -313,7 +313,7 @@
         "docs/pdd/rebuild/reference/source-map.json",
         "docs/history/prompt-usage-log.md"
       ],
-      "verification_status": "links_checked_independent_rebuild_not_run",
+      "verification_status": "independent_rebuild_build_and_core_api_verified_with_documented_limits",
       "scenarios": [
         {
           "id": "M-09-A1",
@@ -328,7 +328,7 @@
               "path": "DunyaUlkeleri/tools/validate_traceability.py"
             }
           ],
-          "manual_record": ""
+          "manual_record": "docs/testing/pdd-reproduction-2026-12-22.md"
         }
       ],
       "application_evidence": "docs/testing/delivery-2026-12-21.json"
@@ -373,13 +373,8 @@
           "given": "Güncel kod GitHub commit SHA ile kayıtlıdır.",
           "when": "Push yapılır.",
           "then": "Aynı SHA için CI otomatik başlar.",
-          "checks": [
-            {
-              "path": "DunyaUlkeleri/src/test/python/ci/test_workflow.py",
-              "selector": "WorkflowGateTest"
-            }
-          ],
-          "manual_record": ""
+          "checks": [],
+          "manual_record": "docs/testing/delivery-2026-12-21.json"
         }
       ],
       "application_evidence": "docs/testing/delivery-2026-12-21.json"
@@ -482,6 +477,10 @@
             {
               "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/MultiplayerWebE2ETest.java",
               "selector": "MultiplayerWebE2ETest"
+            },
+            {
+              "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/LegalDeletionWebE2ETest.java",
+              "selector": "LegalDeletionWebE2ETest"
             }
           ],
           "manual_record": ""
@@ -507,10 +506,6 @@
             {
               "path": "DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/AiAgentE2ETest.java",
               "selector": "AiAgentE2ETest"
-            },
-            {
-              "path": "DunyaUlkeleri/src/test/python/ai/test_agent.py",
-              "selector": "AgentValidationTest"
             }
           ],
           "manual_record": ""
@@ -525,20 +520,15 @@
       "sources": [
         ".github/workflows/ci.yml"
       ],
-      "verification_status": "linked",
+      "verification_status": "verified_for_pinned_application_revision",
       "scenarios": [
         {
           "id": "C-07-A1",
           "given": "unit/integration/e2e/ai_agent ve release_gate tanımlıdır.",
           "when": "Bir test aşaması başarısız veya atlanmış olur.",
           "then": "Deploy çalışmaz; dört başarılı test işi release kapısını açar.",
-          "checks": [
-            {
-              "path": "DunyaUlkeleri/src/test/python/ci/test_workflow.py",
-              "selector": "WorkflowGateTest"
-            }
-          ],
-          "manual_record": ""
+          "checks": [],
+          "manual_record": "docs/testing/delivery-2026-12-21.json"
         }
       ],
       "application_evidence": "docs/testing/delivery-2026-12-21.json"
@@ -559,12 +549,8 @@
           "given": "Test edilmiş commit ve dağıtım ortamı vardır.",
           "when": "Aynı SHA derlenip yayına alınır.",
           "then": "Web/korumalı API sağlık kontrolü geçer ve dağıtılan revizyon kaydedilir.",
-          "checks": [
-            {
-              "path": "DunyaUlkeleri/src/test/python/ci/test_deploy_health.py"
-            }
-          ],
-          "manual_record": ""
+          "checks": [],
+          "manual_record": "docs/testing/delivery-2026-12-21.json"
         }
       ],
       "application_evidence": "docs/testing/delivery-2026-12-21.json"

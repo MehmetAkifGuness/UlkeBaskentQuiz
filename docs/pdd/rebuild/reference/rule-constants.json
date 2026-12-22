@@ -1,6 +1,6 @@
 {
   "CorsOriginPatterns": [
-    "public static final List<String> DEV_ALLOWED_ORIGIN_PATTERNS = List.of("
+    "public static final List<String> DEV_ALLOWED_ORIGIN_PATTERNS = List.of(\n            \"http://localhost:*\",\n            \"http://127.0.0.1:*\",\n            \"http://10.0.2.2:*\",\n            \"http://10.*:*\",\n            \"http://192.168.*:*\",\n            \"http://172.16.*:*\",\n            \"http://172.17.*:*\",\n            \"http://172.18.*:*\",\n            \"http://172.19.*:*\",\n            \"http://172.20.*:*\",\n            \"http://172.21.*:*\",\n            \"http://172.22.*:*\",\n            \"http://172.23.*:*\",\n            \"http://172.24.*:*\",\n            \"http://172.25.*:*\",\n            \"http://172.26.*:*\",\n            \"http://172.27.*:*\",\n            \"http://172.28.*:*\",\n            \"http://172.29.*:*\",\n            \"http://172.30.*:*\",\n            \"http://172.31.*:*\",\n            \"https://localhost:*\",\n            \"https://127.0.0.1:*\",\n            \"https://10.0.2.2:*\",\n            \"https://10.*:*\",\n            \"https://192.168.*:*\",\n            \"https://172.16.*:*\",\n            \"https://172.17.*:*\",\n            \"https://172.18.*:*\",\n            \"https://172.19.*:*\",\n            \"https://172.20.*:*\",\n            \"https://172.21.*:*\",\n            \"https://172.22.*:*\",\n            \"https://172.23.*:*\",\n            \"https://172.24.*:*\",\n            \"https://172.25.*:*\",\n            \"https://172.26.*:*\",\n            \"https://172.27.*:*\",\n            \"https://172.28.*:*\",\n            \"https://172.29.*:*\",\n            \"https://172.30.*:*\",\n            \"https://172.31.*:*\",\n            \"https://*.ngrok-free.app\",\n            \"https://*.ngrok-free.dev\",\n            \"https://*.ngrok.app\"\n    );"
   ],
   "LeagueProperties": [
     "private int winTrophies = 30;",
@@ -35,13 +35,14 @@
     "private int trophies = 0;",
     "private int trophySeason = 0;",
     "private int maxWinStreak;",
-    "private int failedAttemptCount = 0;"
+    "private int failedAttemptCount = 0;",
+    "private int resetFailedAttemptCount = 0;"
   ],
   "ConquestJoinService": [
     "private static final int INITIAL_LIVES = 3;"
   ],
   "ConquestPlayerColors": [
-    "private static final List<String> PALETTE = List.of("
+    "private static final List<String> PALETTE = List.of(\n            \"#FFE53935\", \"#FF42A5F5\",\n            \"#FF43A047\", \"#FFAB47BC\",\n            \"#FFFFB300\", \"#FF00838F\",\n            \"#FFF4511E\", \"#FF5C6BC0\"\n    );"
   ],
   "ConquestQuickMatchService": [
     "private static final int INITIAL_LIVES = 3;"
@@ -127,5 +128,12 @@
   ],
   "user_profile_model": [
     "static const Object _noValue = Object();"
+  ],
+  "RateLimitingFilter": [
+    "private static final Rule LOGIN_RULE = new Rule(\n            \"login\", 10, 10, Duration.ofMinutes(5)\n    );",
+    "private static final Rule REGISTER_RULE = new Rule(\n            \"register\", 10, 10, Duration.ofMinutes(10)\n    );",
+    "private static final Rule AVATAR_UPLOAD_RULE = new Rule(\n            \"avatar_upload\",\n            5,\n            5,\n            Duration.ofMinutes(1)\n    );",
+    "private static final Rule FORGOT_PASSWORD_RULE = new Rule(\n            \"forgot_password\",\n            3,\n            3,\n            Duration.ofMinutes(10)\n    );",
+    "private static final Rule RESEND_VERIFICATION_RULE = new Rule(\n            \"resend_verification\",\n            3,\n            3,\n            Duration.ofMinutes(10)\n    );"
   ]
 }

@@ -47,8 +47,21 @@ void main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late final Future<bool> _restoreSession;
+
+  @override
+  void initState() {
+    super.initState();
+    _restoreSession = context.read<AuthProvider>().tryAutoLogin();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +79,7 @@ class MyApp extends StatelessWidget {
           }
 
           return FutureBuilder(
-            future: auth.tryAutoLogin(),
+            future: _restoreSession,
             builder: (ctx, authResultSnapshot) {
               if (authResultSnapshot.connectionState ==
                   ConnectionState.waiting) {
@@ -77,10 +90,6 @@ class MyApp extends StatelessWidget {
                     ),
                   ),
                 );
-              }
-
-              if (authResultSnapshot.data == true) {
-                return MainScreen();
               }
 
               return LoginScreen();

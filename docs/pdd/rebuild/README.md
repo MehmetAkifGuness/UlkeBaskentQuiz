@@ -28,4 +28,4 @@ reference/pubspec.yaml.txt dosyası üretilecek Flutter kökünde pubspec.yaml a
 
 Ürün kuralları reference/product-spec.md; 15 tablo reference/data-model.md; 23 ekran reference/screens.json; HTTP/JSON API-CONTRACT.md ve reference/contracts.json; mobil STOMP kanalları reference/routing.json içindedir. İş kuralları ve yerel/çevrim içi bot sabitleri korunur.
 
-Bu paket mevcut üründen hazırlanmış üretim tarifidir. İlk geliştirme sohbetlerinin eksiksiz dökümü veya ayrı bir oturumda başarıyla yeniden üretilmiş proje iddiası taşımaz.
+Bu paket mevcut üründen hazırlanmış üretim tarifidir. İlk geliştirme sohbetlerinin eksiksiz dökümü değildir. 21–22 Aralık bağımsız denemesinde girdi düzeltmeleri sonrası Android/Java derlemeleri ve temel backend akışları doğrulandı; eksiksiz ürün eşitliği veya son birleştirilmiş paketin yeniden temiz baştan oynatıldığı iddia edilmez. Ayrıntılar proje kökünde docs/testing/pdd-reproduction-2026-12-22.md dosyasındadır.

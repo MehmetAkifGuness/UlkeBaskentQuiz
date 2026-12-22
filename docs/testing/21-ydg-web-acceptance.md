@@ -48,6 +48,6 @@ Raporlar `DunyaUlkeleri/target/unit-reports`, `integration-reports`, `failsafe-r
 
 Gerçek Google OAuth hesabıyla giriş kullanıcı kararıyla bekletilmiştir. VITE_GOOGLE_CLIENT_ID/public Web client ID, backend audience allowlist ve origin yapılandırması gerekir. Gerçek alıcıya SMTP teslimi bu tarayıcı fixture'ının kapsamı dışındadır. Docker derleme tanımı güncellendi; yerel Docker Engine kapalı olduğundan image build çalıştırılmadı. Bu değişiklikler push/deploy edilmedi. PDD girdisinin ayrı bir AI oturumunda bağımsız yeniden üretimi henüz yapılmadı.
 
-Flutter test kaynakları önceki kullanıcı talebiyle kaldırılmıştır. Web testleri DunyaUlkeleri/src/test/web ve DunyaUlkeleri/src/test/java içindedir; mobil uygulama kaynakları bu TypeScript aktarımında değiştirilmedi.
+Flutter test kaynakları önceki kullanıcı talebiyle kaldırılmıştır. Güncel web testleri yalnız DunyaUlkeleri/src/test/java içindeki JUnit/Selenium kaynaklarıdır; eski Node testleri ders kapsamına uyum için kaldırılmıştır; mobil uygulama kaynakları bu TypeScript aktarımında değiştirilmedi.
 
 PDD ayrı geliştirme kapsamıdır: yalnız Flutter ve Java backend için 17 prompt bulunur. Web/test/CI geliştirme adımları PDD dizisine dahil değildir. Güncel komutlar [test rehberindedir](README.md).

@@ -27,21 +27,28 @@ DunyaUlkeleri/
     java/com/gunes/DunyaUlkeleri/
       entity/, repository/, security/, service/, ...  # Backend JUnit
       e2e/                                         # Web Selenium ve LLM JUnit
-    resources/                                     # Test ayarları ve CI sözleşmesi
-    web/                                           # Web/hesap silme Node testleri
-    python/ci/, python/ai/                          # CI/ajan koruma testleri
+    resources/                                     # Test ayarları ve SQL fixture verileri
 ```
 
 Selenium kaynakları eski src/e2e kökünden src/test/java içine taşındı. Maven'in ayrı test kaynak/çıktı dizini tanımları kaldırıldı. Selenium bağımlılığı test kapsamındadır; normal Java çalıştırmaları e2e paketini çalıştırmaz. e2e profili web senaryolarını Failsafe ile seçer. Bütün Java testleri target/test-classes altında derlenir; raporlar unit-reports, integration-reports ve failsafe-reports olarak ayrılır.
 
-Node/Python testleri de backend src/test içindedir. Flutter ve TypeScript web paketlerinde test kaynağı bulunmaz. API'ler, kalıcı veri biçimi ve mobil/web iş akışları bu düzenlemede değiştirilmedi.
+Aktif testler yalnız Java/JUnit kaynaklarıdır. Node test runner ve Python unittest paketleri ders kapsamı dışında olduğu için çıkarıldı; backend test kısayollarından oluşan gereksiz package.json ve kullanılmayan ci-contract.json da kaldırıldı. Flutter ve TypeScript web paketlerinde test kaynağı bulunmaz. API'ler, kalıcı veri biçimi ve mobil/web iş akışları bu düzenlemede değiştirilmedi.
 
 PDD yalnız Flutter ve Java backend geliştirme anlatımıdır. Web/test/CI üretim promptları PDD'ye eklenmedi. Bu belge ders yapısının eşleştirmesidir; yeni bir geliştirme promptu değildir.
 
 Güncel çalıştırma komutları [test rehberinde](../testing/README.md), dosyaların görevleri [dosya rehberinde](../project-file-guide.md) bulunur.
 
-## Bu düzenlemenin doğrulaması
+## Ders konularıyla güncel sınır
 
-55 Java birim, 23 Java entegrasyon, 25 Selenium, 22 Node web, 12 CI/sağlık ve 8 ajan koruma testi başarılı: toplam 145. Normal Java aşamalarında Selenium çalışmadı; e2e profilinin varsayılan seçimi yalnız 25 web senaryosunu çalıştırdı. Gerçek LLM koşusu bu dosya taşımasında tekrarlanmadı; Java sınıfı ortak test kökünden derlendi.
+- UnitAndIntegrationTest: JUnit assertion, normal/hatalı girdi, servis ile repository durumunun birlikte sınanması.
+- untitled: sınır değerler, assertThrows, CsvSource/MethodSource parametreleri; Apache POI örneği bulunur, projeye ihtiyaç olmadığı için eklenmez.
+- untitled1 ve untitled3: Mockito mock/verify, servis iş kuralları, H2/JDBC kalıcı veri ve SQL fixture'ları; untitled3 içinde AssertJ de vardır.
+- untitled2 ve untitled2(1): ChromeDriver, By/WebElement, BeforeEach/AfterEach, WebDriverWait, Select, dosya yükleme ve JavaScript etkileşimleri.
 
-Taşınan 7 Java dosyası önceki kopyalarıyla byte düzeyinde aynı. Java paket/yol eşleşmeleri, belge bağlantıları ve PDD bütünlüğü doğrulandı. Üretim JAR'ında Selenium/test sınıfları yok. ZIP örnekleri ve mobil/backend/web iş mantığı değiştirilmedi; commit/push/deploy yapılmadı.
+Mevcut Spring Boot uygulama başlatma altyapısı korunur. Canlı sistem PostgreSQL kullandığından veritabanına özgü kontroller ayrı localhost test veritabanında yürütülür. Yeni bir test framework'ü eklenmez.
+
+Deploy/legal hesap silmenin başarılı, yanlış parola ve eksik onay senaryoları gerçek sayfa/Chrome/test API'siyle LegalDeletionWebE2ETest içine taşındı. Geç gelen quiz yanıtının çıkıştan sonra başka hesabı etkilememesi GeographyWebE2ETest içine taşındı. Çıkarılan tüm Node/Python yardımcı kontrollerinin aynı sayıda yeniden yazıldığı iddia edilmez; ana web kabul akışları mevcut Selenium sınıflarında kalır.
+
+YDG'nin ayrıca istediği yerel yapay zekâ ajanı mevcut JUnit entegrasyonuyla korunur; ders ZIP'lerinde ajan örneği bulunduğu iddia edilmez. Python burada ürün aracının dili olarak kalır, unittest çalıştırıcısı kullanılmaz. PDD/web belge bütünlük betikleri test framework'ü değildir.
+
+Önceki sayı ve yayın sonuçları tarihli kabul/teslim kayıtlarında saklanır. Bu uyarlamanın yerel doğrulaması test rehberine kaydedilir; yeni push/deploy yapılmış kabul edilmez.

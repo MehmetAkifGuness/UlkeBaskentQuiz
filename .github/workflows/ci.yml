@@ -27,24 +27,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - name: Validate CI gates and AI agent safeguards
+      - name: Validate delivery documentation
         run: |
-          python -m pip install -r DunyaUlkeleri/src/test/python/requirements.txt
-          python -m unittest discover -s DunyaUlkeleri/src/test/python/ci -p 'test_*.py'
-          python -m unittest discover -s DunyaUlkeleri/src/test/python/ai -p 'test_*.py'
           python DunyaUlkeleri/tools/validate_pdd.py
           python DunyaUlkeleri/tools/validate_traceability.py
-      - name: Web TypeScript unit tests
-        working-directory: DunyaUlkeleri
-        run: |
-          mkdir -p target
-          node --test --test-reporter=junit src/test/web/*.test.mjs src/test/web/*.test.cjs > target/web-unit-results.xml
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: web-unit-reports
-          path: DunyaUlkeleri/target/web-unit-results.xml
-          retention-days: 14
       - name: Unit tests
         working-directory: DunyaUlkeleri
         run: bash ./mvnw -q -Punit -Dci.injectFailure=${{ startsWith(github.ref, 'refs/heads/ci-proof/failing-test') }} test

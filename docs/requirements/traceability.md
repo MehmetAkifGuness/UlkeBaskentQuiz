@@ -24,7 +24,7 @@ Bu dizin geliştirme promptu değildir. PDD yalnız Flutter/backend üretimini a
 
 ## M-01 — Flutter/Dart ve Android
 
-Durum: core_mobile_smoke_passed_full_screen_matrix_not_claimed.
+Durum: 23_screen_visual_states_at_2_sizes_and_auth_smoke_passed_full_behavior_not_claimed.
 
 Kabul M-01-A1:
 
@@ -60,7 +60,7 @@ Kabul M-03-A1:
 
 ## M-04 — 15 farklı ekran ve navigasyon
 
-Durum: core_mobile_smoke_passed_full_screen_matrix_not_claimed.
+Durum: 23_screen_visual_states_at_2_sizes_and_auth_smoke_passed_full_behavior_not_claimed.
 
 Kabul M-04-A1:
 
@@ -126,7 +126,7 @@ Kabul M-08-A1:
 
 ## M-09 — PDD ve izlenebilirlik
 
-Durum: links_checked_independent_rebuild_not_run.
+Durum: independent_rebuild_build_and_core_api_verified_with_documented_limits.
 
 Kabul M-09-A1:
 
@@ -135,6 +135,8 @@ Kabul M-09-A1:
 - Beklenen: Bağlar geçerlidir; gerçek günlük ile yeniden üretim tarifi ayrılır.
 - Kontrol: [validate_pdd.py](../../DunyaUlkeleri/tools/validate_pdd.py)
 - Kontrol: [validate_traceability.py](../../DunyaUlkeleri/tools/validate_traceability.py)
+
+- Bağımsız deneme: [17 adım, derleme/API sonuçları ve sınırlar](../testing/pdd-reproduction-2026-12-22.md).
 
 ## C-01 — Java backend ile gerçek web
 
@@ -156,7 +158,7 @@ Kabul C-02-A1:
 - Önkoşul: Güncel kod GitHub commit SHA ile kayıtlıdır.
 - İşlem: Push yapılır.
 - Beklenen: Aynı SHA için CI otomatik başlar.
-- Kontrol: [WorkflowGateTest](../../DunyaUlkeleri/src/test/python/ci/test_workflow.py)
+- Tarihli CI/canlı kanıtı: [teslim kaydı](../testing/delivery-2026-12-21.json); bu senaryo yerel birim testiyle CI çalışmış gibi doğrulanmaz.
 
 ## C-03 — JUnit birim ve başarısızlık raporu
 
@@ -197,6 +199,7 @@ Kabul C-05-A1:
 - Kontrol: [ExplorerWebE2ETest](../../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/ExplorerWebE2ETest.java)
 - Kontrol: [StudyWebE2ETest](../../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/StudyWebE2ETest.java)
 - Kontrol: [MultiplayerWebE2ETest](../../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/MultiplayerWebE2ETest.java)
+- Kontrol: [LegalDeletionWebE2ETest](../../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/LegalDeletionWebE2ETest.java)
 
 ## C-06 — Gerçek LLM test ajanı
 
@@ -208,18 +211,17 @@ Kabul C-06-A1:
 - İşlem: Model plan üretir; runner gerçek istekleri çalıştırır ve analiz ister.
 - Beklenen: Sağlıklı backend kabul edilir; kasıtlı hatalı backend reddedilir.
 - Kontrol: [AiAgentE2ETest](../../DunyaUlkeleri/src/test/java/com/gunes/DunyaUlkeleri/e2e/AiAgentE2ETest.java)
-- Kontrol: [AgentValidationTest](../../DunyaUlkeleri/src/test/python/ai/test_agent.py)
 
 ## C-07 — Zorunlu CI aşamaları ve hata kapısı
 
-Durum: linked.
+Durum: verified_for_pinned_application_revision.
 
 Kabul C-07-A1:
 
 - Önkoşul: unit/integration/e2e/ai_agent ve release_gate tanımlıdır.
 - İşlem: Bir test aşaması başarısız veya atlanmış olur.
 - Beklenen: Deploy çalışmaz; dört başarılı test işi release kapısını açar.
-- Kontrol: [WorkflowGateTest](../../DunyaUlkeleri/src/test/python/ci/test_workflow.py)
+- Tarihli CI/canlı kanıtı: [teslim kaydı](../testing/delivery-2026-12-21.json); bu senaryo yerel birim testiyle CI çalışmış gibi doğrulanmaz.
 
 ## C-08 — Build, dağıtım ve sağlık doğrulaması
 
@@ -230,6 +232,9 @@ Kabul C-08-A1:
 - Önkoşul: Test edilmiş commit ve dağıtım ortamı vardır.
 - İşlem: Aynı SHA derlenip yayına alınır.
 - Beklenen: Web/korumalı API sağlık kontrolü geçer ve dağıtılan revizyon kaydedilir.
-- Kontrol: [test_deploy_health.py](../../DunyaUlkeleri/src/test/python/ci/test_deploy_health.py)
+- Tarihli CI/canlı kanıtı: [teslim kaydı](../testing/delivery-2026-12-21.json); bu senaryo yerel birim testiyle CI çalışmış gibi doğrulanmaz.
 
 Uygulama revizyonuna sabitlenmiş [CI/canlı/mobil teslim kanıtı](../testing/delivery-2026-12-21.json) güncel sonuçları içerir. Sonraki yalnız-belge değişiklikleri bu uygulama kanıtının kapsamını değiştirmez.
+
+
+22 Aralık güncel [mobil kabul kaydı](../testing/mobile-acceptance-2026-12-22.json): 23 ekran kaynağı iki ölçüde görsel olarak incelendi; belirli çevrimiçi/sonuç ekranları yalnız bellek fixture verisiyle açıldı. Normal giriş, form korunması, oturum geri yükleme ve çıkış ayrıca canlı API ile doğrulandı. Tam davranış/iki cihazlı maç ve Google pozitif giriş kabulü iddia edilmez.
